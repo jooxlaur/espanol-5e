@@ -1,7 +1,7 @@
 // Garde l’appli sur l’appareil pour qu’elle marche sans internet.
 // Pour publier une nouvelle version : changer le numéro ci-dessous.
-const CACHE = 'espanol5e-v1.9';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'espanol5e-v1.10';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './carte-espagne.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));

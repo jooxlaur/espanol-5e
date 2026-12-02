@@ -110,6 +110,13 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .lh .pic{font-size:46px;width:64px;height:64px;background:var(--card);border:1px solid var(--line);border-radius:18px;flex:none}
 .lh h2{margin:0;font-size:clamp(22px,3.6vw,30px);line-height:1.2}
 .lh p{margin:2px 0 0;color:var(--ink2)}
+.lmap{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:8px;text-align:center}
+.lmap img{display:block;width:100%;height:auto;border-radius:10px}
+.lmap .mscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lmap .mhint{display:none;font-size:.85rem;color:var(--ink3);margin:6px 0 0}
+@media (max-width:600px){.lmap img{width:560px;max-width:none}.lmap .mhint{display:block}}
+.lmap figcaption{font-size:.95rem;color:var(--ink2);margin:8px 0 2px}
+.lmap .mk{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.25);vertical-align:-2px;margin:0 5px 0 2px}
 .intro{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:var(--r2);padding:12px 16px;margin:0 0 14px;color:var(--ink2)}
 .intro b{color:var(--ink)}
 .sec-t{font-size:.78rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:26px 4px 10px}
@@ -503,7 +510,7 @@ input[type=text],select{padding:11px 14px;border:1px solid var(--line2);border-r
    2. Outils de langue       5. Écrans
    3. Données de l’appareil  6. Exercices
    ====================================================================== */
-const VERSION = '1.9 — 28/11/2026';
+const VERSION = '1.10 — 02/12/2026';
 
 /* ---------------------------------------------------------------- 1. COURS */
 const UNIDADES = [
@@ -731,6 +738,10 @@ const LECCIONES = [
   QA('¿{Q:Cuál} {V:es} {P:tu} nombre?', 'Quel est ton prénom ?', '{P:Mi} nombre {V:es} Mateo.', 'Mon prénom est Mateo.',
      'tu devient mi. « es » ne change pas : on parle du prénom.'),
   QA('¿{Q:De dónde} {V:vienes}?', 'D’où viens-tu ?', '{V:Vengo} de Cataluña.', 'Je viens de Catalogne.', 'vienes devient vengo.'),
+  QA('¿{Q:De dónde} {V:eres}?', 'D’où es-tu ?', '({O:Yo}) {V:soy} de Francia.', 'Je suis de France.',
+     'eres devient soy. ¿De dónde vienes? et ¿De dónde eres? : même sens.'),
+  QA('¿{Q:De qué nacionalidad} {V:eres}?', 'De quelle nationalité es-tu ?', '({O:Yo}) {V:soy} francés.', 'Je suis français.',
+     'eres devient soy. Pour une fille : francesa.'),
   P('{P:Su} nombre {V:es} Mateo.', 'Son prénom est Mateo.'),
   P('Mateo {V:es} un chico.', 'Mateo est un garçon.', 'Pour un garçon : un chico.'),
   P('Mateo {V:es} español y {V:viene} de Andalucía.', 'Mateo est espagnol et il vient d’Andalousie.', 'Pour un garçon : español.'),
@@ -753,6 +764,23 @@ const LECCIONES = [
   W('la autonomía', 'la région (en Espagne)'),
   W('Andalucía', 'l’Andalousie'),
   W('Cataluña', 'la Catalogne'),
+ ]},
+{id:'mapa', u:'u2', icon:'🗺️', es:'El mapa de España', fr:'La carte de l’Espagne',
+ intro:'Andalucía et Cataluña sont des <b>régions</b>. Madrid est la <b>capitale</b> de l’Espagne.',
+ map:{src:'carte-espagne.svg', alt:'Carte de l’Espagne. En jaune : Andalucía. En vert : Cataluña. En violet : Madrid.',
+   leg:'<span class="mk" style="background:#ffe45c"></span>Andalucía · <span class="mk" style="background:#8fd18b"></span>Cataluña · <span class="mk" style="background:#b98ad9"></span>Madrid, la capital'},
+ items:[
+  P('Madrid {V:es} la capital de España.', 'Madrid est la capitale de l’Espagne.'),
+  W('el mapa de España', 'la carte de l’Espagne', '🗺️'),
+  W('España', 'l’Espagne', 'svg:es'),
+  W('Francia', 'la France', 'svg:fr'),
+  W('Portugal', 'le Portugal'),
+  W('el océano Atlántico', 'l’océan Atlantique', '🌊'),
+  W('el mar Mediterráneo', 'la mer Méditerranée'),
+  W('las islas Baleares', 'les îles Baléares', '🏝️'),
+  W('las islas Canarias', 'les îles Canaries'),
+  W('Madrid', 'Madrid, la capitale'),
+  W('la capital', 'la capitale'),
  ]},
 {id:'presento', u:'u2', icon:'📝', es:'Me presento', fr:'Je me présente',
  intro:'Le modèle pour se présenter : <b>saluer</b>, dire <b>qui on est</b>, puis <b>dire au revoir</b>.',
@@ -853,9 +881,9 @@ const LEX = {
  'qué':'que, quoi, quel — mot-question','tal':'¿Qué tal? = ça va ?','hoy':'aujourd’hui',
  'yo':'je, moi — on peut l’enlever : le verbe suffit','tú':'tu, toi (avec un accent)','y':'et','gracias':'merci',
  'muy':'très','bien':'bien','súper':'super','fenomenal':'génial','regular':'bof, moyen','mal':'mal','fatal':'horrible',
- 'cómo':'comment — mot-question','te':'te — petit mot de « tú »','me':'me — petit mot de « yo »','se':'se — petit mot de « él, ella »',
+ 'cómo':'comment — mot-question','te':'te — petit mot de « tú »','me':'m’ — petit mot de « yo » (me llamo = je m’appelle)','se':'se — petit mot de « él, ella »',
  'cuál':'quel, quelle — mot-question','quién':'qui — mot-question','dónde':'où','en qué':'dans quel, dans quelle — mot-question',
- 'de dónde':'d’où — mot-question','de qué color':'de quelle couleur — mot-question',
+ 'de dónde':'d’où — mot-question','de qué color':'de quelle couleur — mot-question','de qué nacionalidad':'de quelle nationalité — mot-question',
  'tu':'ton, ta (sans accent)','mi':'mon, ma','su':'son, sa','mis':'mes',
  'color':'couleur (masculin : el color)','favorito':'préféré','favorita':'préférée','favoritas':'préférées',
  'el':'le','la':'la','los':'les','las':'les','un':'un','una':'une','de':'de','del':'du','en':'en, dans','por':'par',
@@ -865,7 +893,9 @@ const LEX = {
  'tutora':'professeure principale','tutor':'professeur principal','señora':'madame','señor':'monsieur','día':'jour',
  'lunes':'lundi','martes':'mardi','miércoles':'mercredi','jueves':'jeudi','viernes':'vendredi','sábado':'samedi','domingo':'dimanche',
  'plástica':'arts plastiques','deporte':'sport (EPS)','biología':'SVT','música':'musique','tecnología':'technologie',
- 'inglés':'anglais','español':'espagnol','española':'espagnole','francés':'français','francesa':'française','lengua':'langue (le français)','matemáticas':'maths',
+ 'inglés':'anglais','español':'espagnol','española':'espagnole','francés':'français','francesa':'française',
+ 'nacionalidad':'nationalité','españa':'l’Espagne','francia':'la France','portugal':'le Portugal','océano':'océan','atlántico':'Atlantique',
+ 'mar':'mer','mediterráneo':'Méditerranée','islas':'îles','baleares':'Baléares','canarias':'Canaries','madrid':'Madrid (la capitale)','capital':'capitale','lengua':'langue (le français)','matemáticas':'maths',
  'sociales':'histoire-géo','física':'physique','química':'chimie',
  'chico':'garçon','chica':'fille','alumno':'élève (garçon)','alumna':'élève (fille)','colegio':'collège',
  'nombre':'prénom','apellido':'nom de famille','andalucía':'l’Andalousie (sud de l’Espagne)','cataluña':'la Catalogne (nord-est de l’Espagne)',
@@ -976,7 +1006,7 @@ const MAM = {
  'empieza':'commence','vemos':'(nous) voyons','repetir':'répéter',
  'me':'me','te':'te','se':'se','mi':'mon, ma','tu':'ton, ta','su':'son, sa','mis':'mes','yo':'je','tú':'toi',
  'el':'le','la':'la','los':'les','las':'les','un':'un','una':'une','de':'de','del':'du','en':'dans','y':'et','por':'par','no':'ne… pas',
- 'cómo':'comment','qué':'quel','cuál':'quel','quién':'qui','dónde':'où','en qué':'dans quel','de dónde':'d’où','de qué color':'de quelle couleur',
+ 'cómo':'comment','qué':'quel','cuál':'quel','quién':'qui','dónde':'où','en qué':'dans quel','de dónde':'d’où','de qué color':'de quelle couleur','de qué nacionalidad':'de quelle nationalité',
  'hoy':'aujourd’hui','bien':'bien','muy':'très','súper':'super','gracias':'merci','hola':'salut','adiós':'au revoir',
  'hasta':'jusqu’à','luego':'plus tard','pronto':'bientôt','próxima':'prochaine','nos':'nous','chao':'ciao',
  'buenos':'bons','buenas':'bonnes','días':'jours','tardes':'après-midis','noches':'nuits',
@@ -1322,6 +1352,7 @@ function vLeccion(id) {
   let h = bar(esc(L.es), 'lecciones');
   h += `<div class="lh"><span class="pic">${esc(L.icon || '📘')}</span><div><h2>${esc(L.es)}</h2><p>${esc(L.fr)}</p></div></div>`;
   if (L.intro) h += `<p class="intro">${L.intro}</p>`;
+  if (L.map) h += `<figure class="lmap"><div class="mscroll"><img src="${L.map.src}" alt="${esc(L.map.alt)}" width="623" height="357"></div><p class="mhint">Fais glisser la carte avec le doigt →</p><figcaption>${L.map.leg}</figcaption></figure>`;
   const btns = [];
   if (tr.length) btns.push(`<button class="btn" data-go="aprender/${L.id}">${I.target} Apprendre cette leçon</button>`);
   if (L.kind === 'veo' && veoPool().length >= 4) btns.push(`<button class="btn ghost" data-act="start" data-k="_veo">${I.play} Jouer à « Veo, veo »</button>`);
@@ -1851,9 +1882,9 @@ function dlgSteps(lid, idx, dir) {
   }));
 }
 /* « Pourquoi ? » : l’explication montrée quand la réponse est fausse */
-const QMEAN = {'cómo':'comment', 'qué':'que, quoi, quel', 'cuál':'quel, quelle', 'quién':'qui', 'en qué':'dans quel, dans quelle', 'de dónde':'d’où', 'de qué color':'de quelle couleur', 'dónde':'où'};
+const QMEAN = {'cómo':'comment', 'qué':'que, quoi, quel', 'cuál':'quel, quelle', 'quién':'qui', 'en qué':'dans quel, dans quelle', 'de dónde':'d’où', 'de qué color':'de quelle couleur', 'de qué nacionalidad':'de quelle nationalité', 'dónde':'où'};
 const QWHY = {'cómo':'on demande « comment »', 'quién':'on cherche une personne', 'cuál':'on demande « quel, quelle »', 'qué':'on demande « quel » ou « quoi »',
-  'en qué':'on demande « dans quel… »', 'de dónde':'on demande d’où l’on vient', 'de qué color':'on demande une couleur'};
+  'en qué':'on demande « dans quel… »', 'de dónde':'on demande d’où l’on vient', 'de qué color':'on demande une couleur', 'de qué nacionalidad':'on demande la nationalité'};
 const esOf = x => x.t === 'qa' ? plain(x.a.es) : x.t === 'l' ? 'la ' + x.es : plain(x.es);
 function why(st, A) {
   const ex = st.ex, it = st.it, o = A.pick != null && ex.opts ? ex.opts[A.pick] : null, good = ex.opts && ex.opts.find(x => x.ok);
