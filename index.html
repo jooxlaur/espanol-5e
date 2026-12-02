@@ -510,7 +510,7 @@ input[type=text],select{padding:11px 14px;border:1px solid var(--line2);border-r
    2. Outils de langue       5. Écrans
    3. Données de l’appareil  6. Exercices
    ====================================================================== */
-const VERSION = '1.11 — 02/12/2026';
+const VERSION = '1.12 — 02/12/2026';
 
 /* ---------------------------------------------------------------- 1. COURS */
 const UNIDADES = [
@@ -1550,7 +1550,7 @@ function vMemoSecAncien(k) {   // ancienne version, gardée hors service le temp
   if (k === 'preguntas') {
     const Qs = [['¿Cómo?', 'Comment ?', '¿{Q:Cómo} {P:te} {V:llamas}?'], ['¿Quién?', 'Qui ?', '¿{Q:Quién} {V:eres}?'], ['¿Cuál?', 'Quel, quelle (est…) ?', '¿{Q:Cuál} {V:es} {P:tu} color favorito?'],
       ['¿Qué?', 'Quel (jour…) ? Que, quoi ?', '¿{Q:Qué} día {V:tienes} clase de plástica?'], ['¿En qué?', 'Dans quel… ?', '¿{Q:En qué} colegio {V:estudias}?'],
-      ['¿De dónde?', 'D’où ?', '¿{Q:De dónde} {V:vienes}?'], ['¿De qué color?', 'De quelle couleur ?', '¿{Q:De qué color} {V:es} el pantalón?']];
+      ['¿De dónde?', 'D’où ?', '¿{Q:De dónde} {V:vienes}?'], ['¿De qué color?', 'De quelle couleur ?', '¿{Q:De qué color} {V:es} el pantalón?'], ['¿De qué nacionalidad?', 'De quelle nationalité ?', '¿{Q:De qué nacionalidad} {V:eres}?']];
     return bar('Les mots-questions', back) + `<div class="box"><table class="tbl">${Qs.map(([w, f, ex]) => `<tr><td><span class="w q">${w}</span><br><small class="muted">${f}</small></td><td>${sHTML(ex)}</td></tr>`).join('')}</table></div>
     <div class="note">💡 Les mots-questions ont toujours un <b>accent</b> : cómo, quién, cuál, qué, dónde.</div>`;
   }
@@ -1603,7 +1603,7 @@ const ALFA_FR = {apellido:'nom de famille', bandera:'drapeau', cacao:'cacao', di
   'xilófono':'xylophone', yo:'je, moi', zorro:'renard'};
 const QWS = [['Cómo', 'Comment ?', '¿{Q:Cómo} {P:te} {V:llamas}?'], ['Quién', 'Qui ?', '¿{Q:Quién} {V:eres}?'], ['Cuál', 'Quel, quelle ?', '¿{Q:Cuál} {V:es} {P:tu} color favorito?'],
   ['Qué', 'Que, quoi ? Quel (jour) ?', '¿{Q:Qué} día {V:tienes} clase de plástica?'], ['En qué', 'Dans quel… ?', '¿{Q:En qué} colegio {V:estudias}?'],
-  ['De dónde', 'D’où ?', '¿{Q:De dónde} {V:vienes}?'], ['De qué color', 'De quelle couleur ?', '¿{Q:De qué color} {V:es} el pantalón?']];
+  ['De dónde', 'D’où ?', '¿{Q:De dónde} {V:vienes}?'], ['De qué color', 'De quelle couleur ?', '¿{Q:De qué color} {V:es} el pantalón?'], ['De qué nacionalidad', 'De quelle nationalité ?', '¿{Q:De qué nacionalidad} {V:eres}?']];
 const PAL = {
   pos:['À qui ?', [['mon, ma', 'mi'], ['ton, ta', 'tu'], ['son, sa', 'su'], ['mes', 'mis']]],
   refl:['S’appeler', [['je m’appelle', 'me llamo'], ['tu t’appelles', 'te llamas'], ['il / elle s’appelle', 'se llama']]],
