@@ -428,13 +428,32 @@ u.vend,.vend{color:#B91C1C;font-weight:800;text-decoration:underline;text-decora
 .vm-h>span:last-child{color:var(--ink2)}
 .vm-rule{margin:6px 0 10px;color:var(--ink2)}
 .vm-rows{display:flex;flex-direction:column;gap:6px}
-.vm-r{display:grid;grid-template-columns:minmax(118px,auto) minmax(120px,auto) 1fr;align-items:center;gap:10px;padding:6px 10px;border-radius:10px}
+.vm-r{display:grid;grid-template-columns:200px 130px 1fr;align-items:center;gap:10px;padding:6px 10px;border-radius:10px}
 .vm-r .s{font-size:1.3rem}
 .vm-r.vm-key{background:var(--vbg)}
 .vm-p{display:flex;flex-direction:column;line-height:1.15}
 .vm-p small,.vm-fr{color:var(--ink2);font-size:.9rem}
 .vm-note{margin:10px 0 0;font-size:.95rem;color:var(--ink2)}
 @media (max-width:520px){.vm-r{grid-template-columns:1fr auto}.vm-fr{grid-column:1 / -1;margin-top:-4px}}
+.ppic{width:72px;height:48px;flex:none;display:block}
+.vm-pp{display:flex;align-items:center;gap:8px}
+.vm-pp .ppic{width:42px;height:28px}
+.pdot{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-.05em;border:1px solid rgba(0,0,0,.28)}
+.tpp{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 2px}
+.tpp .ppic{width:96px;height:64px}
+.tpp-p{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.tpp-p b{font-size:1.5rem}
+.tpp-p small{color:var(--ink2)}
+.tb{display:flex;align-items:baseline;justify-content:center;gap:4px;font-size:clamp(32px,6vw,48px);font-weight:800;letter-spacing:.05em;margin:6px 0}
+.tb .w.p{font-size:.6em;letter-spacing:0;margin-right:8px;font-weight:600}
+.tb-x{display:inline-block;min-width:1.3em;border-bottom:4px dashed #B91C1C;color:#B91C1C;text-align:center;letter-spacing:0}
+.tb-o{font-size:1.6rem;font-weight:700;color:var(--ink2)}
+.tb-o .vend{font-size:2rem;text-decoration:none}
+.po{display:grid;grid-template-columns:72px 150px;align-items:center;justify-content:center;justify-items:start;gap:12px;text-align:left}
+.po .ppic{justify-self:center}
+.po .ppic{width:66px;height:44px}
+.po b{display:block;font-size:1.2rem}
+.po small{color:var(--ink2);font-size:.9rem}
 .vr .fr{font-size:.95rem}
 .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:12px}
 .box h3{margin:0 0 8px;font-size:1.1rem}
@@ -525,7 +544,7 @@ input[type=text],select{padding:11px 14px;border:1px solid var(--line2);border-r
    2. Outils de langue       5. Écrans
    3. Données de l’appareil  6. Exercices
    ====================================================================== */
-const VERSION = '1.13 — 03/12/2026';
+const VERSION = '1.14 — 03/12/2026';
 
 /* ---------------------------------------------------------------- 1. COURS */
 const UNIDADES = [
@@ -864,8 +883,13 @@ LECCIONES.find(l => l.id === 'alfabeto').items = ALFA.map(([l, n]) => ({t:'l', l
    reg:'ar' = verbe régulier en -AR (comme hablar) : la fin du verbe est montrée en couleur. */
 const PERS = ['yo', 'tú', 'él / ella', 'nosotros', 'vosotros', 'ellos / ellas'];
 const PERS_FR = ['je', 'tu', 'il / elle', 'nous', 'vous (plusieurs)', 'ils / elles'];
-const PERS_QUI = ['je parle de moi', 'je parle à quelqu’un', 'une seule personne : Mafalda, la chica…', 'toi et moi, nous',
-  'je parle à plusieurs personnes', 'plusieurs personnes : Manuel y Mafalda…'];
+// petits dessins des 6 personnes : orange = moi ; bleu avec une bulle = la personne à qui je parle ; vert = les autres
+const PFIG = (x, c, s = 1) => `<g transform="translate(${x} 46) scale(${s})"><circle cx="0" cy="-27" r="7" fill="${c}" stroke="rgba(0,0,0,.28)"/><path d="M-11 0C-11-13-6-18 0-18S11-13 11 0Z" fill="${c}" stroke="rgba(0,0,0,.28)"/></g>`;
+const PBUB = '<path d="M17 17l8 8-1-8" fill="#fff" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round"/><rect x="2" y="3" width="26" height="16" rx="6" fill="#fff" stroke="#64748B" stroke-width="1.5"/><g fill="#64748B"><circle cx="9.5" cy="11" r="1.7"/><circle cx="15" cy="11" r="1.7"/><circle cx="20.5" cy="11" r="1.7"/></g>';
+const PME = '#F08A4B', PYOU = '#3B82C4', POTH = '#2A9D8F';
+const PICTO = [PFIG(36, PME, 1.05), PBUB + PFIG(48, PYOU), PFIG(36, POTH), PFIG(19, POTH, .82) + PFIG(53, POTH, .82) + PFIG(36, PME, .95),
+  PBUB + PFIG(37, PYOU, .74) + PFIG(51, PYOU, .74) + PFIG(64, PYOU, .74), PFIG(20, POTH, .82) + PFIG(36, POTH, .82) + PFIG(52, POTH, .82)]
+  .map(g => `<svg class="ppic" viewBox="0 0 72 48" aria-hidden="true">${g}</svg>`);
 const vuP = v => v.vu || [0, 1, 2];
 const VERBOS = [
  {inf:'hablar', fr:'parler', reg:'ar', vu:[0, 1, 2, 3, 4, 5],
@@ -898,20 +922,27 @@ const VERBOS = [
 ];
 // la fin du verbe (ce qui change avec la personne) : pour un verbe en -AR, tout ce qui suit le radical (habl-o, habl-amos…)
 function verbEnd(core, p, v) {
-  if (v && v.reg === 'ar') { const stem = v.inf.replace(/se$/, '').slice(0, -2); if (core.startsWith(stem) && core.length > stem.length) return core.length - stem.length; }
-  const ends = [['oy', 'o'], ['s'], [], ['mos'], ['is'], ['n']][p] || [];
+  if (v && v.reg === 'ar') { const stem = stemOf(v); if (core.startsWith(stem) && core.length > stem.length) return core.length - stem.length; }
+  const ends = ENDS[p] || [];
   const e = ends.find(x => core.endsWith(x) && core.length > x.length); return e ? e.length : 0;
 }
+const stemOf = v => v.inf.replace(/se$/, '').slice(0, -2);   // hablar → habl, llamarse → llam
 // 3 choix au plus (la bonne forme + 2 autres déjà vues) ; « une personne » et « plusieurs personnes » sont mises face à face quand c'est possible
 function verbOpts(v, p) {
   const vu = vuP(v).filter(q => q !== p), pair = {2:5, 5:2, 0:1, 1:0}[p];
   const others = (vu.includes(pair) ? [pair] : []).concat(shuffle(vu.filter(q => q !== pair))).slice(0, 2);
   return shuffle([p, ...others]);
 }
-const WHYP = ['On parle de soi (yo) : le verbe finit par o ou oy.', 'On parle à « tú » : le verbe finit par s.',
-  'On parle d’une seule personne (él, ella, Mafalda).', 'On parle de « nous » (nosotros) : le verbe finit par mos.',
-  'On parle à plusieurs personnes (vosotros) : le verbe finit par is.', 'On parle de plusieurs personnes (ellos, ellas) : le verbe finit par n.'];
-const ENDHINT = ['le verbe finit par o (ou oy)', 'le verbe finit par s', 'une seule personne', 'le verbe finit par mos', 'le verbe finit par is', 'le verbe finit par n'];
+// « Pourquoi ? » d'une erreur de verbe. La fin n'est donnée comme indice que si elle départage vraiment :
+// « es » finit aussi par s, donc pour eres / es on ne dit pas « le verbe finit par s », on prévient.
+const ENDS = [['oy', 'o'], ['s'], [], ['mos'], ['is'], ['n']];
+const END_TXT = ['o (ou oy)', 's', '', 'mos', 'is', 'n'];
+const WHO = ['On parle de soi (yo)', 'On parle à « tú »', 'On parle d’une seule personne (él, ella, Mafalda)', 'On parle de « nous » (nosotros)',
+  'On parle à plusieurs personnes (vosotros)', 'On parle de plusieurs personnes (ellos, ellas)'];
+const endShared = (p, wrong) => !!wrong && ENDS[p].some(x => low(String(wrong).split(' ').pop()).endsWith(x));
+const whyP = (p, wrong) => WHO[p] + (!ENDS[p].length ? '' : endShared(p, wrong) ? `. Attention : <b>${esc(wrong)}</b> finit aussi par ${END_TXT[p]}` : ` : le verbe finit par ${END_TXT[p]}`) + '.';
+// l'explication quand l'élève a choisi la forme de la personne q au lieu de celle de p
+const vWhy = (v, p, q) => `<b>${esc(v.f[q][0])}</b> va avec <b>${PERS[q]}</b>. Avec <b>${PERS[p]}</b>, on dit <b>${esc(v.f[p][0])}</b>. ${whyP(p, v.f[q][0])}`;
 
 /* Les matières et les couleurs (pour « Mon collège ») */
 const MATERIAS = [
@@ -966,7 +997,7 @@ const LEX = {
  'mar':'mer','mediterráneo':'Méditerranée','islas':'îles','baleares':'Baléares','canarias':'Canaries','madrid':'Madrid (la capitale)','capital':'capitale',
  'casa':'maison (en casa = à la maison)','porque':'parce que','argentino':'argentin','argentina':'argentine','argentinos':'argentins (plusieurs)',
  'amigo':'ami','amigos':'amis (plusieurs)','mafalda':'un prénom de fille','manuel':'un prénom de garçon','aires':'Buenos Aires = la capitale de l’Argentine',
- 'hablar':'parler','nosotros':'nous','vosotros':'vous (plusieurs)','ellos':'ils, eux','ellas':'elles','lengua':'langue (au collège : le cours de français)','matemáticas':'maths',
+ 'hablar':'parler','él':'il, lui (avec un accent)','ella':'elle','nosotros':'nous','vosotros':'vous (plusieurs)','ellos':'ils, eux','ellas':'elles','lengua':'langue (au collège : le cours de français)','matemáticas':'maths',
  'sociales':'histoire-géo','física':'physique','química':'chimie',
  'chico':'garçon','chica':'fille','alumno':'élève (garçon)','alumna':'élève (fille)','colegio':'collège',
  'nombre':'prénom','apellido':'nom de famille','andalucía':'l’Andalousie (sud de l’Espagne)','cataluña':'la Catalogne (nord-est de l’Espagne)',
@@ -1274,7 +1305,7 @@ function record(it, ok) {
   if (ok && before < 3 && p.b >= 3) { gainXP(20); G.newCards.push(it); }
 }
 function knownTotal() { return allTrain().filter(known).length; }
-function dueItems() { return allTrain().filter(it => isDue(it.id)); }
+function dueItems() { return allTrain().filter(it => isDue(it.id)).concat(memoDue().map(s => s.it)); }   // leçons + Mémo
 function snapshot() { S.hist[today()] = knownTotal(); }
 
 /* -------------------------------------------------------------- voix */
@@ -1700,13 +1731,52 @@ const ESCR = [['¿Qué tal?', ['Qué tal?', '¿Que tal?'], 'Ça va ?', 'Une ques
   ['una chica', ['un chica', 'una chico'], 'une fille', 'Pour une fille : una, et le mot finit par a.']];
 // fabrique une question à choix pour le Mémo (it = élément fictif, pour la progression et la correction)
 const mq = (id, es, fr, ask, hint, opts, whyF) => ({it:{id:'memo/' + id, t:'p', es, fr}, ask, hint, opts, whyF});
+/* « Les terminaisons » : 1) construire le verbe (HABL + la bonne fin), pour les verbes en -ar ;
+   2) « Avec qui ? » : voir la forme et retrouver la personne (dessin + mot), pour tous les verbes. Seulement les personnes vues en cours. */
+function termQs() {
+  const out = [];
+  VERBOS.forEach(v => vuP(v).forEach(p => {
+    const form = v.f[p][0], parts = form.split(' '), core = parts.pop(), pre = parts[0] || '', opts = verbOpts(v, p);
+    const es = `${PERS[p].split(' / ')[0]} ` + (pre ? `{P:${pre}} {V:${core}}` : `{V:${core}}`), head = `<div class="q-sub">Verbe <b>${v.inf}</b> = ${esc(v.fr)}</div>`;
+    if (v.reg === 'ar') {
+      const st = stemOf(v), endOf = q => v.f[q][0].split(' ').pop().slice(st.length);
+      out.push(mq(`t/b/${v.inf}/${p}`, es, v.f[p][1], head + `<div class="tpp">${PICTO[p]}<span class="tpp-p"><b>${PERS[p]}</b><small>${esc(PERS_FR[p])}</small></span></div>
+        <div class="tb">${pre ? `<span class="w p">${esc(pre)}</span>` : ''}<span>${esc(st.toUpperCase())}</span><span class="tb-x">?</span></div><div class="q-sub">« ${esc(v.f[p][1])} »</div>`,
+        `Quelle fin va avec <b>${PERS[p]}</b> ?`, opts.map(q => ({ok:q === p, w:v.f[q][0], html:`<span class="tb-o">…<span class="vend">${esc(endOf(q))}</span></span>`})),
+        o => vWhy(v, p, v.f.findIndex(x => x[0] === o.w))));
+    }
+    out.push(mq(`t/q/${v.inf}/${p}`, es, v.f[p][1], head + `<div class="q-es">${verbForm(form, p, v)}</div>`, 'Avec qui va ce verbe ?',
+      opts.map(q => ({ok:q === p, w:PERS[q], html:`<span class="po">${PICTO[q]}<span><b>${PERS[q]}</b><small>${esc(PERS_FR[q])}</small></span></span>`})),
+      o => { const q = PERS.indexOf(o.w); return `Avec <b>${PERS[q]}</b>, on dit <b>${esc(v.f[q][0])}</b>.<br><b>${esc(form)}</b> va avec <b>${PERS[p]}</b>. ${whyP(p, v.f[q][0])}`; }));
+  }));
+  return out;
+}
+// une séance de 10 : d'abord ce qui est à revoir, puis le nouveau ; 6 « construire » et 4 « avec qui ? »
+function termPick(qs) {
+  const rank = q => isDue(q.it.id) ? 0 : !seen(q.it.id) ? 1 : 2 + box(q.it.id);
+  const sorted = list => shuffle(list).sort((a, b) => rank(a) - rank(b));
+  const b = sorted(qs.filter(q => q.it.id.startsWith('memo/t/b/'))), w = sorted(qs.filter(q => q.it.id.startsWith('memo/t/q/')));
+  const nb = Math.min(b.length, Math.max(6, 10 - w.length)), nw = Math.min(w.length, 10 - nb);
+  return b.slice(0, nb).concat(w.slice(0, nw));
+}
+// tout ce qui s'entraîne dans le Mémo revient dans la « Révision du jour », au bon moment (même règle que les leçons)
+let MEMO_BANK = null;
+function memoBank() {
+  if (!MEMO_BANK) {
+    const m = new Map(), keys = [...VERBOS.map(v => 'verbo:' + v.inf), 'term:all', 'serestar', 'preguntas', 'escribir', 'pal:tutu', ...Object.keys(PAL).map(k => 'pal:' + k)];
+    keys.forEach(k => memoSteps(k).forEach(s => { if (s.it.id.startsWith('memo/') && !m.has(s.it.id)) m.set(s.it.id, s); }));
+    MEMO_BANK = [...m.values()];
+  }
+  return MEMO_BANK;
+}
+const memoDue = () => memoBank().filter(s => isDue(s.it.id));
 function memoSteps(k) {
   const out = [], push = q => out.push(stepOf(q.it, () => ({type:'choice', kind:'memo', ask:q.ask, hint:q.hint, opts:shuffle(q.opts), why:q.whyF})));
   const vstep = (v, p) => {
     const f = v.f[p][0], parts = f.split(' '), es = `${PERS[p].split(' / ')[0]} ` + (parts.length > 1 ? `{P:${parts[0]}} {V:${parts[1]}}` : `{V:${f}}`);
     push(mq(`v/${v.inf}/${p}`, es, v.f[p][1], `<div class="q-sub">Verbe <b>${v.inf}</b> = ${esc(v.fr)}</div><div class="q-es"><span class="w o">${PERS[p]}</span> <span class="blank"></span></div><div class="q-sub">« ${esc(v.f[p][1])} »</div>`,
       'Choisis la bonne forme du verbe.', verbOpts(v, p).map(q => ({ok:q === p, w:v.f[q][0], html:verbForm(v.f[q][0], q, v)})),
-      o => `<b>${esc(o.w)}</b> va avec <b>${PERS[v.f.findIndex(x => x[0] === o.w)]}</b>. Avec <b>${PERS[p]}</b>, on dit <b>${esc(f)}</b> (${ENDHINT[p]}).`));
+      o => vWhy(v, p, v.f.findIndex(x => x[0] === o.w))));
   };
   const lessonVerb = inf => lessons().filter(visible).flatMap(trainable).filter(it => (it.t === 'p' || it.t === 'qa') && (t => t && FORMS[low(t.t[t.i].t)].inf === inf)(verbTarget(it.t === 'qa' ? it.a.es : it.es)));
   const pairs = (id, list) => list.forEach(([fr, es]) => {
@@ -1737,14 +1807,15 @@ function memoSteps(k) {
     if (id === 'tutu') TUTU.forEach(([es, fr, good], n) => push(mq(`tt/${n}`, es.replace('{X}', good), fr, `<div class="q-es">${esc(es.replace('{X}', '…'))}</div><div class="q-sub">« ${esc(fr)} »</div>`, 'tú ou tu ?',
       ['tú', 'tu'].map(w => ({ok:w === good, w, html:`<b style="font-size:1.4rem">${w}</b>`})), () => `<b>tú</b> (avec accent) = toi, tu. <b>tu</b> (sans accent) = ton, ta. Ici : « ${esc(fr)} » → <b>${good}</b>.`)));
     else pairs('pal/' + id, PAL[id][1]);
-  } else if (k === 'escribir') ESCR.forEach(([good, bad, fr, ex], n) => push(mq(`es/${n}`, good, fr, `<div class="q-sub">Quelle est la bonne écriture de :</div><div class="q-fr">« ${esc(fr)} »</div>`, 'Choisis la phrase bien écrite.',
+  } else if (k === 'term' || k === 'term:all') (k === 'term' ? termPick(termQs()) : termQs()).forEach(push);
+  else if (k === 'escribir') ESCR.forEach(([good, bad, fr, ex], n) => push(mq(`es/${n}`, good, fr, `<div class="q-sub">Quelle est la bonne écriture de :</div><div class="q-fr">« ${esc(fr)} »</div>`, 'Choisis la phrase bien écrite.',
     [good, ...bad].map(w => ({ok:w === good, w, html:`<b style="font-size:1.25rem">${esc(w)}</b>`})), () => `${esc(ex)} On écrit : <b>${esc(good)}</b>.`)));
   return out;
 }
 function vMemoSec(k) {
   const back = 'memo';
   if (k === 'verbos') { const ar = VERBOS.find(v => v.inf === 'hablar'); return bar('Les verbes', back) + `
-    ${ar ? modelAR(ar) + `<div class="btn-row" style="margin:0 0 14px">${tBtn('verbo:hablar', 'S’entraîner : hablar')}</div>` : ''}
+    ${ar ? modelAR(ar) + `<div class="btn-row" style="margin:0 0 14px">${tBtn('term', 'Les terminaisons')}${tBtn('verbo:hablar', 'S’entraîner : hablar')}</div>` : ''}
     <div class="two"><div class="rulec"><span class="lab">Avec yo (je)</span><b>…o / …oy</b>${sHTML('{V:hablo} · {V:tengo} · {V:soy}')}</div>
     <div class="rulec"><span class="lab">Avec tú (tu)</span><b>…s</b>${sHTML('{V:hablas} · {V:tienes} · {V:eres}')}</div>
     <div class="rulec"><span class="lab">Une personne (él, ella, Mafalda)</span><b>…a / …e</b>${sHTML('{V:habla} · {V:tiene} · {V:viene}')}</div>
@@ -1792,8 +1863,9 @@ function modelAR(v, short) {
     <p class="vm-rule">On enlève <b>-ar</b>, puis on ajoute la fin qui va avec la personne.</p>`;
   if (short) return `<div class="vmodel">${head}</div>`;
   return `<div class="vmodel">${head}
-    <div class="vm-rows">${vuP(v).map(p => `<div class="vm-r${p === 2 || p === 5 ? ' vm-key' : ''}"><span class="vm-p"><b>${PERS[p]}</b><small>${esc(PERS_FR[p])}</small></span>${verbForm(v.f[p][0], p, v)}<span class="vm-fr">${esc(v.f[p][1])}</span></div>`).join('')}</div>
-    <p class="vm-note">➜ <b>${esc(v.f[2][0])}</b> : une seule personne (Mafalda, la chica). ➜ <b>${esc(v.f[5][0])}</b> : plusieurs personnes (Manuel y Mafalda).</p></div>`;
+    <div class="vm-rows">${vuP(v).map(p => `<div class="vm-r${p === 2 || p === 5 ? ' vm-key' : ''}"><span class="vm-pp">${PICTO[p]}<span class="vm-p"><b>${PERS[p]}</b><small>${esc(PERS_FR[p])}</small></span></span>${verbForm(v.f[p][0], p, v)}<span class="vm-fr">${esc(v.f[p][1])}</span></div>`).join('')}</div>
+    <p class="vm-note">➜ <b>${esc(v.f[2][0])}</b> : une seule personne (Mafalda, la chica). ➜ <b>${esc(v.f[5][0])}</b> : plusieurs personnes (Manuel y Mafalda).</p>
+    <p class="vm-note">Les dessins : <i class="pdot" style="background:${PME}"></i> moi · <i class="pdot" style="background:${PYOU}"></i> avec une bulle : je parle à cette personne · <i class="pdot" style="background:${POTH}"></i> les autres.</p></div>`;
 }
 function vVerbo(inf) {
   const v = VERBOS.find(x => x.inf === inf); if (!v) return vMemo();
@@ -1821,6 +1893,7 @@ function vEntrenar() {
   // les jeux en haut, pour qu’on les trouve sans faire défiler toutes les leçons
   h += `<section class="grp"><h2 class="grp-t">Jeux</h2><div class="list"><button class="row" data-act="astart" data-k="naves" data-l="_all"><span class="pic row-ic">🛸</span><span class="row-tx"><b>Les vaisseaux</b><small>Avec tous les mots que tu as déjà vus</small></span>${I.play}</button>`
     + (veoPool().length >= 4 ? `<button class="row" data-act="start" data-k="_veo"><span class="pic row-ic">👀</span><span class="row-tx"><b>Veo, veo</b><small>Trouver l’image qui commence par la lettre</small></span>${I.play}</button>` : '') + `</div></section>`;
+  h += `<section class="grp"><h2 class="grp-t">Les verbes</h2><div class="list"><button class="row" data-act="mtrain" data-k="term"><span class="pic row-ic">🧩</span><span class="row-tx"><b>Les terminaisons</b><small>Construis le verbe : HABL + la bonne fin. Puis : avec qui va ce verbe ?</small></span>${I.play}</button></div></section>`;
   units().forEach(u => {
     const ls = lessons().filter(l => l.u === u.id && visible(l) && trainable(l).length);
     if (!ls.length) return;
@@ -1993,7 +2066,7 @@ function why(st, A) {
   if (ex.kind === 'hueco' && good) return `<b>${esc(o.w)}</b> = ${QMEAN[low(o.w)] || ''}.<br>Ici, la question veut dire « ${esc(it.q.fr)} » : ${QWHY[low(good.w)] || ''}, donc <b>${esc(good.w)}</b> (${QMEAN[low(good.w)] || ''}).`;
   if (ex.kind === 'verbo' && good) {
     const f1 = FORMS[low(o.w)], f2 = FORMS[low(good.w)]; if (!f1 || !f2) return '';
-    return `<b>${esc(o.w)}</b> = ${esc(f1.fr)} (avec ${PERS[f1.p]}).<br>Ici il faut <b>${esc(good.w)}</b> = ${esc(f2.fr)} (avec ${PERS[f2.p]}). ${WHYP[f2.p]}`;
+    return `<b>${esc(o.w)}</b> = ${esc(f1.fr)} (avec ${PERS[f1.p]}).<br>Ici il faut <b>${esc(good.w)}</b> = ${esc(f2.fr)} (avec ${PERS[f2.p]}). ${whyP(f2.p, o.w)}`;
   }
   if (ex.kind === 'letra') return `${esc(o.w.toUpperCase())} s’appelle « la ${esc(ALFA_NAME[o.w] || '')} ». ${esc(it.l.toUpperCase())} s’appelle « la ${esc(it.es)} ».`;
   if (ex.type === 'veo' && o.it) return `${esc(o.it.es)} commence par la lettre ${initial(o.it.es).toUpperCase()}. On cherchait la lettre ${initial(it.es).toUpperCase()} : <b>${esc(it.es)}</b>.`;
@@ -2104,11 +2177,15 @@ function buildSession(key, list) {
     steps = pickN(veoPool(), 8).map(it => ({kind:'q', it, ex:exVeo(it)}));
   } else {
     const pool = key === '_repaso' ? allTrain() : (getLesson(key) ? trainable(getLesson(key)) : []);
-    const due = shuffle(pool.filter(it => isDue(it.id))).sort((a, b) => box(a.id) - box(b.id)).slice(0, key === '_repaso' ? 12 : 10);
+    let due = shuffle(pool.filter(it => isDue(it.id))).sort((a, b) => box(a.id) - box(b.id));
+    // Révision du jour : jusqu'à 12 questions, dont au moins 5 du Mémo (verbes…) quand il y en a à revoir
+    const md = key === '_repaso' ? shuffle(memoDue()).sort((a, b) => box(a.it.id) - box(b.it.id)) : [];
+    const nm = Math.min(md.length, Math.max(5, 12 - due.length));
+    due = due.slice(0, key === '_repaso' ? 12 - nm : 10);
     const fresh = key === '_repaso' ? [] : pool.filter(it => !seen(it.id)).slice(0, Math.min(5, 10 - due.length));
     let extra = [];
     if (key !== '_repaso' && due.length + fresh.length < 6) extra = shuffle(pool.filter(it => seen(it.id) && !isDue(it.id))).sort((a, b) => box(a.id) - box(b.id)).slice(0, 8 - due.length - fresh.length);
-    steps = shuffle(due.concat(extra)).map(it => ({kind:'q', it, ex:gen(it)}));
+    steps = shuffle(due.concat(extra).map(it => ({kind:'q', it, ex:gen(it)})).concat(md.slice(0, nm).map(s => ({kind:'q', it:s.it, ex:s.make(), make:s.make}))));
     const pend = [];
     fresh.forEach(it => { steps.push({kind:'intro', it}); pend.push(it); if (pend.length >= 2) { const x = pend.shift(); steps.push({kind:'q', it:x, ex:gen(x)}); } });
     pend.forEach(x => steps.push({kind:'q', it:x, ex:gen(x)}));
@@ -3347,7 +3424,7 @@ window.__esp = {navRound, startCustom, orderable, exOrder, glossFor, twin, sprea
   // pour les contrôles : affiche un exercice donné, sans toucher à la progression
   testStep:(it, ex) => { SES = {key:'_t', steps:[{kind:'q', it, ex, retry:true}], i:0, ans:null, first:0, total:1, errs:[], practice:false};
     current = {fn:vSesion, args:['_t'], q:new URLSearchParams()}; render(); return app.innerText; },
-  exVerbo, verbTarget, QR, payloadObj, packPayload, importLink, ses:() => SES, lessons, gen, parse, pairQA, persoLesson, buildSession, S:() => S, plain, initial, veoPool, VERBOS, CORR, LEX, FORMS, verbOpts, vuP, PERS};
+  exVerbo, verbTarget, QR, payloadObj, packPayload, importLink, ses:() => SES, lessons, gen, parse, pairQA, persoLesson, buildSession, S:() => S, plain, initial, veoPool, VERBOS, CORR, LEX, FORMS, verbOpts, vuP, PERS, termQs, termPick, memoBank, dueItems, PICTO, whyP, vWhy};
 </script>
 </body>
 </html>
