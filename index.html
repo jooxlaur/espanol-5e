@@ -51,21 +51,29 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .lab{display:block;font-size:.78rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
 .fecha-txt{display:block;font-size:clamp(20px,3.4vw,28px);font-weight:700;line-height:1.25;margin:2px 0}
 .fecha-fr{display:block;color:var(--ink2);font-size:.95rem}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-height:clamp(158px,22vh,230px);box-shadow:var(--sh);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.tile .ti{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);margin-bottom:6px}
-.tile .ti svg{width:28px;height:28px}
-.tile b{font-size:1.25rem;line-height:1.2}
-.tile small{color:var(--ink2);font-size:.92rem;line-height:1.35}
-.tile .badge{margin-top:auto;font-size:.85rem;font-weight:700;color:var(--ok);background:var(--okbg);border-radius:999px;padding:3px 10px}
-.resume{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:14px 18px;border-radius:var(--r2);border:1px dashed var(--line2);color:var(--ink2)}
-.resume b{color:var(--ink)}
-.resume svg{margin-left:auto}
+/* accueil : la date et « En classe » côte à côte, puis les parties qui s'ouvrent (unités, Bonus) */
+.hduo{display:grid;grid-template-columns:1.7fr 1fr;gap:12px;margin-bottom:14px}
+.hduo .fecha-card{margin:0;height:100%}
+.hsos .fecha-txt{font-size:clamp(18px,2.6vw,22px)}
+.hsec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);margin-top:12px;scroll-margin-top:10px}
+.hsec>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:78px;cursor:pointer;border-radius:var(--r)}
+.hsec>summary::-webkit-details-marker{display:none}
+.hsec-n{width:48px;height:48px;border-radius:14px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:1.35rem;flex:none}
+.hsec-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.hsec-t b{font-size:1.12rem;line-height:1.25}
+.hsec-t small{color:var(--ink2);font-size:.88rem;line-height:1.3}
+.hsec-t .pbar{margin-top:6px}
+.hsec-c{display:grid;place-items:center;color:var(--ink3);transition:transform .2s;flex:none}
+.hsec[open]>summary .hsec-c{transform:rotate(90deg)}
+.hsec[open]>summary{border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0}
+.hsec-b{padding:14px;display:flex;flex-direction:column;gap:10px}
+.hdue{font-size:.8rem;font-weight:700;color:var(--ok);background:var(--okbg);border-radius:999px;padding:3px 10px;white-space:nowrap;flex:none}
+.hsub{font-size:.8rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin:6px 4px 0}
+.hsub:first-child{margin-top:0}
+.row.cur{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.rtag{font-size:.74rem;font-weight:750;color:#fff;background:var(--brand);border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap}
 
 /* listes */
-.grp{margin-top:18px}
-.grp-t{font-size:1rem;font-weight:750;margin:0 4px 10px}
-.grp-t span{display:block;font-weight:400;color:var(--ink2);font-size:.88rem}
 .list{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:12px 16px;min-height:68px}
 .row-ic{font-size:30px;width:46px;height:46px;flex:none}
@@ -411,10 +419,6 @@ input.winput{font-size:1.7rem;text-align:center;max-width:440px;min-height:64px;
 .qrow .tbtn,.vcard .tbtn,.row .tbtn{margin:0}
 @media (max-width:560px){.qrow{grid-template-columns:1fr}.vlines>div{grid-template-columns:64px 1fr}}
 /* mémo */
-.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:16px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:104px}
-.mcard b{font-size:1.1rem}
-.mcard small{color:var(--ink2);line-height:1.35}
 .vr{display:grid;grid-template-columns:118px 1fr auto;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
 .pers b{display:block;font-size:1.15rem}
 .pers small{color:var(--ink2)}
@@ -449,6 +453,12 @@ u.vend,.vend{color:#B91C1C;font-weight:800;text-decoration:underline;text-decora
 .tb-x{display:inline-block;min-width:1.3em;border-bottom:4px dashed #B91C1C;color:#B91C1C;text-align:center;letter-spacing:0}
 .tb-o{font-size:1.6rem;font-weight:700;color:var(--ink2)}
 .tb-o .vend{font-size:2rem;text-decoration:none}
+/* la fin du verbe à écrire avec des lettres : une case par lettre, en rouge comme la fin du verbe */
+.fin{display:inline-flex;gap:.14em;margin-left:.1em;vertical-align:baseline}
+.fin-l{display:inline-grid;place-items:center;min-width:.9em;height:1.15em;padding:0 .06em;border:3px dashed #D88A8A;border-radius:8px;background:#FEF5F5;color:#B91C1C;font:inherit;letter-spacing:0;line-height:1}
+.fin-l.on{border:3px solid #B91C1C;background:#fff;cursor:pointer}
+.tb .vend,.tb .fin-l,.tb-o.up .vend{text-transform:uppercase}
+.vm-ok{color:var(--ok);font-weight:800;margin-left:6px}
 .po{display:grid;grid-template-columns:72px 150px;align-items:center;justify-content:center;justify-items:start;gap:12px;text-align:left}
 .po .ppic{justify-self:center}
 .po .ppic{width:66px;height:44px}
@@ -520,8 +530,9 @@ input[type=text],select{padding:11px 14px;border:1px solid var(--line2);border-r
   .app{padding-left:14px;padding-right:14px}
   .lt{min-width:50px;height:52px;font-size:1.4rem}
   .flip{aspect-ratio:1.1}
-  .tile{min-height:132px;padding:16px}
-  .mgrid,.two{grid-template-columns:1fr}
+  .hduo,.two{grid-template-columns:1fr}
+  .hsec>summary{padding:12px 14px;gap:12px}
+  .hsec-b{padding:12px 10px}
   .vr{grid-template-columns:86px 1fr auto}
   .prow,.pin{grid-template-columns:1fr}
   .dchips{grid-column:1}
@@ -544,7 +555,7 @@ input[type=text],select{padding:11px 14px;border:1px solid var(--line2);border-r
    2. Outils de langue       5. Écrans
    3. Données de l’appareil  6. Exercices
    ====================================================================== */
-const VERSION = '1.15 — 04/12/2026';
+const VERSION = '1.16 — 04/12/2026';
 
 /* ---------------------------------------------------------------- 1. COURS */
 const UNIDADES = [
@@ -947,7 +958,7 @@ const VERBOS = [
 ];
 // la fin du verbe (ce qui change avec la personne) : pour un verbe en -AR, tout ce qui suit le radical (habl-o, habl-amos…)
 function verbEnd(core, p, v) {
-  if (v && v.reg === 'ar') { const stem = stemOf(v); if (core.startsWith(stem) && core.length > stem.length) return core.length - stem.length; }
+  if (v && v.reg === 'ar') { const stem = stemOf(v); if (low(core).startsWith(stem) && core.length > stem.length) return core.length - stem.length; }   // aussi avec une majuscule (Hablo)
   const ends = ENDS[p] || [];
   const e = ends.find(x => core.endsWith(x) && core.length > x.length); return e ? e.length : 0;
 }
@@ -1095,6 +1106,7 @@ function renderS(toks, o) {
     if (!isWord(k)) { chunk += `<span class="pu">${esc(k.t)}</span>`; return; }
     wi++;
     if (o.blank === i) { chunk += '<span class="blank" aria-label="mot manquant"></span>'; return; }
+    if (o.put && o.put[i] != null) { chunk += o.put[i]; return; }   // un mot remplacé (ex. le verbe à construire : HABL + ?)
     let txt = esc(k.t), cls = 'w ' + (k.r ? k.r.toLowerCase() : 'n');
     const hidden = o.cases && !(o.rev && o.rev[i]);
     if (hidden) cls += ' hid';
@@ -1203,7 +1215,7 @@ function initial(es) {
 
 /* ------------------------------------------------- 3. DONNÉES DE L’APPAREIL */
 const KEY = 'espanol5e';
-const DEF = () => ({v:1, prog:{}, hist:{}, last:null,
+const DEF = () => ({v:1, prog:{}, hist:{}, last:null, open:{},
   user:{units:[], lessons:[], items:[]},
   perso:{prenom:'', genero:'chico', grupo:'B', colegio:'', materia:'', color:'', tutor:'', profs:{}},
   set:{voz:true, lento:false, grande:false, couleurs:'douces', sens:'mix', ecrire:'letras', blocs:true, jeu:true},
@@ -1399,8 +1411,8 @@ function pic(img) {
 const app = $('#app');
 let current = null, UI = {fr:false, es:false, vue:'phrase', rev:{}, step:{}, dlg:{}, toks:{}, alfa:null, form:null, pin:'', pick:{}, plan:null};
 const routes = [
-  [/^$/, vHome], [/^lecciones$/, vLecciones], [/^l\/([^/]+)$/, vLeccion], [/^f\/([^/]+)\/(\d+)$/, vFocus],
-  [/^d\/([^/]+)\/(\d+)$/, vDialogo], [/^entrenar$/, vEntrenar], [/^s\/([^/]+)$/, vSesion], [/^memo$/, vMemo],
+  [/^$/, vHome], [/^l\/([^/]+)$/, vLeccion], [/^f\/([^/]+)\/(\d+)$/, vFocus],
+  [/^d\/([^/]+)\/(\d+)$/, vDialogo], [/^s\/([^/]+)$/, vSesion],
   [/^memo\/([^/]+)$/, vMemoSec], [/^verbo\/([^/]+)$/, vVerbo], [/^fecha$/, vFecha], [/^sos$/, vSos], [/^sos\/(\d+)$/, vSosUno],
   [/^ajustes$/, vAjustes], [/^perso$/, vPerso], [/^anadir$/, vAnadir], [/^mios$/, vMios], [/^qr$/, vQR],
   [/^aprender\/([^/]+)$/, vAprender], [/^album$/, vAlbum], [/^cofre$/, vCofre], [/^act\/(cartes|escribir|asociar|naves)\/([^/]+)$/, vActividad],
@@ -1410,12 +1422,23 @@ function route() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
   let [path, qs] = h.split('?');
   if (isEleve() && (/^(ajustes|perso|anadir|mios|qr)/.test(path) || (/^memo|^verbo/.test(path) && !S.eleve.memo) || (/^sos/.test(path) && !S.eleve.sos))) path = '';
+  // les anciens écrans « Leçons », « Apprendre » et « Mémo » sont maintenant des parties de l'accueil
+  if (path === 'lecciones' || path === 'entrenar') path = '';
+  if (path === 'memo') { path = ''; qs = 'u=bonus'; }
   current = null;
   for (const [re, fn] of routes) { const m = path.match(re); if (m) { current = {fn, args:m.slice(1), q:new URLSearchParams(qs || '')}; break; } }
   if (!current) current = {fn:vHome, args:[], q:new URLSearchParams()};
   render();
   window.scrollTo(0, 0);
+  // retour à l'accueil depuis une leçon ou le Bonus : on retrouve la partie ouverte, à l'écran
+  const u = current.fn === vHome && current.q.get('u'), el = u && document.getElementById('h-' + u);
+  if (el) el.scrollIntoView({block:'start'});
 }
+// l'appli se souvient des parties ouvertes ou fermées de l'accueil
+app.addEventListener('toggle', e => {
+  const d = e.target; if (!d.classList || !d.classList.contains('hsec')) return;
+  if (isOpen(d.dataset.u) !== d.open) { S.open[d.dataset.u] = d.open; save(); }
+}, true);
 let AFTER = null;
 function render() {
   if (!current) return;
@@ -1435,37 +1458,71 @@ function fechaParts(d) { return {dia:DIAS[d.getDay()], n:d.getDate(), num:NUMERO
 const fechaTxt = d => { const f = fechaParts(d); return `${f.dia}, ${f.n} (${f.num}) de ${f.mes}`; };
 const fechaFr = d => `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`;
 
-/* --- Accueil --- */
+/* --- Accueil : tout est ici. Chaque unité et le Bonus s'ouvrent et se ferment ; l'appli s'en souvient. --- */
+// la partie d'une leçon : son unité, ou « Mes ajouts » si son unité n'existe pas
+const unitOf = L => units().some(u => u.id === L.u) ? L.u : 'mine';
+// l'unité en cours : celle de la dernière leçon ouverte, sinon la dernière unité qui a des leçons
+function curUnit() {
+  const L = S.last && getLesson(S.last); if (L && visible(L)) return unitOf(L);
+  const us = units().filter(u => lessons().some(l => l.u === u.id && visible(l)));
+  return us.length ? us[us.length - 1].id : '';
+}
+const isOpen = id => S.open[id] != null ? !!S.open[id] : id === curUnit();
+const hsec = (id, n, t, sub, badge, body) => `<details class="hsec" id="h-${id}" data-u="${id}"${isOpen(id) ? ' open' : ''}><summary><span class="hsec-n" aria-hidden="true">${n}</span><span class="hsec-t"><b>${t}</b>${sub}</span>${badge}<span class="hsec-c">${I.next}</span></summary><div class="hsec-b">${body}</div></details>`;
+// une forme de verbe est « sue » quand sa question de « Les terminaisons » a été réussie 3 fois, à des jours différents
+const formSue = (v, p) => box(`memo/t/${v.reg === 'ar' ? 'b' : 'q'}/${v.inf}/${p}`) >= 3;
+const okSue = (v, p) => formSue(v, p) ? '<b class="vm-ok" title="Forme sue" aria-label="forme sue">✓</b>' : '';
+function formsSues() { let k = 0, n = 0; VERBOS.forEach(v => vuP(v).forEach(p => { n++; if (formSue(v, p)) k++; })); return {k, n}; }
+// les pages du Mémo, rangées dans le Bonus : [page, titre, ce qu'on y trouve, dessin]
+const MEMO = [
+  ['verbos', 'Les tableaux des verbes', 'hablar et ses 6 personnes · soy, tengo, vengo…', '📖'],
+  ['ser-estar', 'Soy ou estoy ?', 'Les deux veulent dire « je suis »', '🪪'],
+  ['palabras', 'Les petits mots', 'mi, tu, su · me, te, se · el, la…', '🔗'],
+  ['preguntas', 'Les mots-questions', '¿Cómo? ¿Quién? ¿Cuál? ¿Qué?…', '❓'],
+  ['escribir', 'Bien écrire', '¿ ¡ à l’envers, accents, la date', '✍️'],
+  ['alfabeto', 'L’alphabet', 'a, be, ce… et les astuces', '🔤'],
+  ['fechas', 'Jours, mois, nombres', 'lunes, martes… enero… uno, dos…', '📅'],
+];
+const vMemo = () => vHome(new URLSearchParams('u=bonus'));
 function vHome() {
-  const d = new Date(), due = dueItems().length, L = S.last && getLesson(S.last), E = isEleve();
-  const tile = (go, icn, t, s, badge) => `<button class="tile" data-go="${go}"><span class="ti">${icn}</span><b>${t}</b><small>${s}</small>${badge ? `<span class="badge">${badge}</span>` : ''}</button>`;
-  return `<div class="brand"><div class="logo" aria-hidden="true">¡Ñ!</div><div><div class="brand-t">Español 5e</div>${E ? '<span class="mode-e">Mode élève</span>' : '<div class="brand-s">Mon cours d’espagnol</div>'}</div>
+  const d = new Date(), due = dueItems().length, E = isEleve(), kn = knownTotal(), tot = allTrain().length, ask = current && current.q && current.q.get('u');
+  if (ask && !S.open[ask]) { S.open[ask] = true; save(); }
+  const row = (attrs, icn, t, s, end) => `<button class="row" ${attrs}><span class="pic row-ic">${icn}</span><span class="row-tx"><b>${t}</b><small>${s}</small></span>${end || I.next}</button>`;
+  let h = `<div class="brand"><div class="logo" aria-hidden="true">¡Ñ!</div><div><div class="brand-t">Español 5e</div>${E ? '<span class="mode-e">Mode élève</span>' : '<div class="brand-s">Mon cours d’espagnol</div>'}</div>
     ${E ? `<button class="ib" data-act="lock" aria-label="Espace adulte (code)">${I.lock}</button>` : `<button class="ib" data-go="ajustes" aria-label="Réglages">${I.set}</button>`}</div>
   ${heroHTML()}
-  <button class="fecha-card" data-go="fecha"><span class="ic">${I.cal}</span><span><span class="lab">Fecha · la date du jour</span><span class="fecha-txt">${fechaTxt(d)}</span><span class="fecha-fr">${fechaFr(d)}</span></span></button>
-  <div class="tiles">
-    ${tile('lecciones', I.book, 'Leçons', 'Comprendre les phrases et les mots du cours')}
-    ${tile('entrenar', I.target, 'Apprendre', 'Cartes, écrire, assembler, associer…', due ? `${due} à revoir aujourd’hui` : '')}
-    ${!E || S.eleve.memo ? tile('memo', I.grid, 'Mémo', 'Verbes, mots-questions, alphabet') : ''}
-    ${!E || S.eleve.sos ? tile('sos', I.help, 'En classe', '¿Cómo se dice? No comprendo…') : ''}
-  </div>
-  ${L && visible(L) ? `<button class="resume" data-go="l/${L.id}">Reprendre : <b>${esc(L.es)}</b>${I.next}</button>` : ''}`;
-}
-
-/* --- Leçons --- */
-function lessonRow(L) {
-  const tr = trainable(L), k = tr.filter(known).length;
-  return `<button class="row" data-go="l/${L.id}"><span class="pic row-ic">${esc(L.icon || '📘')}</span><span class="row-tx"><b>${esc(L.es)}${L.perso ? '<span class="lock">sur cette tablette</span>' : ''}</b><small>${esc(L.fr)}</small>${tr.length ? pbar(k, tr.length) : ''}</span>${I.next}</button>`;
-}
-function vLecciones() {
-  let h = bar('Leçons', '');
-  units().forEach(u => {
-    const ls = lessons().filter(l => l.u === u.id && visible(l));
-    if (ls.length) h += `<section class="grp"><h2 class="grp-t">${esc(u.es)}<span>${esc(u.fr)}</span></h2><div class="list">${ls.map(lessonRow).join('')}</div></section>`;
-  });
+  <div class="hduo"${!E || S.eleve.sos ? '' : ' style="grid-template-columns:1fr"'}>
+    <button class="fecha-card" data-go="fecha"><span class="ic">${I.cal}</span><span><span class="lab">Fecha · la date du jour</span><span class="fecha-txt">${fechaTxt(d)}</span><span class="fecha-fr">${fechaFr(d)}</span></span></button>
+    ${!E || S.eleve.sos ? `<button class="fecha-card hsos" data-go="sos"><span class="ic">${I.help}</span><span><span class="lab">En classe</span><span class="fecha-txt">¿Cómo se dice?</span><span class="fecha-fr">Pour demander de l’aide</span></span></button>` : ''}
+  </div>`;
+  // ce que je sais, et la révision du jour (la mission de Llamita reste le bouton principal quand le jeu est là)
+  if (tot) h += `<div class="stats"><div><div class="stat-n">${kn}</div><small>mots et phrases sus sur ${tot}</small><small>Su = réussi 3 fois, à des jours différents.</small></div>${spark()}</div>`;
+  if (due) h += `<button class="btn ${jeu() ? 'ghost ' : ''}wide" data-act="start" data-k="_repaso">${I.redo} Révision du jour · ${due} à revoir</button>`;
+  // les unités, puis les leçons ajoutées
+  const parts = units().map((u, n) => [u.id, String(n + 1), esc(u.es), esc(u.fr), lessons().filter(l => l.u === u.id && visible(l))]);
   const orphan = lessons().filter(l => visible(l) && !units().some(u => u.id === l.u));
-  if (orphan.length) h += `<section class="grp"><h2 class="grp-t">Mes ajouts</h2><div class="list">${orphan.map(lessonRow).join('')}</div></section>`;
+  if (orphan.length) parts.push(['mine', '+', 'Mes ajouts', 'Les leçons ajoutées sur cette tablette', orphan]);
+  parts.forEach(([id, n, t, fr, ls]) => {
+    if (!ls.length) return;
+    const tr = ls.flatMap(trainable), k = tr.filter(known).length, dn = tr.filter(it => isDue(it.id)).length;
+    h += hsec(id, n, t, `<small>${fr} · ${ls.length} leçon${ls.length > 1 ? 's' : ''}${tr.length ? ` · ${k} / ${tr.length} sus` : ''}</small>${tr.length ? pbar(k, tr.length) : ''}`, dn ? `<span class="hdue">${dn} à revoir</span>` : '', ls.map(lessonRow).join(''));
+  });
+  // le Bonus : les jeux et tout ce qui s'entraîne en dehors des leçons
+  const fs = formsSues(), memoOk = !E || S.eleve.memo;
+  let b = `<h3 class="hsub">Jeux</h3>` + row('data-act="astart" data-k="naves" data-l="_all"', '🛸', 'Les vaisseaux', 'Avec tous les mots que tu as déjà vus', I.play)
+    + (veoPool().length >= 4 ? row('data-act="start" data-k="_veo"', '👀', 'Veo, veo', 'Trouver l’image qui commence par la lettre', I.play) : '');
+  b += `<h3 class="hsub">Les verbes</h3>` + row('data-act="mtrain" data-k="term"', '🧩', 'Les terminaisons', `Construis le verbe : HABL + la bonne fin · ${fs.k} / ${fs.n} formes sues`, I.play);
+  if (memoOk) {
+    b += MEMO.slice(0, 2).map(([k, t, s, icn]) => row(`data-go="memo/${k}"`, icn, t, s)).join('');
+    b += `<h3 class="hsub">Les mots</h3>` + MEMO.slice(2).map(([k, t, s, icn]) => row(`data-go="memo/${k}"`, icn, t, s)).join('');
+    b += `<h3 class="hsub">Le code couleur</h3><div class="legend" style="justify-content:flex-start;margin:0 4px"><span><span class="w v">verbe</span> encadré</span><span><span class="w q">mot-question</span> souligné</span><span><span class="w p">petit mot</span> entouré</span><span><span class="w o">(yo)</span> facultatif</span></div>`;
+  }
+  h += hsec('bonus', '🎁', 'Bonus', `<small>Jeux · verbes · petits mots · alphabet · dates</small>`, '', b);
   return h;
+}
+function lessonRow(L) {
+  const tr = trainable(L), k = tr.filter(known).length, cur = L.id === S.last;
+  return `<button class="row${cur ? ' cur' : ''}" data-go="l/${L.id}"><span class="pic row-ic">${esc(L.icon || '📘')}</span><span class="row-tx"><b>${esc(L.es)}${L.perso ? '<span class="lock">sur cette tablette</span>' : ''}${cur ? '<span class="rtag">Reprendre</span>' : ''}</b><small>${esc(L.fr)}</small>${tr.length ? pbar(k, tr.length) : ''}</span>${I.next}</button>`;
 }
 function alfaBlock() {
   const a = UI.alfa && ALFA.find(x => x[0] === UI.alfa);
@@ -1480,11 +1537,11 @@ function alfaBlock() {
 }
 function vLeccion(id) {
   const L = getLesson(id);
-  if (!L || !visible(L)) return bar('Leçon introuvable', 'lecciones');
+  if (!L || !visible(L)) return bar('Leçon introuvable', '');
   if (S.last !== id) { S.last = id; save(); }
   const tr = trainable(L), its = L.items.map((it, i) => [it, i]);
   const dl = its.filter(([it]) => it.t === 'd'), qa = its.filter(([it]) => it.t === 'qa'), ph = its.filter(([it]) => it.t === 'p'), wd = its.filter(([it]) => it.t === 'w');
-  let h = bar(esc(L.es), 'lecciones');
+  let h = bar(esc(L.es), `?u=${unitOf(L)}`);
   h += `<div class="lh"><span class="pic">${esc(L.icon || '📘')}</span><div><h2>${esc(L.es)}</h2><p>${esc(L.fr)}</p></div></div>`;
   if (L.intro) h += `<p class="intro">${L.intro}</p>`;
   if (L.map) h += `<figure class="lmap"><div class="mscroll"><img src="${L.map.src}" alt="${esc(L.map.alt)}" width="623" height="357"></div><p class="mhint">Fais glisser la carte avec le doigt →</p><figcaption>${L.map.leg}</figcaption></figure>`;
@@ -1510,7 +1567,7 @@ function vLeccion(id) {
 function vFocus(lid, idx) {
   const L = getLesson(lid); idx = +idx;
   const it = L && L.items[idx];
-  if (!it || !visible(L)) return bar('Introuvable', 'lecciones');
+  if (!it || !visible(L)) return bar('Introuvable', '');
   if (it.t === 'd') return vDialogo(lid, idx);
   if (it.t === 'l') return bar(esc(L.es), `l/${lid}`) + `<div class="fx"><div class="q-letter">${it.l.toUpperCase()}</div><div class="big">la ${esc(it.es)}</div>${sayBtn(it.es, 'Écouter')}</div>`;
   const nav = L.items.map((x, j) => j).filter(j => ['w', 'p', 'qa'].includes(L.items[j].t));
@@ -1579,7 +1636,7 @@ function vFocus(lid, idx) {
 /* --- Dialogues : lire, pas à pas, jouer un rôle --- */
 function vDialogo(lid, idx) {
   const L = getLesson(lid), it = L && L.items[+idx];
-  if (!it || it.t !== 'd' || !visible(L)) return bar('Introuvable', 'lecciones');
+  if (!it || it.t !== 'd' || !visible(L)) return bar('Introuvable', '');
   const key = lid + ':' + idx;
   const st = UI.dlg[key] || (UI.dlg[key] = {mode:'todo', n:1, rol:null, open:{}, fr:{}});
   const who = [...new Set(it.lines.map(l => l.w))], N = it.lines.length;
@@ -1651,78 +1708,7 @@ function vSosUno(n) {
   return bar('En classe', 'sos') + `<div class="fx"><span class="pic xl">${s[0]}</span><div class="big">${sHTML(it.es)}</div><div class="fr">${esc(it.fr)}</div>${sayBtn(speakText(it.es), 'Écouter')}${it.note ? `<div class="note">💡 ${esc(it.note)}</div>` : ''}</div>`;
 }
 
-/* --- Mémo --- */
-const MEMO = [
-  ['verbos', 'Les verbes', 'hablar et ses 6 personnes · soy, estoy, tengo…'],
-  ['ser-estar', 'Soy ou estoy ?', 'Les deux veulent dire « je suis »'],
-  ['preguntas', 'Les mots-questions', '¿Cómo? ¿Quién? ¿Cuál? ¿Qué?…'],
-  ['palabras', 'Les petits mots', 'mi, tu, su · me, te, se · el, la…'],
-  ['alfabeto', 'L’alphabet', 'a, be, ce… et les astuces'],
-  ['escribir', 'Bien écrire', '¿ ¡ à l’envers, accents, la date'],
-  ['fechas', 'Jours, mois, nombres', 'lunes, martes… enero… uno, dos…'],
-];
-function vMemo() {
-  return bar('Mémo', '') + `<div class="mgrid">${MEMO.map(([k, t, s]) => `<button class="mcard" data-go="memo/${k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>
-  <h3 class="sec-t">Le code couleur</h3><div class="box"><div class="legend" style="justify-content:flex-start;font-size:1rem">
-  <span><span class="w v">verbe</span> encadré</span><span><span class="w q">mot-question</span> souligné</span><span><span class="w p">petit mot</span> entouré</span><span><span class="w o">(yo)</span> facultatif</span></div></div>`;
-}
-function vMemoSecAncien(k) {   // ancienne version, gardée hors service le temps de la v1.5
-  const back = 'memo';
-  if (k === 'verbos') return bar('Les verbes', back) + `<div class="box"><h3>La règle à retenir</h3>
-    <p>Avec <b>yo</b> (je), le verbe finit par <b>o</b> : ${sHTML('{V:llamo} · {V:tengo} · {V:estudio}')} — ou par <b>oy</b> : ${sHTML('{V:soy} · {V:estoy}')}</p>
-    <p>Avec <b>tú</b> (tu), le verbe finit par <b>s</b> : ${sHTML('{V:llamas} · {V:tienes} · {V:eres} · {V:estás}')}</p></div>
-    <div class="list">${VERBOS.map(v => `<button class="row" data-go="verbo/${v.inf}"><span class="row-tx"><b>${v.inf}</b><small>${esc(v.fr)}${v.sens ? ' — ' + esc(v.sens) : ''}</small></span><span class="muted">${v.f.map(f => f[0]).join(' · ')}</span>${I.next}</button>`).join('')}</div>`;
-  if (k === 'ser-estar') return bar('Soy ou estoy ?', back) + `<p class="muted" style="margin:0 0 12px">En français on dit « je suis » dans les deux cas. En espagnol, il y a deux verbes.</p>
-    <div class="two"><div class="box"><h3>🪪 SOY (ser)</h3><p><b>Qui je suis</b> : mon nom, garçon ou fille, d’où je viens.</p>
-      <p>${sHTML('{V:Soy} Mateo.')}</p><p>${sHTML('{V:Soy} un chico.')}</p><p>${sHTML('{V:Soy} español.')}</p><p>${sHTML('{V:Soy} de Andalucía.')}</p></div>
-    <div class="box"><h3>📍 ESTOY (estar)</h3><p><b>Où je suis</b>, <b>comment je vais</b>.</p>
-      <p>${sHTML('{V:Estoy} en primero de ESO.')}</p><p>${sHTML('Hoy {V:estoy} bien.')}</p><p>${sHTML('¡{V:Estoy}!')} <span class="muted">(je suis là)</span></p></div></div>
-    <div class="box"><h3>Le tableau du cours</h3><table class="tbl">
-      <tr><td>Je me trouve en 5e</td><td>${sHTML('({O:yo}) {V:estoy} en primero de ESO')}</td></tr>
-      <tr><td>Je me sens…</td><td>${sHTML('({O:yo}) {V:estoy}…')}</td></tr>
-      <tr><td>Je suis…</td><td>${sHTML('({O:yo}) {V:soy}…')}</td></tr>
-      <tr><td>Je m’appelle…</td><td>${sHTML('({O:yo}) {P:me} {V:llamo}…')}</td></tr>
-      <tr><td>J’ai…</td><td>${sHTML('({O:yo}) {V:tengo}…')}</td></tr></table></div>`;
-  if (k === 'preguntas') {
-    const Qs = [['¿Cómo?', 'Comment ?', '¿{Q:Cómo} {P:te} {V:llamas}?'], ['¿Quién?', 'Qui ?', '¿{Q:Quién} {V:eres}?'], ['¿Cuál?', 'Quel, quelle (est…) ?', '¿{Q:Cuál} {V:es} {P:tu} color favorito?'],
-      ['¿Qué?', 'Quel (jour…) ? Que, quoi ?', '¿{Q:Qué} día {V:tienes} clase de plástica?'], ['¿En qué?', 'Dans quel… ?', '¿{Q:En qué} colegio {V:estudias}?'],
-      ['¿De dónde?', 'D’où ?', '¿{Q:De dónde} {V:vienes}?'], ['¿De qué color?', 'De quelle couleur ?', '¿{Q:De qué color} {V:es} el pantalón?'], ['¿De qué nacionalidad?', 'De quelle nationalité ?', '¿{Q:De qué nacionalidad} {V:eres}?']];
-    return bar('Les mots-questions', back) + `<div class="box"><table class="tbl">${Qs.map(([w, f, ex]) => `<tr><td><span class="w q">${w}</span><br><small class="muted">${f}</small></td><td>${sHTML(ex)}</td></tr>`).join('')}</table></div>
-    <div class="note">💡 Les mots-questions ont toujours un <b>accent</b> : cómo, quién, cuál, qué, dónde.</div>`;
-  }
-  if (k === 'palabras') return bar('Les petits mots', back) + `<div class="two">
-    <div class="box"><h3>À qui ?</h3><table class="tbl"><tr><td>mon, ma</td><td><span class="w p">mi</span></td></tr><tr><td>ton, ta</td><td><span class="w p">tu</span></td></tr><tr><td>son, sa</td><td><span class="w p">su</span></td></tr><tr><td>mes</td><td><span class="w p">mis</span></td></tr></table></div>
-    <div class="box"><h3>S’appeler</h3><table class="tbl"><tr><td>je m’appelle</td><td>${sHTML('{P:me} {V:llamo}')}</td></tr><tr><td>tu t’appelles</td><td>${sHTML('{P:te} {V:llamas}')}</td></tr><tr><td>il / elle s’appelle</td><td>${sHTML('{P:se} {V:llama}')}</td></tr></table></div>
-    <div class="box"><h3>tú ou tu ?</h3><p><b>tú</b> (avec accent) = toi, tu : ${sHTML('¿Y tú?')}</p><p><b>tu</b> (sans accent) = ton, ta : ${sHTML('{P:tu} nombre')}</p></div>
-    <div class="box"><h3>Les personnes</h3><table class="tbl"><tr><td>je, moi</td><td>yo</td></tr><tr><td>tu, toi</td><td>tú</td></tr><tr><td>il / elle</td><td>él / ella</td></tr></table></div>
-    <div class="box"><h3>Mots utiles</h3><table class="tbl"><tr><td>le / la</td><td>el / la</td></tr><tr><td>un / une</td><td>un / una</td></tr><tr><td>et</td><td>y</td></tr><tr><td>au (dans le)</td><td>en el</td></tr></table></div>
-    <div class="box"><h3>En classe</h3><table class="tbl"><tr><td>aujourd’hui</td><td>hoy</td></tr><tr><td>la date</td><td>la fecha</td></tr><tr><td>le jour</td><td>el día</td></tr><tr><td>le cours</td><td>la clase</td></tr></table></div></div>`;
-  if (k === 'alfabeto') return bar('L’alphabet', back) + alfaBlock();
-  if (k === 'escribir') return bar('Bien écrire', back) + `
-    <div class="box"><h3>¿ ¡ à l’envers au début</h3><p>On ouvre la question avec <b>¿</b> et l’exclamation avec <b>¡</b>.</p><p>${sHTML('¿{Q:Qué} tal?')} · ${sHTML('¡Hola!')}</p></div>
-    <div class="box"><h3>Les accents</h3><p>Les mots-questions ont un accent : ${sHTML('¿{Q:Cómo}? ¿{Q:Quién}? ¿{Q:Cuál}? ¿{Q:Qué}?')}</p><p><b>tú</b> = toi · <b>tu</b> = ton, ta</p></div>
-    <div class="box"><h3>La date</h3><p>Jour, nombre (en lettres) <b>de</b> mois — sans majuscule :</p><p class="s" style="font-size:1.3rem">Fecha: jueves, 8 (ocho) de octubre</p><button class="btn ghost sm" data-go="fecha">${I.cal} La date d’aujourd’hui</button></div>
-    <div class="box"><h3>Fille ou garçon</h3><p>${sHTML('un chico → una chica')} · ${sHTML('un alumno → una alumna')} · ${sHTML('español → española')} · ${sHTML('francés → francesa')}</p></div>`;
-  if (k === 'fechas') return bar('Jours, mois, nombres', back) + `<div class="list">
-    ${visible(getLesson('fecha')) ? `<button class="row" data-go="l/fecha"><span class="pic row-ic">📅</span><span class="row-tx"><b>Los días y la fecha</b><small>${DIAS.slice(1).concat('domingo').join(', ')}</small></span>${I.next}</button>` : ''}
-    ${visible(getLesson('numeros')) ? `<button class="row" data-go="l/numeros"><span class="pic row-ic">🔢</span><span class="row-tx"><b>Los números</b><small>uno, dos, tres… treinta y uno</small></span>${I.next}</button>` : ''}
-    <button class="row" data-go="fecha"><span class="pic row-ic">🗓️</span><span class="row-tx"><b>La date du jour</b><small>${fechaTxt(new Date())}</small></span>${I.next}</button></div>`;
-  return vMemo();
-}
-function vVerboAncien(inf) {
-  const v = VERBOS.find(x => x.inf === inf); if (!v) return vMemo();
-  const rows = v.f.map(([form, fr], p) => {
-    const parts = form.split(' '), core = parts.pop(), pre = parts.length ? `<span class="w p">${parts[0]}</span> ` : '';
-    let inner = esc(core);
-    if (p === 0) { const n = core.endsWith('oy') ? 2 : core.endsWith('o') ? 1 : 0; if (n) inner = esc(core.slice(0, -n)) + `<u>${esc(core.slice(-n))}</u>`; }
-    if (p === 1 && core.endsWith('s')) inner = esc(core.slice(0, -1)) + '<u>s</u>';
-    return `<div class="vr"><div class="pers"><b>${PERS[p]}</b><small>${PERS_FR[p]}</small></div><div><div class="vform"><span class="s">${pre}<span class="w v">${inner}</span></span></div><div class="fr">${esc(fr)}</div></div>${sayBtn(form)}</div>`;
-  }).join('');
-  return bar(`${v.inf} · ${esc(v.fr)}`, 'memo/verbos') + (v.sens ? `<p class="intro">${v.inf} = ${esc(v.fr)} : <b>${esc(v.sens)}</b>.</p>` : '') + rows +
-    `<h3 class="sec-t">Dans le cours</h3><div class="stack">${v.ex.map(e => `<div class="srow">${sHTML(e)}</div>`).join('')}</div>`;
-}
-
-/* --- Mémo : pages aérées, exemples traduits, « S’entraîner » sur chaque élément --- */
+/* --- Mémo : ses pages s'ouvrent depuis le Bonus de l'accueil ; pages aérées, exemples traduits, « S’entraîner » sur chaque élément --- */
 const frOn = () => !isEleve() || S.eleve.fr;
 const mx = (es, fr) => `<div class="mex">${sHTML(es)}${fr && frOn() ? `<small>${esc(fr)}</small>` : ''}</div>`;
 const tBtn = (k, label) => `<button class="btn ghost sm tbtn" data-act="mtrain" data-k="${esc(k)}">🎯 ${label || 'S’entraîner'}</button>`;
@@ -1766,50 +1752,96 @@ const ESCR = [['¿Qué tal?', ['Qué tal?', '¿Que tal?'], 'Ça va ?', 'Une ques
 const mq = (id, es, fr, ask, hint, opts, whyF) => ({it:{id:'memo/' + id, t:'p', es, fr}, ask, hint, opts, whyF});
 /* « Les terminaisons » : 1) construire le verbe (HABL + la bonne fin), pour les verbes en -ar ;
    2) « Avec qui ? » : voir la forme et retrouver la personne (dessin + mot), pour tous les verbes. Seulement les personnes vues en cours. */
+// « construire le verbe » : le radical (HABL), puis la fin. D'abord à choisir parmi 3 ; une fois réussie, à écrire avec des lettres.
+// top = ce qui est au-dessus, line(fin) = la ligne du verbe (seul ou dans une phrase du cours), after = le français.
+// up = le verbe seul, en majuscules (HABL + AS) ; sinon, le verbe dans une phrase du cours, en minuscules
+function buildQ(id, es, fr, v, p, top, line, after, hint, up) {
+  const st = stemOf(v), endOf = q => low(v.f[q][0].split(' ').pop()).slice(st.length), end = endOf(p), opts = verbOpts(v, p);
+  const r = mq(id, es, fr, top + line('<span class="tb-x">?</span>') + after, hint,
+    opts.map(q => ({ok:q === p, w:v.f[q][0], html:`<span class="tb-o${up ? ' up' : ''}">…<span class="vend">${esc(endOf(q))}</span></span>`})),
+    o => vWhy(v, p, v.f.findIndex(x => x[0] === o.w)));
+  // après la réponse, la question montre le verbe entier, la fin en rouge (HABL + AS = HABLAS)
+  r.askA = top + line(`<span class="vend">${esc(end)}</span>`) + after;
+  r.fin = {v, p, top, line, after, end, up, others:opts.filter(q => q !== p).map(endOf)};
+  return r;
+}
 function termQs() {
   const out = [];
   VERBOS.forEach(v => vuP(v).forEach(p => {
     const form = v.f[p][0], parts = form.split(' '), core = parts.pop(), pre = parts[0] || '', opts = verbOpts(v, p);
     const es = `${PERS[p].split(' / ')[0]} ` + (pre ? `{P:${pre}} {V:${core}}` : `{V:${core}}`), head = `<div class="q-sub">Verbe <b>${v.inf}</b> = ${esc(v.fr)}</div>`;
-    if (v.reg === 'ar') {
-      const st = stemOf(v), endOf = q => v.f[q][0].split(' ').pop().slice(st.length);
-      out.push(mq(`t/b/${v.inf}/${p}`, es, v.f[p][1], head + `<div class="tpp">${PICTO[p]}<span class="tpp-p"><b>${PERS[p]}</b><small>${esc(PERS_FR[p])}</small></span></div>
-        <div class="tb">${pre ? `<span class="w p">${esc(pre)}</span>` : ''}<span>${esc(st.toUpperCase())}</span><span class="tb-x">?</span></div><div class="q-sub">« ${esc(v.f[p][1])} »</div>`,
-        `Quelle fin va avec <b>${PERS[p]}</b> ?`, opts.map(q => ({ok:q === p, w:v.f[q][0], html:`<span class="tb-o">…<span class="vend">${esc(endOf(q))}</span></span>`})),
-        o => vWhy(v, p, v.f.findIndex(x => x[0] === o.w))));
-    }
+    if (v.reg === 'ar') out.push(buildQ(`t/b/${v.inf}/${p}`, es, v.f[p][1], v, p,
+      head + `<div class="tpp">${PICTO[p]}<span class="tpp-p"><b>${PERS[p]}</b><small>${esc(PERS_FR[p])}</small></span></div>`,
+      mid => `<div class="tb">${pre ? `<span class="w p">${esc(pre)}</span>` : ''}<span>${esc(stemOf(v).toUpperCase())}</span>${mid}</div>`,
+      `<div class="q-sub">« ${esc(v.f[p][1])} »</div>`, `Quelle fin va avec <b>${PERS[p]}</b> ?`, true));
     out.push(mq(`t/q/${v.inf}/${p}`, es, v.f[p][1], head + `<div class="q-es">${verbForm(form, p, v)}</div>`, 'Avec qui va ce verbe ?',
       opts.map(q => ({ok:q === p, w:PERS[q], html:`<span class="po">${PICTO[q]}<span><b>${PERS[q]}</b><small>${esc(PERS_FR[q])}</small></span></span>`})),
       o => { const q = PERS.indexOf(o.w); return `Avec <b>${PERS[q]}</b>, on dit <b>${esc(v.f[q][0])}</b>.<br><b>${esc(form)}</b> va avec <b>${PERS[p]}</b>. ${whyP(p, v.f[q][0])}`; }));
   }));
+  // les vraies phrases du cours (la chica habla, mi profe se llama…) : on construit le verbe dans la phrase, avec ses vraies personnes
+  const done = new Set();
+  lessons().filter(visible).flatMap(trainable).flatMap(it => it.t === 'qa' ? [it.q, it.a] : it.t === 'p' ? [it] : []).forEach(src => {
+    const t = parse(src.es);
+    t.forEach((k, i) => {
+      const f = k.r === 'V' && FORMS[low(k.t)], v = f && VERBOS.find(x => x.inf === f.inf);
+      if (!v || v.reg !== 'ar' || !vuP(v).includes(f.p) || !low(k.t).startsWith(stemOf(v))) return;
+      const key = slug(plain(src.es)) + '/' + i; if (done.has(key)) return; done.add(key);
+      const stem = k.t.slice(0, stemOf(v).length);
+      out.push(buildQ(`t/s/${key}`, src.es, src.fr, v, f.p, `<div class="q-sub">Verbe <b>${v.inf}</b> = ${esc(v.fr)}</div>`,
+        mid => `<div class="q-es"><span class="s">${renderS(t, {put:{[i]:`<span class="w v">${esc(stem)}${mid}</span>`}})}</span></div>`,
+        `<div class="q-sub">« ${esc(src.fr)} »</div>`, 'Quelle fin va dans la phrase ?'));
+    });
+  });
   return out;
 }
-// une séance de 10 : d'abord ce qui est à revoir, puis le nouveau ; 6 « construire » et 4 « avec qui ? »
+// une séance de 10 : d'abord ce qui est à revoir, puis le nouveau ; 4 « construire », 2 phrases du cours, 4 « avec qui ? »
 function termPick(qs) {
   const rank = q => isDue(q.it.id) ? 0 : !seen(q.it.id) ? 1 : 2 + box(q.it.id);
-  const sorted = list => shuffle(list).sort((a, b) => rank(a) - rank(b));
-  const b = sorted(qs.filter(q => q.it.id.startsWith('memo/t/b/'))), w = sorted(qs.filter(q => q.it.id.startsWith('memo/t/q/')));
-  const nb = Math.min(b.length, Math.max(6, 10 - w.length)), nw = Math.min(w.length, 10 - nb);
-  return b.slice(0, nb).concat(w.slice(0, nw));
+  const sorted = pfx => shuffle(qs.filter(q => q.it.id.startsWith(pfx))).sort((a, b) => rank(a) - rank(b));
+  const b = sorted('memo/t/b/'), s = sorted('memo/t/s/'), w = sorted('memo/t/q/');
+  const ns = Math.min(s.length, 2), nb = Math.min(b.length, 6 - ns), nw = Math.min(w.length, 10 - nb - ns);
+  return b.slice(0, nb).concat(s.slice(0, ns), w.slice(0, nw));
+}
+// écrire la fin avec des lettres (quand la fin a déjà été choisie juste) : produire, c'est plus fort que reconnaître
+function exFin(q) {
+  const f = q.fin, letters = [...f.end], extra = [];
+  [...f.others.join('')].forEach(c => { if (!letters.includes(c) && !extra.includes(c)) extra.push(c); });
+  for (const c of 'aosn') if (extra.length < 2 && !letters.includes(c) && !extra.includes(c)) extra.push(c);
+  const tiles = shuffle(letters.concat(extra.slice(0, 3)));
+  const ex = {type:'fin', kind:'memo', tiles, placed:[], target:f.end, askA:q.askA, up:!!f.up, hint:'Touche les lettres de la fin du verbe.'};
+  ex.ask = () => f.top + f.line(`<span class="fin">${letters.map((_, j) => ex.placed[j] != null
+    ? `<button class="fin-l on" data-act="finx" data-j="${j}" aria-label="Enlever la lettre ${esc(tiles[ex.placed[j]])}">${esc(tiles[ex.placed[j]])}</button>`
+    : '<span class="fin-l" aria-hidden="true"></span>').join('')}</span>`) + f.after;
+  ex.why = () => {
+    const got = ex.placed.map(i => tiles[i]).join(''), st = stemOf(f.v), form = f.v.f[f.p][0].split(' ');
+    const qi = f.v.f.findIndex(x => low(x[0].split(' ').pop()) === st + got);
+    if (qi >= 0 && qi !== f.p) return vWhy(f.v, f.p, qi);
+    return `Tu as écrit <b>${esc(form.slice(0, -1).concat(st + got).join(' '))}</b>. Avec <b>${PERS[f.p]}</b>, on dit <b>${esc(f.v.f[f.p][0])}</b>${deacc(got) === deacc(f.end) ? ' : attention à l’accent' : ''}. ${whyP(f.p)}`;
+  };
+  return ex;
 }
 // tout ce qui s'entraîne dans le Mémo revient dans la « Révision du jour », au bon moment (même règle que les leçons)
-let MEMO_BANK = null;
+let MEMO_BANK = null, MEMO_BANK_L = null;
 function memoBank() {
-  if (!MEMO_BANK) {
+  if (!MEMO_BANK || MEMO_BANK_L !== lessons()) {   // refait si les leçons changent (mode élève, leçon ajoutée…)
     const m = new Map(), keys = [...VERBOS.map(v => 'verbo:' + v.inf), 'term:all', 'serestar', 'preguntas', 'escribir', 'pal:tutu', ...Object.keys(PAL).map(k => 'pal:' + k)];
     keys.forEach(k => memoSteps(k).forEach(s => { if (s.it.id.startsWith('memo/') && !m.has(s.it.id)) m.set(s.it.id, s); }));
-    MEMO_BANK = [...m.values()];
+    MEMO_BANK = [...m.values()]; MEMO_BANK_L = lessons();
   }
   return MEMO_BANK;
 }
 const memoDue = () => memoBank().filter(s => isDue(s.it.id));
 function memoSteps(k) {
-  const out = [], push = q => out.push(stepOf(q.it, () => ({type:'choice', kind:'memo', ask:q.ask, hint:q.hint, opts:shuffle(q.opts), why:q.whyF})));
+  // une question de « construire le verbe » déjà réussie (2 jours) se fait avec des lettres ; après une erreur, elle revient à 3 choix
+  const out = [], push = q => out.push(stepOf(q.it, () => q.fin && box(q.it.id) >= 2 ? exFin(q) : ({type:'choice', kind:'memo', ask:q.ask, askA:q.askA, hint:q.hint, opts:shuffle(q.opts), why:q.whyF})));
   const vstep = (v, p) => {
     const f = v.f[p][0], parts = f.split(' '), es = `${PERS[p].split(' / ')[0]} ` + (parts.length > 1 ? `{P:${parts[0]}} {V:${parts[1]}}` : `{V:${f}}`);
-    push(mq(`v/${v.inf}/${p}`, es, v.f[p][1], `<div class="q-sub">Verbe <b>${v.inf}</b> = ${esc(v.fr)}</div><div class="q-es"><span class="w o">${PERS[p]}</span> <span class="blank"></span></div><div class="q-sub">« ${esc(v.f[p][1])} »</div>`,
+    const top = `<div class="q-sub">Verbe <b>${v.inf}</b> = ${esc(v.fr)}</div><div class="q-es"><span class="w o">${PERS[p]}</span> `, after = `</div><div class="q-sub">« ${esc(v.f[p][1])} »</div>`;
+    const q = mq(`v/${v.inf}/${p}`, es, v.f[p][1], top + '<span class="blank"></span>' + after,
       'Choisis la bonne forme du verbe.', verbOpts(v, p).map(q => ({ok:q === p, w:v.f[q][0], html:verbForm(v.f[q][0], q, v)})),
-      o => vWhy(v, p, v.f.findIndex(x => x[0] === o.w))));
+      o => vWhy(v, p, v.f.findIndex(x => x[0] === o.w)));
+    q.askA = top + verbForm(f, p, v) + after;   // après la réponse : la case est remplie
+    push(q);
   };
   const lessonVerb = inf => lessons().filter(visible).flatMap(trainable).filter(it => (it.t === 'p' || it.t === 'qa') && (t => t && FORMS[low(t.t[t.i].t)].inf === inf)(verbTarget(it.t === 'qa' ? it.a.es : it.es)));
   const pairs = (id, list) => list.forEach(([fr, es]) => {
@@ -1846,7 +1878,7 @@ function memoSteps(k) {
   return out;
 }
 function vMemoSec(k) {
-  const back = 'memo';
+  const back = '?u=bonus';
   if (k === 'verbos') { const ar = VERBOS.find(v => v.inf === 'hablar'); return bar('Les verbes', back) + `
     ${ar ? modelAR(ar) + `<div class="btn-row" style="margin:0 0 14px">${tBtn('term', 'Les terminaisons')}${tBtn('verbo:hablar', 'S’entraîner : hablar')}</div>` : ''}
     <div class="two"><div class="rulec"><span class="lab">Avec yo (je)</span><b>…o / …oy</b>${sHTML('{V:hablo} · {V:tengo} · {V:soy}')}</div>
@@ -1896,13 +1928,14 @@ function modelAR(v, short) {
     <p class="vm-rule">On enlève <b>-ar</b>, puis on ajoute la fin qui va avec la personne.</p>`;
   if (short) return `<div class="vmodel">${head}</div>`;
   return `<div class="vmodel">${head}
-    <div class="vm-rows">${vuP(v).map(p => `<div class="vm-r${p === 2 || p === 5 ? ' vm-key' : ''}"><span class="vm-pp">${PICTO[p]}<span class="vm-p"><b>${PERS[p]}</b><small>${esc(PERS_FR[p])}</small></span></span>${verbForm(v.f[p][0], p, v)}<span class="vm-fr">${esc(v.f[p][1])}</span></div>`).join('')}</div>
+    <div class="vm-rows">${vuP(v).map(p => `<div class="vm-r${p === 2 || p === 5 ? ' vm-key' : ''}"><span class="vm-pp">${PICTO[p]}<span class="vm-p"><b>${PERS[p]}</b><small>${esc(PERS_FR[p])}</small></span></span><span>${verbForm(v.f[p][0], p, v)}${okSue(v, p)}</span><span class="vm-fr">${esc(v.f[p][1])}</span></div>`).join('')}</div>
+    ${vuP(v).some(p => formSue(v, p)) ? `<p class="vm-note"><b class="vm-ok" style="margin:0">✓</b> = forme sue : réussie 3 fois, à des jours différents, dans « Les terminaisons ».</p>` : ''}
     <p class="vm-note">➜ <b>${esc(v.f[2][0])}</b> : une seule personne (Mafalda, la chica). ➜ <b>${esc(v.f[5][0])}</b> : plusieurs personnes (Manuel y Mafalda).</p>
     <p class="vm-note">Les dessins : <i class="pdot" style="background:${PME}"></i> moi · <i class="pdot" style="background:${PYOU}"></i> avec une bulle : je parle à cette personne · <i class="pdot" style="background:${POTH}"></i> les autres.</p></div>`;
 }
 function vVerbo(inf) {
   const v = VERBOS.find(x => x.inf === inf); if (!v) return vMemo();
-  const rows = vuP(v).map(p => { const [form, fr] = v.f[p]; return `<div class="vr"><div class="pers"><b>${PERS[p]}</b><small>${esc(PERS_FR[p])}</small></div><div><div class="vform">${verbForm(form, p, v)}</div><div class="fr">${esc(fr)}</div></div>${sayBtn(form)}</div>`; }).join('');
+  const rows = vuP(v).map(p => { const [form, fr] = v.f[p]; return `<div class="vr"><div class="pers"><b>${PERS[p]}</b><small>${esc(PERS_FR[p])}</small></div><div><div class="vform">${verbForm(form, p, v)}${okSue(v, p)}</div><div class="fr">${esc(fr)}</div></div>${sayBtn(form)}</div>`; }).join('');
   return bar(`${v.inf} · ${esc(v.fr)}`, 'memo/verbos') + (v.sens ? `<p class="intro">${v.inf} = ${esc(v.fr)} : <b>${esc(v.sens)}</b>.</p>` : '') +
     (v.reg === 'ar' && vuP(v).length === 6 ? modelAR(v, true) : '') + rows +
     `<div class="btn-row" style="margin:6px 0 4px">${tBtn('verbo:' + v.inf, `S’entraîner sur « ${v.inf} »`)}</div>
@@ -1915,27 +1948,6 @@ function spark() {
   const vs = ks.map(k => S.hist[k]), mx = Math.max(1, ...vs), w = 260, hgt = 54;
   const pts = vs.map((v, i) => `${(i * (w - 8) / (vs.length - 1) + 4).toFixed(1)},${(hgt - 6 - v * (hgt - 12) / mx).toFixed(1)}`).join(' ');
   return `<svg class="spark" viewBox="0 0 ${w} ${hgt}" aria-label="Évolution des mots sus"><polyline points="${pts}" fill="none" stroke="#15803D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
-}
-function vEntrenar() {
-  const due = dueItems().length, kn = knownTotal(), tot = allTrain().length;
-  let h = bar('Apprendre', '');
-  h += `<div class="stats"><div><div class="stat-n">${kn}</div><small>mots et phrases sus sur ${tot}</small></div>${spark()}</div>`;
-  h += due ? `<button class="btn wide" data-act="start" data-k="_repaso" style="margin-bottom:6px">${I.redo} Révision du jour · ${due} à revoir</button>`
-    : `<p class="okmsg">Rien à revoir aujourd’hui. Choisis une leçon pour apprendre du nouveau.</p>`;
-  h += `<p class="muted" style="font-size:.88rem;margin:6px 4px 0">Choisis une leçon, puis ta façon d’apprendre : cartes, écrire, assembler, associer… Un mot est « su » quand il a été réussi 3 fois, à des jours différents.</p>`;
-  // les jeux en haut, pour qu’on les trouve sans faire défiler toutes les leçons
-  h += `<section class="grp"><h2 class="grp-t">Jeux</h2><div class="list"><button class="row" data-act="astart" data-k="naves" data-l="_all"><span class="pic row-ic">🛸</span><span class="row-tx"><b>Les vaisseaux</b><small>Avec tous les mots que tu as déjà vus</small></span>${I.play}</button>`
-    + (veoPool().length >= 4 ? `<button class="row" data-act="start" data-k="_veo"><span class="pic row-ic">👀</span><span class="row-tx"><b>Veo, veo</b><small>Trouver l’image qui commence par la lettre</small></span>${I.play}</button>` : '') + `</div></section>`;
-  h += `<section class="grp"><h2 class="grp-t">Les verbes</h2><div class="list"><button class="row" data-act="mtrain" data-k="term"><span class="pic row-ic">🧩</span><span class="row-tx"><b>Les terminaisons</b><small>Construis le verbe : HABL + la bonne fin. Puis : avec qui va ce verbe ?</small></span>${I.play}</button></div></section>`;
-  units().forEach(u => {
-    const ls = lessons().filter(l => l.u === u.id && visible(l) && trainable(l).length);
-    if (!ls.length) return;
-    h += `<section class="grp"><h2 class="grp-t">${esc(u.es)}</h2><div class="list">${ls.map(L => {
-      const tr = trainable(L), k = tr.filter(known).length, d = tr.filter(it => isDue(it.id)).length, nw = tr.filter(it => !seen(it.id)).length;
-      return `<button class="row" data-go="aprender/${L.id}?de=entrenar"><span class="pic row-ic">${esc(L.icon || '📘')}</span><span class="row-tx"><b>${esc(L.es)}</b><small>${k} / ${tr.length} sus${d ? ` · ${d} à revoir` : ''}${nw ? ` · ${nw} nouveaux` : ''}</small>${pbar(k, tr.length)}</span>${I.next}</button>`;
-    }).join('')}</div></section>`;
-  });
-  return h;
 }
 
 /* ---------------------------------------------------------- 6. EXERCICES */
@@ -2033,11 +2045,13 @@ function verbTarget(es) { const t = parse(es), i = t.findIndex(k => k.r === 'V' 
 function exVerbo(it) {
   const src = it.t === 'qa' ? it.a : it, vt = verbTarget(src.es), k = vt.t[vt.i];
   const v = VERBOS.find(x => x.inf === FORMS[low(k.t)].inf), up = k.t.charAt(0) !== low(k.t).charAt(0);
-  const p = FORMS[low(k.t)].p, forms = [...new Set(verbOpts(v, p).map(q => v.f[q][0].split(' ').pop()))];
+  const p = FORMS[low(k.t)].p, seenF = new Set(), forms = verbOpts(v, p).map(q => [q, v.f[q][0].split(' ').pop()]).filter(([, x]) => !seenF.has(x) && seenF.add(x));
   const rev = {}; vt.t.forEach((x, i) => { if (i !== vt.i) rev[i] = true; });
-  return {type:'choice', kind:'verbo', hint:'Quel verbe va dans la case ?',
-    ask:`${it.t === 'qa' ? `<div class="q-sub">Question :</div><div class="q-es" style="font-size:1.4rem">${sHTML(it.q.es)}</div><div class="q-sub">Réponse :</div>` : ''}<div class="q-es"><span class="s">${renderS(vt.t, {cases:true, rev})}</span></div><div class="q-sub">« ${esc(src.fr)} »</div>`,
-    opts:shuffle(forms).map(x => ({ok:low(x) === low(k.t), w:x, html:`<span class="w v">${esc(up ? cap(x) : x)}</span>`}))};
+  // les 3 formes ont leur fin en rouge, comme dans les tableaux : c'est elle qui change avec la personne
+  const askOf = put => `${it.t === 'qa' ? `<div class="q-sub">Question :</div><div class="q-es" style="font-size:1.4rem">${sHTML(it.q.es)}</div><div class="q-sub">Réponse :</div>` : ''}<div class="q-es"><span class="s">${renderS(vt.t, {cases:true, rev, put})}</span></div><div class="q-sub">« ${esc(src.fr)} »</div>`;
+  return {type:'choice', kind:'verbo', hint:'Quel verbe va dans la case ?', ask:askOf(null),
+    askA:askOf({[vt.i]:verbForm(k.t, p, v).replace(/^<span class="s">|<\/span>$/g, '')}),   // après la réponse : la case est remplie
+    opts:shuffle(forms).map(([q, x]) => ({ok:low(x) === low(k.t), w:x, html:verbForm(up ? cap(x) : x, q, v)}))};
 }
 function exLetra(it, dir) {
   const ds = pickN(ALFA.filter(a => a[0] !== it.l), 2);
@@ -2230,7 +2244,7 @@ function vSesion(key) {
   const act = key.startsWith('act:') ? key.split(':') : null;
   if (!SES || SES.key !== key) SES = act ? buildActSession(act[1], act[2]) : buildSession(key);
   if (key === '_mision' && (!SES || SES.key !== key)) SES = buildMision();
-  const back = SES && SES.key === key && SES.back != null ? SES.back : key === '_mision' ? '' : act ? `aprender/${act[2]}` : (getLesson(key) && !key.startsWith('_')) ? `aprender/${key}` : 'entrenar';
+  const back = SES && SES.key === key && SES.back != null ? SES.back : key === '_mision' ? '' : act ? `aprender/${act[2]}` : (getLesson(key) && !key.startsWith('_')) ? `aprender/${key}` : key === '_veo' ? '?u=bonus' : '';
   const close = `<button class="ib" data-act="quit" data-back="${back}" aria-label="Arrêter">${I.close}</button>`;
   if (!SES.steps.length) return bar('Apprendre', back) + `<p class="okmsg">Il n’y a rien à travailler ici pour l’instant.</p>`;
   if (SES.i >= SES.steps.length) return key === '_mision' && jeu() ? vFinMision() : vFin(back);
@@ -2247,7 +2261,8 @@ function vSesion(key) {
     return h;
   }
   const ex = st.ex, A = SES.ans;
-  h += (ex.ask || '') + (ex.say && canSay() ? sayBtn(ex.say, 'Écouter') : (ex.say0 && canSay() ? sayBtn(ex.say0, 'Écouter') : '')) + `<div class="hint">${ex.hint || ''}</div>`;
+  // après la réponse, certaines questions se montrent complétées (askA : HABL + AS = HABLAS) ; ask peut se refaire à chaque lettre posée
+  h += ((A && ex.askA) || (typeof ex.ask === 'function' ? ex.ask() : ex.ask) || '') + (ex.say && canSay() ? sayBtn(ex.say, 'Écouter') : (ex.say0 && canSay() ? sayBtn(ex.say0, 'Écouter') : '')) + `<div class="hint">${ex.hint || ''}</div>`;
   if (ex.type === 'choice') {
     h += `<div class="opts">${ex.opts.map((o, i) => {
       if (!A && ex.hid === i) return '';
@@ -2265,6 +2280,8 @@ function vSesion(key) {
     h += `<div class="slots" aria-label="Ta phrase">${ex.pre ? `<span class="pu">${esc(ex.pre)}</span>` : ''}${ex.fixed ? `<span class="fixed w o">${esc(ex.fixed)}</span>` : ''}${ex.placed.map((ci, j) => `<button class="chip${A ? (ex.chips[ci].t === ex.target[j] ? ' good' : ' bad') : ''}" data-act="odel" data-j="${j}" ${A ? 'disabled' : ''}>${chipHTML(ex.chips[ci], true)}</button>`).join('')}${ex.post && ex.placed.length === ex.chips.length ? `<span class="pu">${esc(ex.post)}</span>` : ''}</div>
       <div class="chips">${ex.chips.map((k, ci) => `<button class="chip${ex.placed.includes(ci) ? ' used' : ''}" data-act="oadd" data-i="${ci}" ${A || ex.placed.includes(ci) ? 'disabled' : ''}>${chipHTML(k, S.set.blocs !== false)}</button>`).join('')}</div>
       ${A ? '' : `<button class="say" data-act="bcol" aria-pressed="${S.set.blocs !== false}">🎨 Couleurs des blocs : ${S.set.blocs === false ? 'non' : 'oui'}</button>`}`;
+  } else if (ex.type === 'fin') {
+    if (!A) h += `<div class="ltiles">${ex.tiles.map((c, i) => `<button class="lt${ex.placed.includes(i) ? ' used' : ''}" data-act="fadd" data-i="${i}" ${ex.placed.includes(i) ? 'disabled' : ''}>${esc(ex.up ? c.toUpperCase() : c)}</button>`).join('')}</div>`;
   } else if (ex.type === 'card') {
     if (!A) h += ex.open ? `<div class="reveal">${ex.reveal}${sayBtn(ex.say, 'Écouter')}</div>` : '';
   }
@@ -2378,13 +2395,12 @@ function navesAll() {
   return lessons().filter(visible).flatMap(navesPool).filter(it => S.prog[it.id]).filter(it => {
     const e = low(plain(it.es)), f = low(it.fr); if (es.has(e) || fr.has(f)) return false; es.add(e); fr.add(f); return true; });
 }
-const actBack = lid => lid === '_all' ? 'entrenar' : `aprender/${lid}`;
-function vAprender(lid, q) {
+const actBack = lid => lid === '_all' ? '?u=bonus' : `aprender/${lid}`;
+function vAprender(lid) {
   const L = getLesson(lid);
-  if (!L || !visible(L)) return bar('Leçon introuvable', 'entrenar');
+  if (!L || !visible(L)) return bar('Leçon introuvable', '');
   const tr = trainable(L), k = tr.filter(known).length;
-  const back = q && q.get('de') === 'entrenar' ? 'entrenar' : `l/${lid}`;
-  return bar('Apprendre', back) + `<div class="lh"><span class="pic">${esc(L.icon || '📘')}</span><div style="flex:1"><h2>${esc(L.es)}</h2><p>${k} / ${tr.length} sus</p>${pbar(k, tr.length)}</div></div>
+  return bar('Apprendre', `l/${lid}`) + `<div class="lh"><span class="pic">${esc(L.icon || '📘')}</span><div style="flex:1"><h2>${esc(L.es)}</h2><p>${k} / ${tr.length} sus</p>${pbar(k, tr.length)}</div></div>
     <p class="muted" style="margin:0 0 12px">Choisis ta façon d’apprendre :</p>
     <div class="agrid2">${ACTS.map(a => (a.k === 'naves' ? navesPool(L).length : actPool(a.k, L).length) < MIN_N[a.k] ? '' :
       `<button class="acard${a.k === 'mix' ? ' rec' : ''}" data-act="astart" data-k="${a.k}" data-l="${lid}"><span class="pic">${a.icon}</span><b>${a.t}</b><small>${a.d}</small>${a.k === 'mix' ? '<span class="rbadge">Conseillé</span>' : ''}</button>`).join('')}</div>
@@ -2731,7 +2747,7 @@ function heroHTML() {
     <div class="hero-r">
       <div class="lvl"><b>Nivel ${l}</b><span>${g.xp - a} / ${b - a}</span></div><div class="xpbar" aria-hidden="true"><i style="width:${Math.round(100 * (g.xp - a) / (b - a))}%"></i></div>
       ${wk.html}<div class="muted wk">${wk.n >= 5 ? '¡Semana perfecta! 🎉' : `${wk.n} jour${wk.n > 1 ? 's' : ''} d’espagnol cette semaine`}</div>
-      ${m >= 2 ? `<button class="btn ghost wide" data-go="entrenar">Llamita dort 😴 · Apprendre quand même</button>`
+      ${m >= 2 ? `<button class="btn ghost wide" data-go="?u=${curUnit()}">Llamita dort 😴 · Apprendre quand même</button>`
         : `<button class="btn wide mision${m ? '' : ' glow'}" data-act="mision">${m ? '⭐ Mission bonus' : '⭐ Misión del día · 5 min'}</button>`}
       <button class="say" data-go="album">📒 Mi álbum · ${cards.got} carte${cards.got > 1 ? 's' : ''}</button>
     </div></div>`;
@@ -3192,7 +3208,7 @@ const ACT = {
   mision() { SES = buildMision(); go('s/_mision'); },
   foco(el) { const lid = el.dataset.l, i = +el.dataset.i; startCustom('_foco', `f/${lid}/${i}`, focoSteps(lid, i)); },
   dtrain(el) { const lid = el.dataset.l, i = +el.dataset.i; startCustom('_dlg', `d/${lid}/${i}`, dlgSteps(lid, i, el.dataset.d)); },
-  mtrain(el) { const k = el.dataset.k; startCustom('_memo', current && current.fn === vVerbo ? `verbo/${k.split(':')[1]}` : location.hash.replace(/^#\//, ''), memoSteps(k)); },
+  mtrain(el) { const k = el.dataset.k; startCustom('_memo', current && current.fn === vVerbo ? `verbo/${k.split(':')[1]}` : current && current.fn === vHome ? '?u=bonus' : location.hash.replace(/^#\//, ''), memoSteps(k)); },
   fifty() {
     const ex = SES.steps[SES.i].ex; if (ex.hid != null || !(S.game.b5050 > 0)) return;
     const wrong = ex.opts.map((o, i) => o.ok ? -1 : i).filter(i => i >= 0);
@@ -3217,7 +3233,7 @@ const ACT = {
     UI.plan = {lid, list, i:0}; startKind(list[0], lid);
   },
   pnext() { const P = UI.plan; if (!P) return; P.i++; if (P.i >= P.list.length) { UI.plan = null; go(`aprender/${P.lid}`); return; } startKind(P.list[P.i], P.lid); },
-  aquit() { const lid = AV && AV.lid; AV = null; UI.plan = null; go(lid ? actBack(lid) : 'entrenar'); },
+  aquit() { const lid = AV && AV.lid; AV = null; UI.plan = null; go(lid ? actBack(lid) : ''); },
   cflip() {
     const A = AV; if (!A || !A.queue.length) return;
     A.flip = !A.flip; const f = $('.flip');
@@ -3301,7 +3317,7 @@ const ACT = {
   },
   pdir(el) { AV.dir = el.dataset.d; AV.selL = AV.selR = null; render(); },
   bcol() { S.set.blocs = S.set.blocs === false; save(); render(); },
-  quit(el) { SES = null; UI.plan = null; go(el.dataset.back || 'entrenar'); },
+  quit(el) { SES = null; UI.plan = null; go(el.dataset.back || ''); },
   next() { SES.i++; SES.ans = null; render(); window.scrollTo(0, 0); },
   pick(el) { if (SES.ans) return; const ex = SES.steps[SES.i].ex, i = +el.dataset.i; answer(ex.opts[i].ok, i); },
   oadd(el) {
@@ -3311,6 +3327,13 @@ const ACT = {
     else render();
   },
   odel(el) { const ex = SES.steps[SES.i].ex; if (SES.ans) return; ex.placed.splice(+el.dataset.j, 1); render(); },
+  // la fin du verbe, lettre par lettre : la réponse est vérifiée quand toutes les cases sont remplies
+  fadd(el) {
+    const ex = SES.steps[SES.i].ex, i = +el.dataset.i; if (SES.ans || ex.placed.includes(i)) return;
+    ex.placed.push(i);
+    if (ex.placed.length === ex.target.length) answer(ex.placed.map(j => ex.tiles[j]).join('') === ex.target); else render();
+  },
+  finx(el) { const ex = SES.steps[SES.i].ex; if (SES.ans) return; ex.placed.splice(+el.dataset.j, 1); render(); },   // (« fdel » est déjà pris : supprimer un ajout)
   reveal() { const ex = SES.steps[SES.i].ex; ex.open = true; render(); Voz.say(ex.say); },
   card(el) { const ex = SES.steps[SES.i].ex; ex.open = false; answer(el.dataset.ok === '1'); },
   again() {
@@ -3457,7 +3480,8 @@ window.__esp = {navRound, startCustom, orderable, exOrder, glossFor, twin, sprea
   // pour les contrôles : affiche un exercice donné, sans toucher à la progression
   testStep:(it, ex) => { SES = {key:'_t', steps:[{kind:'q', it, ex, retry:true}], i:0, ans:null, first:0, total:1, errs:[], practice:false};
     current = {fn:vSesion, args:['_t'], q:new URLSearchParams()}; render(); return app.innerText; },
-  exVerbo, verbTarget, QR, payloadObj, packPayload, importLink, ses:() => SES, lessons, gen, parse, pairQA, persoLesson, buildSession, S:() => S, plain, initial, veoPool, VERBOS, CORR, LEX, FORMS, verbOpts, vuP, PERS, termQs, termPick, memoBank, dueItems, PICTO, whyP, vWhy, mamOf};
+  exVerbo, verbTarget, QR, payloadObj, packPayload, importLink, ses:() => SES, lessons, gen, parse, pairQA, persoLesson, buildSession, S:() => S, plain, initial, veoPool, VERBOS, CORR, LEX, FORMS, verbOpts, vuP, PERS, termQs, termPick, memoBank, dueItems, PICTO, whyP, vWhy, mamOf,
+  exFin, formSue, formsSues, curUnit, isOpen, renderS, verbForm, record};
 </script>
 </body>
 </html>
