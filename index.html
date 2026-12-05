@@ -76,6 +76,11 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .plegend{color:var(--ink3);font-size:.85rem;margin:2px 4px 10px}
 .star{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:1.35rem;color:var(--ink3);cursor:pointer;line-height:1}
 .star.on{background:#FFF7DB;border-color:#E9C46A}
+/* v1.18 : ☆ et ⤢ l'un sous l'autre sur téléphone, pour laisser la place à la phrase ; un groupe qui ne se coupe pas */
+.ltools{flex:none;display:flex;gap:6px}
+@media (max-width:560px){.ltools{flex-direction:column}}
+.nobr{white-space:nowrap}
+.mles{font-size:.95rem;font-weight:750;color:var(--ink2);margin:14px 4px 2px}
 .wtools{display:flex;align-items:center;gap:6px;margin-top:4px}
 .wcard .star{width:36px;height:36px;font-size:1.1rem}
 .mfil{margin:0 0 6px;flex-wrap:wrap}
@@ -582,7 +587,7 @@ input[type=text],select{padding:11px 14px;border:1px solid var(--line2);border-r
    2. Outils de langue       5. Écrans
    3. Données de l’appareil  6. Exercices
    ====================================================================== */
-const VERSION = '1.17 — 05/12/2026';
+const VERSION = '1.18 — 05/12/2026';
 
 /* ---------------------------------------------------------------- 1. COURS */
 const UNIDADES = [
@@ -1560,7 +1565,7 @@ function vUnidad(id) {
   let h = bar(P.t, '') + `<div class="uhead"><span class="hsec-n" aria-hidden="true">${P.n}</span><span class="hsec-t"><b>${P.t}</b>${partSub(P)}</span>${partDue(P)}</div>`;
   const tr = P.ls ? P.ls.flatMap(trainable) : [];
   // v1.17 : tous les mots et phrases de l'unité sur un seul écran (comme une liste de cartes), avec la plante et l'étoile
-  if (tr.length) h += `<button class="row allw" data-go="mots/${P.id}"><span class="pic row-ic">📋</span><span class="row-tx"><b>Tous les mots de l’unité</b><small>${tr.length} mots et phrases · ${tr.filter(known).length} 🌸 sus · ${tr.filter(isHard).length} ⭐ difficiles</small></span>${I.next}</button>`;
+  if (tr.length) h += `<button class="row allw" data-go="mots/${P.id}"><span class="pic row-ic">📋</span><span class="row-tx"><b>Tous les mots de l’unité</b><small>${tr.length} mots et phrases · <span class="nobr">${tr.filter(known).length} 🌸 sus</span> · <span class="nobr">${tr.filter(isHard).length} ⭐ difficiles</span></small></span>${I.next}</button>`;
   return h + `<div class="hsec-b">${P.ls ? (P.ls.length ? '<h3 class="hsub">Les leçons</h3>' : '') + P.ls.map(lessonRow).join('') : bonusBody()}</div>`;
 }
 // la liste des mots d'une unité : filtres (tous, ⭐, à revoir, sus), le français sur demande, s'entraîner sur ce qu'on voit
@@ -1577,7 +1582,11 @@ function vMots(id) {
   let h = bar('Tous les mots', `u/${P.id}`) + `<div class="lire-top"><span class="tip">${P.t} · touche un mot pour voir ce qu’il veut dire.</span>${frOk ? `<button class="btn ghost sm" data-act="lfr" aria-pressed="${!!UI.lfr}">${UI.lfr ? 'Cacher le français' : 'Voir en français'}</button>` : ''}</div>`;
   h += `<div class="seg mfil" role="group" aria-label="Montrer">${MFIL.map(([k, t]) => `<button class="${(UI.mfil || 'tous') === k ? 'on' : ''}" data-act="mfil" data-k="${k}" aria-pressed="${(UI.mfil || 'tous') === k}">${t}</button>`).join('')}</div>` + plantLegend();
   if (list.length) h += `<button class="btn wide" data-act="mtrainl" data-u="${P.id}">${I.play} M’entraîner sur ${list.length > 10 ? '10 de ces mots' : list.length > 1 ? `ces ${list.length} mots` : 'ce mot'}</button>`;
-  h += list.length ? `<div class="stack mlist">${list.map((it, n) => `<div class="srow lrow mrow">${plantOf(it)}<div class="lrow-t">${it.t === 'qa' ? line(it.q.es, 'mq' + n) + (fr ? `<small>${esc(it.q.fr)}</small>` : '') + `<span class="ans">${line(it.a.es, 'ma' + n)}</span>` + (fr ? `<small>${esc(it.a.fr)}</small>` : '') : line(it.es, 'mw' + n) + (fr ? `<small>${esc(it.fr)}</small>` : '')}</div>${starBtn(it)}</div>`).join('')}</div>`
+  // v1.18 : rangés par leçon, avec le nom de la leçon en repère (sinon une longue liste sans fin)
+  const ids = new Set(list.map(it => it.id)); let n = 0;
+  const mrow = it => { n++; return `<div class="srow lrow mrow">${plantOf(it)}<div class="lrow-t">${it.t === 'qa' ? line(it.q.es, 'mq' + n) + (fr ? `<small>${esc(it.q.fr)}</small>` : '') + `<span class="ans">${line(it.a.es, 'ma' + n)}</span>` + (fr ? `<small>${esc(it.a.fr)}</small>` : '') : line(it.es, 'mw' + n) + (fr ? `<small>${esc(it.fr)}</small>` : '')}</div>${starBtn(it)}</div>`; };
+  h += list.length ? P.ls.map(L => [L, trainable(L).filter(it => ids.has(it.id))]).filter(g => g[1].length)
+      .map(([L, its]) => `<h3 class="mles">${esc(L.icon || '📘')} ${esc(L.es)}</h3><div class="stack mlist">${its.map(mrow).join('')}</div>`).join('')
     : `<p class="okmsg">${UI.mfil === 'star' ? 'Aucun mot difficile pour l’instant. Touche ☆ pour en ajouter un.' : UI.mfil === 'sus' ? 'Pas encore de mot su : ça viendra en t’entraînant !' : 'Rien à revoir ici pour l’instant.'}</p>`;
   return h + `<div class="gloss lire-gloss" id="gloss"></div>`;
 }
@@ -1655,8 +1664,8 @@ function vLire(id) {
   if (L.kind === 'fecha') h += `<h3 class="sec-t">La date du jour</h3><button class="dcard" data-go="fecha"><span class="ic">${I.cal}</span><span><b>${fechaTxt(new Date())}</b><small>Voir la date en grand pour la recopier</small></span>${I.next}</button>`;
   const sm = s => fr ? `<small>${esc(s)}</small>` : '';
   if (qa.length || ph.length || wd.length) h += plantLegend();
-  if (qa.length) h += `<h3 class="sec-t">Questions et réponses</h3><div class="stack">${qa.map(([it, i]) => `<div class="srow lrow">${plantOf(it)}<div class="lrow-t">${line(it.q.es, 'lq' + i)}${sm(it.q.fr)}<span class="ans">${line(it.a.es, 'la' + i)}</span>${sm(it.a.fr)}</div>${starBtn(it)}${big(i)}</div>`).join('')}</div>`;
-  if (ph.length) h += `<h3 class="sec-t">Phrases</h3><div class="stack">${ph.map(([it, i]) => `<div class="srow lrow">${plantOf(it)}<div class="lrow-t">${line(it.es, 'lp' + i)}${sm(it.fr)}</div>${starBtn(it)}${big(i)}</div>`).join('')}</div>`;
+  if (qa.length) h += `<h3 class="sec-t">Questions et réponses</h3><div class="stack">${qa.map(([it, i]) => `<div class="srow lrow">${plantOf(it)}<div class="lrow-t">${line(it.q.es, 'lq' + i)}${sm(it.q.fr)}<span class="ans">${line(it.a.es, 'la' + i)}</span>${sm(it.a.fr)}</div><span class="ltools">${starBtn(it)}${big(i)}</span></div>`).join('')}</div>`;
+  if (ph.length) h += `<h3 class="sec-t">Phrases</h3><div class="stack">${ph.map(([it, i]) => `<div class="srow lrow">${plantOf(it)}<div class="lrow-t">${line(it.es, 'lp' + i)}${sm(it.fr)}</div><span class="ltools">${starBtn(it)}${big(i)}</span></div>`).join('')}</div>`;
   if (wd.length) {
     const compact = L.kind === 'numeros' || L.kind === 'fecha';
     h += `<h3 class="sec-t">${L.kind === 'numeros' ? 'Les nombres' : 'Les mots'}</h3><div class="wgrid${compact ? ' compact' : ''}">${wd.map(([it, i]) => `<div class="wcard">${it.img ? `<span class="pic">${pic(it.img)}</span>` : ''}<b>${line(it.es, 'lw' + i)}</b>${sm(it.fr)}<span class="wtools">${plantOf(it)}${starBtn(it)}${big(i)}</span></div>`).join('')}</div>`;
@@ -2200,7 +2209,8 @@ function dlgSteps(lid, idx, dir) {
    Tout vient du dialogue tel qu'il est écrit : la réplique, les personnages. Une réplique dite par deux personnages n'est jamais posée. */
 function quienLines(it) {
   const who = new Set(it.lines.map(l => l.w)), key = l => low(speakText(l.es));
-  if (who.size < 2) return [];
+  // v1.18 : seulement avec de vrais personnages (pas « A » et « B », qui ne se devinent pas)
+  if (who.size < 2 || [...who].some(w => !w || w.length < 2)) return [];
   return it.lines.map((l, i) => ({l, i})).filter(({l, i}) => it.lines.findIndex(m => key(m) === key(l)) === i && it.lines.every(m => key(m) !== key(l) || m.w === l.w));
 }
 function quienSteps(lid, idx) {
@@ -2370,8 +2380,7 @@ function vSesion(key) {
   if (SES.i >= SES.steps.length) return key === '_mision' && jeu() ? vFinMision() : vFin(back);
   const st = SES.steps[SES.i];
   // « Ma réponse précédente » : la question d'avant, figée, puis on revient à la question en cours
-  if (UI.prev && SES.prev) return `<div class="ses-top"><button class="ib" data-act="sback" aria-label="Revenir à ma question">${I.back}</button><span class="ses-n">Ma réponse précédente</span></div>
-    <div class="prevq">${SES.prev}</div><div class="cont" style="margin:14px auto 0"><button class="btn wide" data-act="sback">Revenir à ma question</button></div>`;
+  if (UI.prev && SES.prev) return prevView(SES.prev);
   // le compteur ne compte que les questions (un écran « Nouveau » n'est pas une question)
   // une question qui revient après une erreur ne change pas le total : elle s'affiche « À revoir »
   const isQ = s => s.kind === 'q' && !s.again, N = SES.steps.filter(isQ).length, n = SES.steps.slice(0, SES.i).filter(isQ).length;
@@ -2381,7 +2390,8 @@ function vSesion(key) {
   if (st.kind === 'intro') {
     h += `<span class="tag">Nouveau</span>${introOf(st.it, st.fr)}${sayBtn(sayOf(st.it), 'Écouter')}
       ${st.it.note ? `<div class="note">💡 ${esc(st.it.note)}</div>` : ''}</div><div class="cont" style="margin:0 auto"><button class="btn wide" data-act="next">J’ai compris</button></div>`;
-    return h;
+    // v1.18 : le lien reste là même quand l'écran qui suit une réponse est une carte « Nouveau »
+    return h + (SES.prev ? prevLink() : '');
   }
   const ex = st.ex, A = SES.ans;
   // après la réponse, certaines questions se montrent complétées (askA : HABL + AS = HABLAS) ; ask peut se refaire à chaque lettre posée
@@ -2424,9 +2434,15 @@ function vSesion(key) {
     h += ex.open ? `<div class="ex" style="padding:0"><div class="cont"><button class="btn ghost" data-act="card" data-ok="0">${I.redo} Pas encore</button><button class="btn" data-act="card" data-ok="1">${I.check} Je savais</button></div></div>`
       : `<div class="ex" style="padding:0"><div class="cont"><button class="btn wide" data-act="reveal">Voir la réponse</button></div></div>`;
   }
-  if (!A && SES.prev) h += `<div class="prevlink"><button class="say" data-act="sprev">‹ Ma réponse précédente</button></div>`;
+  if (!A && SES.prev) h += prevLink();
   return h;
 }
+// « Ma réponse précédente » : une copie figée (aucun bouton actif) de la question qu'on quitte, puis on revient à la question en cours
+const freezeQ = () => [...app.querySelectorAll('.ex')].map(e => e.outerHTML).join('')
+  .replace(/<div class="cont">[\s\S]*?<\/div>/g, '').replace(/ (data-act|data-go|id)="[^"]*"/g, '').replace(/<button /g, '<button disabled ');
+const prevLink = () => `<div class="prevlink"><button class="say" data-act="sprev">‹ Ma réponse précédente</button></div>`;
+const prevView = p => `<div class="ses-top"><button class="ib" data-act="sback" aria-label="Revenir à ma question">${I.back}</button><span class="ses-n">Ma réponse précédente</span></div>
+    <div class="prevq">${p}</div><div class="cont" style="margin:14px auto 0"><button class="btn wide" data-act="sback">Revenir à ma question</button></div>`;
 function answer(ok, pick) {
   const st = SES.steps[SES.i];
   SES.ans = {ok, pick};
@@ -2704,6 +2720,8 @@ function wSlots(W) {
 }
 function vEscribir(A) {
   if (A.i >= A.deck.length) return actFin(A, `${A.firstOk} mot${A.firstOk > 1 ? 's' : ''} bien écrit${A.firstOk > 1 ? 's' : ''} du premier coup, sur ${A.total}.`, A.res);
+  // v1.18 : « Ma réponse précédente », comme dans les autres exercices
+  if (UI.prev && A.prev) return prevView(A.prev);
   const W = A.W, it = W.it, kb = S.set.ecrire === 'teclado';
   const given = W.wp.toks.filter((k, i) => isWord(k) && W.wp.give.has(i)).map(k => k.t).join(' ');
   let h = actTop(A, A.i, A.total) + `<div class="ex">
@@ -2725,6 +2743,7 @@ function vEscribir(A) {
   if (W.done) h += `<div class="ex" style="padding:0"><div class="fb ${W.ok ? 'ok' : 'ko'}"><div class="fb-t">${W.ok ? I.check + ' ¡Muy bien!' : 'Presque ! La bonne écriture :'}</div>
       <div><b style="font-size:1.4rem">${esc(plain(it.es))}</b> = ${esc(it.fr)}</div>${W.accent ? '<div>👀 Attention à l’accent.</div>' : ''}${!kb && (W.errors || W.hints) ? `<div class="muted">${W.errors} erreur${W.errors > 1 ? 's' : ''}${W.hints ? `, ${W.hints} lettre${W.hints > 1 ? 's' : ''} d’aide` : ''}</div>` : ''}${sayBtn(speakText(it.es), 'Écouter')}</div>
       <div class="cont"><button class="btn wide" data-act="wnext">Continuer</button></div></div>`;
+  if (!W.done && A.prev) h += prevLink();
   if (kb && !W.done) AFTER = () => { const i = $('#kbin'); if (i) i.focus(); };
   return h;
 }
@@ -2985,11 +3004,12 @@ function vAjustes() {
   const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, t]) => `<button class="${S.set[k] === v ? 'on' : ''}" data-act="sset" data-k="${k}" data-v="${v}" aria-pressed="${S.set[k] === v}">${t}</button>`).join('')}</div>`;
   const tge = (k, t, s) => `<button class="set" data-act="etg" data-k="${k}" role="switch" aria-checked="${!!S.eleve[k]}"><span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span><span class="tg${S.eleve[k] ? ' on' : ''}"></span></button>`;
   return bar('Réglages et ajouts', '') + `
-  <div class="card"><h3>Mode d’emploi en 4 points</h3>
-    <p style="margin:4px 0"><b>1. En cours</b> : « Leçons » → touchez une phrase → elle s’affiche en grand. Touchez un mot pour son sens ; « FR » montre la traduction ; pour une question, « Comment répondre ? » montre ce qui change. En haut : « Cases » cache les mots (il reste les cadres) ; « Mot à mot » écrit le sens sous chaque mot.</p>
-    <p style="margin:4px 0"><b>2. Pour mémoriser</b> : « Apprendre » → une leçon → une activité : Révision intelligente (conseillée, un peu chaque jour), Cartes, Écrire, Assembler, Associer, Le bon verbe. Toutes comptent dans la progression.</p>
-    <p style="margin:4px 0"><b>3. Après chaque cours</b> : « Ajouter » les nouveaux mots et phrases (ci-dessous).</p>
-    <p style="margin:4px 0"><b>4. De temps en temps</b> : « Enregistrer une sauvegarde ».</p></div>
+  <div class="card"><h3>Mode d’emploi en 5 points</h3>
+    <p style="margin:4px 0"><b>1. En cours</b> : sur l’accueil, touchez l’unité, puis la leçon, puis « Lire la leçon ». Touchez un mot pour voir son sens ; « Voir en français » montre la traduction. Le bouton ⤢ affiche une phrase en grand, avec « Cases » (les mots cachés, il reste les cadres) et « Mot à mot » (le sens sous chaque mot).</p>
+    <p style="margin:4px 0"><b>2. Pour mémoriser</b> : dans la leçon, « Apprendre cette leçon », puis une activité. La Révision intelligente est conseillée, un peu chaque jour. Une activité grisée dit pourquoi elle n’est pas possible. Toutes comptent dans la progression.</p>
+    <p style="margin:4px 0"><b>3. Pour retravailler</b> : chaque mot a sa plante (🌱 vu, 🌿 en progrès, 🌸 su). « Tous les mots de l’unité » les montre tous ; ☆ marque un mot difficile. Les mots ratés et marqués vont dans « Mes mots difficiles », en haut du Bonus.</p>
+    <p style="margin:4px 0"><b>4. Après chaque cours</b> : « Ajouter » les nouveaux mots et phrases (ci-dessous).</p>
+    <p style="margin:4px 0"><b>5. De temps en temps</b> : « Enregistrer une sauvegarde ».</p></div>
   <div class="card"><h3>Comment l’élève apprend</h3>
     <div class="field"><span class="flab">Les mots et les phrases sont montrés d’abord</span>${seg('sens', [['es', 'en espagnol'], ['fr', 'en français'], ['mix', 'les deux']])}
       <small>${{es:'Il voit l’espagnol et cherche le sens en français (le plus facile).', fr:'Il voit le français et cherche l’espagnol (plus difficile).', mix:'Progressif : d’abord l’espagnol, puis le français quand le mot est mieux connu.'}[S.set.sens]}</small></div>
@@ -3400,7 +3420,7 @@ const ACT = {
     UI.plan = {lid, list, i:0}; startKind(list[0], lid);
   },
   pnext() { const P = UI.plan; if (!P) return; P.i++; if (P.i >= P.list.length) { UI.plan = null; go(`aprender/${P.lid}`); return; } startKind(P.list[P.i], P.lid); },
-  aquit() { const lid = AV && AV.lid; AV = null; UI.plan = null; go(lid ? actBack(lid) : ''); },
+  aquit() { const lid = AV && AV.lid; AV = null; UI.plan = null; UI.prev = false; go(lid ? actBack(lid) : ''); },
   cflip() {
     const A = AV; if (!A || !A.queue.length) return;
     A.flip = !A.flip; const f = $('.flip');
@@ -3448,7 +3468,7 @@ const ACT = {
     t.used = true; W.placed.push(t.id); W.pos = W.placed.length; W.hints++; W.bad = new Set();
     wCheck();
   },
-  wnext() { const A = AV; A.i++; A.W = A.i < A.deck.length ? newW(A.deck[A.i]) : null; render(); window.scrollTo(0, 0); },
+  wnext() { const A = AV; if (A.W && A.W.done) A.prev = freezeQ(); UI.prev = false; A.i++; A.W = A.i < A.deck.length ? newW(A.deck[A.i]) : null; render(); window.scrollTo(0, 0); },
   kbins(el) {
     const inp = $('#kbin'); if (!inp) return;
     const s = inp.selectionStart == null ? inp.value.length : inp.selectionStart, e = inp.selectionEnd == null ? s : inp.selectionEnd;
@@ -3487,8 +3507,7 @@ const ACT = {
   quit(el) { SES = null; UI.plan = null; UI.prev = false; go(el.dataset.back || ''); },
   next() {
     // on garde une copie figée de la question qu'on quitte (sans boutons actifs) pour « Ma réponse précédente »
-    if (SES.ans) SES.prev = [...app.querySelectorAll('.ex')].map(e => e.outerHTML).join('')
-      .replace(/<div class="cont">[\s\S]*?<\/div>/g, '').replace(/ (data-act|data-go|id)="[^"]*"/g, '').replace(/<button /g, '<button disabled ');
+    if (SES.ans) SES.prev = freezeQ();
     SES.i++; SES.ans = null; UI.prev = false; render(); window.scrollTo(0, 0);
   },
   pick(el) { if (SES.ans) return; const ex = SES.steps[SES.i].ex, i = +el.dataset.i; answer(ex.opts[i].ok, i); },
@@ -3565,7 +3584,7 @@ const ACT = {
     toast('Sauvegarde enregistrée');
   },
   import() { const inp = $('#fileIn'); if (inp) inp.click(); },
-  reset() { if (!confirm('Effacer toute la progression ? (Les ajouts et « Mon collège » sont gardés.)')) return; S.prog = {}; S.hist = {}; save(); render(); toast('Progression remise à zéro'); },
+  reset() { if (!confirm('Effacer toute la progression, étoiles ☆ comprises ? (Les ajouts et « Mon collège » sont gardés.)')) return; S.prog = {}; S.hist = {}; S.star = {}; save(); render(); toast('Progression remise à zéro'); },
 };
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-go],[data-act]');
