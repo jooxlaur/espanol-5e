@@ -55,18 +55,44 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .hduo{display:grid;grid-template-columns:1.7fr 1fr;gap:12px;margin-bottom:14px}
 .hduo .fecha-card{margin:0;height:100%}
 .hsos .fecha-txt{font-size:clamp(18px,2.6vw,22px)}
-.hsec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);margin-top:12px;scroll-margin-top:10px}
-.hsec>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:78px;cursor:pointer;border-radius:var(--r)}
-.hsec>summary::-webkit-details-marker{display:none}
+.ugrid{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.ucard,.uhead{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;min-height:84px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);text-align:left;color:inherit;font:inherit}
+.ucard{cursor:pointer}
+.uhead{margin-bottom:4px;box-shadow:none}
+.reprise{margin-top:2px}
+.ltabs{display:flex;flex-direction:column;gap:12px}
+.ltab{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;min-height:78px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);text-align:left;color:inherit;font:inherit;cursor:pointer}
+.ltab .pic{font-size:30px;width:52px;height:52px;border-radius:14px;background:var(--brand-soft);display:grid;place-items:center;flex:none}
+.ltab b{font-size:1.12rem}
+.ltab small{display:block;color:var(--ink2);font-size:.88rem;line-height:1.3}
+.ltab.main{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft),var(--sh)}
+.lire-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-4px 0 10px}
+.lire-top .tip{color:var(--ink2);font-size:.95rem}
+.srow.lrow{display:flex;align-items:flex-start;gap:10px}
+.lrow-t{flex:1;min-width:0}
+.zbtn{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);font-size:1.2rem;cursor:pointer}
+.wcard .zbtn{width:36px;height:36px;font-size:1rem}
+.plant{flex:none;width:28px;font-size:1.25rem;line-height:1.6;text-align:center}
+.plegend{color:var(--ink3);font-size:.85rem;margin:2px 4px 10px}
+.star{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:1.35rem;color:var(--ink3);cursor:pointer;line-height:1}
+.star.on{background:#FFF7DB;border-color:#E9C46A}
+.wtools{display:flex;align-items:center;gap:6px;margin-top:4px}
+.wcard .star{width:36px;height:36px;font-size:1.1rem}
+.mfil{margin:0 0 6px;flex-wrap:wrap}
+.allw{margin:4px 0 10px}
+.row.off{opacity:.75;box-shadow:none;border-style:dashed}
+.oir-say{font-size:1.05rem;margin:2px auto 10px}
+.prevlink{display:flex;justify-content:center;margin-top:14px}
+.prevq{border:2px dashed var(--line2);border-radius:var(--r);padding:6px 8px 12px;background:var(--card)}
+.prevq .tag{margin:6px}
+.lire-gloss{position:sticky;bottom:10px;margin:14px auto 0;z-index:5;min-height:0}
 .hsec-n{width:48px;height:48px;border-radius:14px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:1.35rem;flex:none}
 .hsec-t{flex:1;min-width:0;display:flex;flex-direction:column}
 .hsec-t b{font-size:1.12rem;line-height:1.25}
 .hsec-t small{color:var(--ink2);font-size:.88rem;line-height:1.3}
 .hsec-t .pbar{margin-top:6px}
-.hsec-c{display:grid;place-items:center;color:var(--ink3);transition:transform .2s;flex:none}
-.hsec[open]>summary .hsec-c{transform:rotate(90deg)}
-.hsec[open]>summary{border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0}
-.hsec-b{padding:14px;display:flex;flex-direction:column;gap:10px}
+.hsec-c{display:grid;place-items:center;color:var(--ink3);flex:none}
+.hsec-b{padding:4px 0;display:flex;flex-direction:column;gap:10px}
 .hdue{font-size:.8rem;font-weight:700;color:var(--ok);background:var(--okbg);border-radius:999px;padding:3px 10px;white-space:nowrap;flex:none}
 .hsub{font-size:.8rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin:6px 4px 0}
 .hsub:first-child{margin-top:0}
@@ -307,6 +333,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .acard b{font-size:1.12rem}
 .acard small{color:var(--ink2);line-height:1.35}
 .acard.rec{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.acard.off{background:var(--bg);box-shadow:none;border-style:dashed;color:var(--ink3)}
+.acard.off .pic{filter:grayscale(1);opacity:.55}
 .rbadge{position:absolute;top:12px;right:12px;font-size:.75rem;font-weight:750;color:#fff;background:var(--brand);border-radius:999px;padding:3px 10px}
 /* cartes */
 .flip{perspective:1200px;width:min(560px,100%);aspect-ratio:1.45;cursor:pointer;margin:4px auto}
@@ -531,8 +559,7 @@ input[type=text],select{padding:11px 14px;border:1px solid var(--line2);border-r
   .lt{min-width:50px;height:52px;font-size:1.4rem}
   .flip{aspect-ratio:1.1}
   .hduo,.two{grid-template-columns:1fr}
-  .hsec>summary{padding:12px 14px;gap:12px}
-  .hsec-b{padding:12px 10px}
+  .ucard,.uhead,.ltab{padding:12px 14px;gap:12px}
   .vr{grid-template-columns:86px 1fr auto}
   .prow,.pin{grid-template-columns:1fr}
   .dchips{grid-column:1}
@@ -555,7 +582,7 @@ input[type=text],select{padding:11px 14px;border:1px solid var(--line2);border-r
    2. Outils de langue       5. Écrans
    3. Données de l’appareil  6. Exercices
    ====================================================================== */
-const VERSION = '1.16 — 04/12/2026';
+const VERSION = '1.17 — 05/12/2026';
 
 /* ---------------------------------------------------------------- 1. COURS */
 const UNIDADES = [
@@ -1111,7 +1138,8 @@ function renderS(toks, o) {
     const hidden = o.cases && !(o.rev && o.rev[i]);
     if (hidden) cls += ' hid';
     else if (o.hl && i in o.hl) { const n = o.hl[i]; if (n > 0) txt = esc(k.t.slice(0, n)) + `<mark>${esc(k.t.slice(n))}</mark>`; else cls += ' hl'; }
-    const tap = o.tap ? ` data-act="tok" data-k="${o.tap}" data-i="${i}" role="button" tabindex="0"${hidden ? ' aria-label="mot caché"' : ''}` : '';
+    // seuls les vrais mots se touchent (pas « · », « → » ni un nombre écrit en chiffres) ; une case cachée se touche toujours, pour la découvrir
+    const tap = o.tap && (hidden || /[a-záéíóúüñ]/i.test(k.t)) ? ` data-act="tok" data-k="${o.tap}" data-i="${i}" role="button" tabindex="0"${hidden ? ' aria-label="mot caché"' : ''}` : '';
     let html = `<span class="${cls}"${tap}>${txt}</span>`;
     if (o.mam) html = `<span class="mw">${html}<small>${esc(o.mam[wi] || '') || '&nbsp;'}</small></span>`;
     chunk += html;
@@ -1119,7 +1147,14 @@ function renderS(toks, o) {
   flush();
   return out;
 }
-const sHTML = (es, o) => `<span class="s">${renderS(parse(es), o)}</span>`;
+// v1.17 : sur les écrans de lecture (Mémo, dialogues), withTap() rend chaque mot touchable : son sens s'affiche dans une bulle en bas
+let TAP = null;
+const sHTML = (es, o) => {
+  if (!TAP || (o && (o.cases || o.tap))) return `<span class="s">${renderS(parse(es), o)}</span>`;
+  const t = parse(es), k = 'r' + TAP.n++; UI.toks[k] = t;
+  return `<span class="s">${renderS(t, Object.assign({}, o, {tap:k}))}</span>`;
+};
+function withTap(f) { TAP = {n:0}; try { return f() + `<div class="gloss lire-gloss" id="gloss"></div>`; } finally { TAP = null; } }
 
 // le sens d'un mot pris dans les mots des leçons (« el rojo » → « rouge ») : marche aussi pour les mots ajoutés plus tard
 function vocabFr(w) {
@@ -1215,7 +1250,7 @@ function initial(es) {
 
 /* ------------------------------------------------- 3. DONNÉES DE L’APPAREIL */
 const KEY = 'espanol5e';
-const DEF = () => ({v:1, prog:{}, hist:{}, last:null, open:{},
+const DEF = () => ({v:1, prog:{}, hist:{}, last:null, star:{},
   user:{units:[], lessons:[], items:[]},
   perso:{prenom:'', genero:'chico', grupo:'B', colegio:'', materia:'', color:'', tutor:'', profs:{}},
   set:{voz:true, lento:false, grande:false, couleurs:'douces', sens:'mix', ecrire:'letras', blocs:true, jeu:true},
@@ -1341,12 +1376,22 @@ function record(it, ok) {
   p.n = (p.n || 0) + 1;
   if (ok) { if (due) { p.b = Math.min(5, p.b + 1); p.d = addDays(t, INT[p.b]); } }
   else { p.b = 1; p.d = t; }
+  // un mot raté va dans « Mes mots difficiles » ; il en sort quand il est su (réussi 3 fois, à des jours différents)
+  if (!ok) p.miss = 1; else if (p.b >= 3) delete p.miss;
   S.prog[it.id] = p;
   // jeu : des points seulement pour une réussite (jamais pour un clic) ; un mot su = une carte d’album
   if (ok) gainXP(10);
   if (ok && before < 3 && p.b >= 3) { gainXP(20); G.newCards.push(it); }
 }
 function knownTotal() { return allTrain().filter(known).length; }
+// « Mes mots difficiles » : ceux marqués d'une étoile, et ceux ratés qui ne sont pas encore sus
+const isHard = it => !!S.star[it.id] || !!(S.prog[it.id] && S.prog[it.id].miss);
+const hardItems = () => allTrain().filter(isHard);
+// la plante d'un mot : rien (pas encore vu), 🌱 vu, 🌿 en progrès, 🌸 su
+const PLANT = [['', 'pas encore vu'], ['🌱', 'vu'], ['🌿', 'en progrès'], ['🌸', 'su']];
+const plantOf = it => { const b = box(it.id), k = !seen(it.id) ? 0 : b >= 3 ? 3 : b >= 2 ? 2 : 1; return k ? `<span class="plant" title="${PLANT[k][1]}" aria-label="${PLANT[k][1]}">${PLANT[k][0]}</span>` : '<span class="plant none" aria-label="pas encore vu"></span>'; };
+const plantLegend = () => `<p class="plegend">🌱 vu · 🌿 en progrès · 🌸 su (réussi 3 fois, à des jours différents) · ⭐ mot difficile</p>`;
+const starBtn = it => `<button class="star${S.star[it.id] ? ' on' : ''}" data-act="star" data-id="${esc(it.id)}" aria-pressed="${!!S.star[it.id]}" aria-label="${S.star[it.id] ? 'Enlever des mots difficiles' : 'Ajouter aux mots difficiles'}">${S.star[it.id] ? '⭐' : '☆'}</button>`;
 function dueItems() { return allTrain().filter(it => isDue(it.id)).concat(memoDue().map(s => s.it)); }   // leçons + Mémo
 function snapshot() { S.hist[today()] = knownTotal(); }
 
@@ -1411,7 +1456,7 @@ function pic(img) {
 const app = $('#app');
 let current = null, UI = {fr:false, es:false, vue:'phrase', rev:{}, step:{}, dlg:{}, toks:{}, alfa:null, form:null, pin:'', pick:{}, plan:null};
 const routes = [
-  [/^$/, vHome], [/^l\/([^/]+)$/, vLeccion], [/^f\/([^/]+)\/(\d+)$/, vFocus],
+  [/^$/, vHome], [/^u\/([^/]+)$/, vUnidad], [/^mots\/([^/]+)$/, vMots], [/^lire\/([^/]+)$/, vLire], [/^dlg\/([^/]+)$/, vDialogos], [/^l\/([^/]+)$/, vLeccion], [/^f\/([^/]+)\/(\d+)$/, vFocus],
   [/^d\/([^/]+)\/(\d+)$/, vDialogo], [/^s\/([^/]+)$/, vSesion],
   [/^memo\/([^/]+)$/, vMemoSec], [/^verbo\/([^/]+)$/, vVerbo], [/^fecha$/, vFecha], [/^sos$/, vSos], [/^sos\/(\d+)$/, vSosUno],
   [/^ajustes$/, vAjustes], [/^perso$/, vPerso], [/^anadir$/, vAnadir], [/^mios$/, vMios], [/^qr$/, vQR],
@@ -1422,23 +1467,16 @@ function route() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
   let [path, qs] = h.split('?');
   if (isEleve() && (/^(ajustes|perso|anadir|mios|qr)/.test(path) || (/^memo|^verbo/.test(path) && !S.eleve.memo) || (/^sos/.test(path) && !S.eleve.sos))) path = '';
-  // les anciens écrans « Leçons », « Apprendre » et « Mémo » sont maintenant des parties de l'accueil
+  // anciennes adresses : « Leçons », « Apprendre » → accueil ; « Mémo » et « ?u=… » (v1.16) → l'écran de la partie
   if (path === 'lecciones' || path === 'entrenar') path = '';
-  if (path === 'memo') { path = ''; qs = 'u=bonus'; }
+  if (path === 'memo') path = 'u/bonus';
+  const u0 = !path && new URLSearchParams(qs || '').get('u'); if (u0) { path = 'u/' + u0; qs = ''; }
   current = null;
   for (const [re, fn] of routes) { const m = path.match(re); if (m) { current = {fn, args:m.slice(1), q:new URLSearchParams(qs || '')}; break; } }
   if (!current) current = {fn:vHome, args:[], q:new URLSearchParams()};
   render();
   window.scrollTo(0, 0);
-  // retour à l'accueil depuis une leçon ou le Bonus : on retrouve la partie ouverte, à l'écran
-  const u = current.fn === vHome && current.q.get('u'), el = u && document.getElementById('h-' + u);
-  if (el) el.scrollIntoView({block:'start'});
 }
-// l'appli se souvient des parties ouvertes ou fermées de l'accueil
-app.addEventListener('toggle', e => {
-  const d = e.target; if (!d.classList || !d.classList.contains('hsec')) return;
-  if (isOpen(d.dataset.u) !== d.open) { S.open[d.dataset.u] = d.open; save(); }
-}, true);
 let AFTER = null;
 function render() {
   if (!current) return;
@@ -1458,7 +1496,7 @@ function fechaParts(d) { return {dia:DIAS[d.getDay()], n:d.getDate(), num:NUMERO
 const fechaTxt = d => { const f = fechaParts(d); return `${f.dia}, ${f.n} (${f.num}) de ${f.mes}`; };
 const fechaFr = d => `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`;
 
-/* --- Accueil : tout est ici. Chaque unité et le Bonus s'ouvrent et se ferment ; l'appli s'en souvient. --- */
+/* --- Accueil : tout part d'ici. Une carte par unité et le Bonus ; chaque carte ouvre son propre écran (v1.17). --- */
 // la partie d'une leçon : son unité, ou « Mes ajouts » si son unité n'existe pas
 const unitOf = L => units().some(u => u.id === L.u) ? L.u : 'mine';
 // l'unité en cours : celle de la dernière leçon ouverte, sinon la dernière unité qui a des leçons
@@ -1467,8 +1505,6 @@ function curUnit() {
   const us = units().filter(u => lessons().some(l => l.u === u.id && visible(l)));
   return us.length ? us[us.length - 1].id : '';
 }
-const isOpen = id => S.open[id] != null ? !!S.open[id] : id === curUnit();
-const hsec = (id, n, t, sub, badge, body) => `<details class="hsec" id="h-${id}" data-u="${id}"${isOpen(id) ? ' open' : ''}><summary><span class="hsec-n" aria-hidden="true">${n}</span><span class="hsec-t"><b>${t}</b>${sub}</span>${badge}<span class="hsec-c">${I.next}</span></summary><div class="hsec-b">${body}</div></details>`;
 // une forme de verbe est « sue » quand sa question de « Les terminaisons » a été réussie 3 fois, à des jours différents
 const formSue = (v, p) => box(`memo/t/${v.reg === 'ar' ? 'b' : 'q'}/${v.inf}/${p}`) >= 3;
 const okSue = (v, p) => formSue(v, p) ? '<b class="vm-ok" title="Forme sue" aria-label="forme sue">✓</b>' : '';
@@ -1483,11 +1519,8 @@ const MEMO = [
   ['alfabeto', 'L’alphabet', 'a, be, ce… et les astuces', '🔤'],
   ['fechas', 'Jours, mois, nombres', 'lunes, martes… enero… uno, dos…', '📅'],
 ];
-const vMemo = () => vHome(new URLSearchParams('u=bonus'));
 function vHome() {
-  const d = new Date(), due = dueItems().length, E = isEleve(), kn = knownTotal(), tot = allTrain().length, ask = current && current.q && current.q.get('u');
-  if (ask && !S.open[ask]) { S.open[ask] = true; save(); }
-  const row = (attrs, icn, t, s, end) => `<button class="row" ${attrs}><span class="pic row-ic">${icn}</span><span class="row-tx"><b>${t}</b><small>${s}</small></span>${end || I.next}</button>`;
+  const d = new Date(), due = dueItems().length, E = isEleve(), kn = knownTotal(), tot = allTrain().length;
   let h = `<div class="brand"><div class="logo" aria-hidden="true">¡Ñ!</div><div><div class="brand-t">Español 5e</div>${E ? '<span class="mode-e">Mode élève</span>' : '<div class="brand-s">Mon cours d’espagnol</div>'}</div>
     ${E ? `<button class="ib" data-act="lock" aria-label="Espace adulte (code)">${I.lock}</button>` : `<button class="ib" data-go="ajustes" aria-label="Réglages">${I.set}</button>`}</div>
   ${heroHTML()}
@@ -1498,18 +1531,64 @@ function vHome() {
   // ce que je sais, et la révision du jour (la mission de Llamita reste le bouton principal quand le jeu est là)
   if (tot) h += `<div class="stats"><div><div class="stat-n">${kn}</div><small>mots et phrases sus sur ${tot}</small><small>Su = réussi 3 fois, à des jours différents.</small></div>${spark()}</div>`;
   if (due) h += `<button class="btn ${jeu() ? 'ghost ' : ''}wide" data-act="start" data-k="_repaso">${I.redo} Révision du jour · ${due} à revoir</button>`;
-  // les unités, puis les leçons ajoutées
-  const parts = units().map((u, n) => [u.id, String(n + 1), esc(u.es), esc(u.fr), lessons().filter(l => l.u === u.id && visible(l))]);
+  // reprendre la dernière leçon, d'un seul toucher
+  const Lr = S.last && getLesson(S.last);
+  if (Lr && visible(Lr)) h += `<button class="row cur reprise" data-go="l/${Lr.id}"><span class="pic row-ic">${esc(Lr.icon || '📘')}</span><span class="row-tx"><b>${esc(Lr.es)}<span class="rtag">Reprendre</span></b><small>${esc(Lr.fr)}</small></span>${I.next}</button>`;
+  // une carte par unité, puis le Bonus : on touche, on arrive sur l'écran de l'unité (rien d'autre à l'écran)
+  h += `<div class="ugrid">` + homeParts().map(P => ucard(P)).join('') + ucard(bonusPart()) + `</div>`;
+  return h;
+}
+// les parties de l'accueil : les unités (avec leurs leçons visibles), puis « Mes ajouts »
+function homeParts() {
+  const parts = units().map((u, n) => ({id:u.id, n:String(n + 1), t:esc(u.es), fr:esc(u.fr), ls:lessons().filter(l => l.u === u.id && visible(l))}));
   const orphan = lessons().filter(l => visible(l) && !units().some(u => u.id === l.u));
-  if (orphan.length) parts.push(['mine', '+', 'Mes ajouts', 'Les leçons ajoutées sur cette tablette', orphan]);
-  parts.forEach(([id, n, t, fr, ls]) => {
-    if (!ls.length) return;
-    const tr = ls.flatMap(trainable), k = tr.filter(known).length, dn = tr.filter(it => isDue(it.id)).length;
-    h += hsec(id, n, t, `<small>${fr} · ${ls.length} leçon${ls.length > 1 ? 's' : ''}${tr.length ? ` · ${k} / ${tr.length} sus` : ''}</small>${tr.length ? pbar(k, tr.length) : ''}`, dn ? `<span class="hdue">${dn} à revoir</span>` : '', ls.map(lessonRow).join(''));
-  });
+  if (orphan.length) parts.push({id:'mine', n:'+', t:'Mes ajouts', fr:'Les leçons ajoutées sur cette tablette', ls:orphan});
+  return parts.filter(P => P.ls.length);
+}
+const bonusPart = () => ({id:'bonus', n:'🎁', t:'Bonus', fr:'Jeux · verbes · petits mots · alphabet · dates', ls:null});
+function partSub(P) {
+  if (!P.ls) return `<small>${P.fr}</small>`;
+  const tr = P.ls.flatMap(trainable), k = tr.filter(known).length;
+  return `<small>${P.fr} · ${P.ls.length} leçon${P.ls.length > 1 ? 's' : ''}${tr.length ? ` · ${k} / ${tr.length} sus` : ''}</small>${tr.length ? pbar(k, tr.length) : ''}`;
+}
+function partDue(P) { const dn = P.ls ? P.ls.flatMap(trainable).filter(it => isDue(it.id)).length : 0; return dn ? `<span class="hdue">${dn} à revoir</span>` : ''; }
+const ucard = P => `<button class="ucard" id="h-${P.id}" data-go="u/${P.id}"><span class="hsec-n" aria-hidden="true">${P.n}</span><span class="hsec-t"><b>${P.t}</b>${partSub(P)}</span>${partDue(P)}<span class="hsec-c">${I.next}</span></button>`;
+// l'écran d'une unité : seulement ses leçons ; l'écran Bonus : seulement les jeux et le Mémo
+function vUnidad(id) {
+  const P = id === 'bonus' ? bonusPart() : homeParts().find(x => x.id === id);
+  if (!P) return bar('Introuvable', '') + '<p class="muted">Cette partie n’existe pas.</p>';
+  let h = bar(P.t, '') + `<div class="uhead"><span class="hsec-n" aria-hidden="true">${P.n}</span><span class="hsec-t"><b>${P.t}</b>${partSub(P)}</span>${partDue(P)}</div>`;
+  const tr = P.ls ? P.ls.flatMap(trainable) : [];
+  // v1.17 : tous les mots et phrases de l'unité sur un seul écran (comme une liste de cartes), avec la plante et l'étoile
+  if (tr.length) h += `<button class="row allw" data-go="mots/${P.id}"><span class="pic row-ic">📋</span><span class="row-tx"><b>Tous les mots de l’unité</b><small>${tr.length} mots et phrases · ${tr.filter(known).length} 🌸 sus · ${tr.filter(isHard).length} ⭐ difficiles</small></span>${I.next}</button>`;
+  return h + `<div class="hsec-b">${P.ls ? (P.ls.length ? '<h3 class="hsub">Les leçons</h3>' : '') + P.ls.map(lessonRow).join('') : bonusBody()}</div>`;
+}
+// la liste des mots d'une unité : filtres (tous, ⭐, à revoir, sus), le français sur demande, s'entraîner sur ce qu'on voit
+const MFIL = [['tous', 'Tous'], ['star', '⭐ Difficiles'], ['revoir', 'À revoir'], ['sus', '🌸 Sus']];
+function motsList(P) {
+  const tr = P.ls.flatMap(trainable), f = UI.mfil || 'tous';
+  return tr.filter(it => f === 'star' ? isHard(it) : f === 'revoir' ? isDue(it.id) || (seen(it.id) && !known(it)) : f === 'sus' ? known(it) : true);
+}
+function vMots(id) {
+  const P = homeParts().find(x => x.id === id);
+  if (!P) return bar('Introuvable', '') + '<p class="muted">Cette partie n’existe pas.</p>';
+  const list = motsList(P), frOk = frOn(), fr = frOk && UI.lfr;
+  const line = (es, k) => { const t = parse(es); UI.toks[k] = t; return `<span class="s">${renderS(t, {tap:k})}</span>`; };
+  let h = bar('Tous les mots', `u/${P.id}`) + `<div class="lire-top"><span class="tip">${P.t} · touche un mot pour voir ce qu’il veut dire.</span>${frOk ? `<button class="btn ghost sm" data-act="lfr" aria-pressed="${!!UI.lfr}">${UI.lfr ? 'Cacher le français' : 'Voir en français'}</button>` : ''}</div>`;
+  h += `<div class="seg mfil" role="group" aria-label="Montrer">${MFIL.map(([k, t]) => `<button class="${(UI.mfil || 'tous') === k ? 'on' : ''}" data-act="mfil" data-k="${k}" aria-pressed="${(UI.mfil || 'tous') === k}">${t}</button>`).join('')}</div>` + plantLegend();
+  if (list.length) h += `<button class="btn wide" data-act="mtrainl" data-u="${P.id}">${I.play} M’entraîner sur ${list.length > 10 ? '10 de ces mots' : list.length > 1 ? `ces ${list.length} mots` : 'ce mot'}</button>`;
+  h += list.length ? `<div class="stack mlist">${list.map((it, n) => `<div class="srow lrow mrow">${plantOf(it)}<div class="lrow-t">${it.t === 'qa' ? line(it.q.es, 'mq' + n) + (fr ? `<small>${esc(it.q.fr)}</small>` : '') + `<span class="ans">${line(it.a.es, 'ma' + n)}</span>` + (fr ? `<small>${esc(it.a.fr)}</small>` : '') : line(it.es, 'mw' + n) + (fr ? `<small>${esc(it.fr)}</small>` : '')}</div>${starBtn(it)}</div>`).join('')}</div>`
+    : `<p class="okmsg">${UI.mfil === 'star' ? 'Aucun mot difficile pour l’instant. Touche ☆ pour en ajouter un.' : UI.mfil === 'sus' ? 'Pas encore de mot su : ça viendra en t’entraînant !' : 'Rien à revoir ici pour l’instant.'}</p>`;
+  return h + `<div class="gloss lire-gloss" id="gloss"></div>`;
+}
+function bonusBody() {
+  const E = isEleve(), row = (attrs, icn, t, s, end) => `<button class="row" ${attrs}><span class="pic row-ic">${icn}</span><span class="row-tx"><b>${t}</b><small>${s}</small></span>${end || I.next}</button>`;
   // le Bonus : les jeux et tout ce qui s'entraîne en dehors des leçons
-  const fs = formsSues(), memoOk = !E || S.eleve.memo;
-  let b = `<h3 class="hsub">Jeux</h3>` + row('data-act="astart" data-k="naves" data-l="_all"', '🛸', 'Les vaisseaux', 'Avec tous les mots que tu as déjà vus', I.play)
+  const fs = formsSues(), memoOk = !E || S.eleve.memo, hd = hardItems().length;
+  // v1.17 : les mots ratés et ceux marqués ⭐ (comme les « mots difficiles » de Memrise ou les erreurs de Duolingo)
+  let b = `<h3 class="hsub">À retravailler</h3>` + (hd ? row('data-act="dur"', '⭐', 'Mes mots difficiles', `${hd} mot${hd > 1 ? 's' : ''} raté${hd > 1 ? 's' : ''} ou marqué${hd > 1 ? 's' : ''} d’une étoile`, I.play)
+    : `<div class="row off"><span class="pic row-ic">⭐</span><span class="row-tx"><b>Mes mots difficiles</b><small>Aucun pour l’instant : les mots ratés et ceux marqués ☆ viendront ici.</small></span></div>`);
+  b += `<h3 class="hsub">Jeux</h3>` + row('data-act="astart" data-k="naves" data-l="_all"', '🛸', 'Les vaisseaux', 'Avec tous les mots que tu as déjà vus', I.play)
     + (veoPool().length >= 4 ? row('data-act="start" data-k="_veo"', '👀', 'Veo, veo', 'Trouver l’image qui commence par la lettre', I.play) : '');
   b += `<h3 class="hsub">Les verbes</h3>` + row('data-act="mtrain" data-k="term"', '🧩', 'Les terminaisons', `Construis le verbe : HABL + la bonne fin · ${fs.k} / ${fs.n} formes sues`, I.play);
   if (memoOk) {
@@ -1517,8 +1596,7 @@ function vHome() {
     b += `<h3 class="hsub">Les mots</h3>` + MEMO.slice(2).map(([k, t, s, icn]) => row(`data-go="memo/${k}"`, icn, t, s)).join('');
     b += `<h3 class="hsub">Le code couleur</h3><div class="legend" style="justify-content:flex-start;margin:0 4px"><span><span class="w v">verbe</span> encadré</span><span><span class="w q">mot-question</span> souligné</span><span><span class="w p">petit mot</span> entouré</span><span><span class="w o">(yo)</span> facultatif</span></div>`;
   }
-  h += hsec('bonus', '🎁', 'Bonus', `<small>Jeux · verbes · petits mots · alphabet · dates</small>`, '', b);
-  return h;
+  return b;
 }
 function lessonRow(L) {
   const tr = trainable(L), k = tr.filter(known).length, cur = L.id === S.last;
@@ -1541,25 +1619,50 @@ function vLeccion(id) {
   if (S.last !== id) { S.last = id; save(); }
   const tr = trainable(L), its = L.items.map((it, i) => [it, i]);
   const dl = its.filter(([it]) => it.t === 'd'), qa = its.filter(([it]) => it.t === 'qa'), ph = its.filter(([it]) => it.t === 'p'), wd = its.filter(([it]) => it.t === 'w');
-  let h = bar(esc(L.es), `?u=${unitOf(L)}`);
-  h += `<div class="lh"><span class="pic">${esc(L.icon || '📘')}</span><div><h2>${esc(L.es)}</h2><p>${esc(L.fr)}</p></div></div>`;
+  // v1.17 : la page d'une leçon ne montre que des onglets ; chacun ouvre son propre écran
+  const k = tr.filter(known).length, n = (a, s, p) => `${a.length} ${a.length > 1 ? p : s}`;
+  const parts = [ph.length && n(ph, 'phrase', 'phrases'), qa.length && n(qa, 'question', 'questions'), wd.length && n(wd, L.kind === 'numeros' ? 'nombre' : 'mot', L.kind === 'numeros' ? 'nombres' : 'mots')].filter(Boolean);
+  const tab = (attrs, icn, t, s, main) => `<button class="ltab${main ? ' main' : ''}" ${attrs}><span class="pic">${icn}</span><span class="row-tx"><b>${t}</b><small>${s}</small></span>${I.next}</button>`;
+  const tabs = [];
+  if (tr.length) tabs.push(tab(`data-go="aprender/${L.id}"`, '🎯', 'Apprendre cette leçon', `Choisis tes exercices · ${k} / ${tr.length} sus`, true));
+  tabs.push(tab(`data-go="lire/${L.id}"`, '📖', 'Lire la leçon', parts.length ? parts.join(' · ') : L.kind === 'alfabeto' ? 'Les lettres et leurs noms' : L.kind === 'fecha' ? 'La date et les jours' : 'Le texte de la leçon'));
+  if (dl.length) tabs.push(tab(`data-go="${dl.length === 1 ? `d/${L.id}/${dl[0][1]}` : `dlg/${L.id}`}"`, '💬', dl.length === 1 ? 'Le dialogue' : 'Les dialogues', dl.length === 1 ? `${esc(dl[0][0].titre)} · lire ou jouer` : `${dl.length} dialogues · lire ou jouer`));
+  if (L.verbo && VERBOS.some(v => v.inf === L.verbo)) tabs.push(tab(`data-go="verbo/${L.verbo}"`, '🔤', `Le verbe ${esc(L.verbo)}`, `Son tableau : ${vuP(VERBOS.find(v => v.inf === L.verbo)).length} personnes`));
+  if (L.kind === 'veo' && veoPool().length >= 4) tabs.push(tab('data-act="start" data-k="_veo"', '👀', 'Jouer à « Veo, veo »', 'Trouve l’image qui commence par la lettre'));
+  return bar(esc(L.es), `u/${unitOf(L)}`) + `<div class="lh"><span class="pic">${esc(L.icon || '📘')}</span><div style="flex:1"><h2>${esc(L.es)}</h2><p>${esc(L.fr)}</p>${tr.length ? pbar(k, tr.length) : ''}</div></div><div class="ltabs">${tabs.join('')}</div>`;
+}
+// la liste des dialogues d'une leçon (quand il y en a plusieurs)
+function vDialogos(id) {
+  const L = getLesson(id);
+  if (!L || !visible(L)) return bar('Leçon introuvable', '');
+  const dl = L.items.map((it, i) => [it, i]).filter(([it]) => it.t === 'd');
+  return bar('Les dialogues', `l/${L.id}`) + `<div class="stack">${dl.map(([it, i]) => `<button class="dcard" data-go="d/${L.id}/${i}"><span class="ic">${I.chat}</span><span><b>${esc(it.titre)}</b><small>${it.lines.length} répliques · lire ou jouer</small></span>${I.next}</button>`).join('')}</div>`;
+}
+// « Lire la leçon » : le texte, chaque mot se touche ; le français est caché jusqu'à « Voir en français »
+function vLire(id) {
+  const L = getLesson(id);
+  if (!L || !visible(L)) return bar('Leçon introuvable', '');
+  const its = L.items.map((it, i) => [it, i]);
+  const qa = its.filter(([it]) => it.t === 'qa'), ph = its.filter(([it]) => it.t === 'p'), wd = its.filter(([it]) => it.t === 'w');
+  const frOk = frOn(), fr = frOk && UI.lfr;
+  const line = (es, k) => { const t = parse(es); UI.toks[k] = t; return `<span class="s">${renderS(t, {tap:k})}</span>`; };
+  const big = i => `<button class="zbtn" data-go="f/${L.id}/${i}" aria-label="Voir en grand">⤢</button>`;
+  let h = bar(esc(L.es), `l/${L.id}`);
+  if (qa.length || ph.length || wd.length) h += `<div class="lire-top"><span class="tip">Touche un mot pour voir ce qu’il veut dire.</span>${frOk ? `<button class="btn ghost sm" data-act="lfr" aria-pressed="${!!UI.lfr}">${UI.lfr ? 'Cacher le français' : 'Voir en français'}</button>` : ''}</div>`;
   if (L.intro) h += `<p class="intro">${L.intro}</p>`;
   if (L.map) h += `<figure class="lmap"><div class="mscroll"><img src="${L.map.src}" alt="${esc(L.map.alt)}" width="623" height="357"></div><p class="mhint">Fais glisser la carte avec le doigt →</p><figcaption>${L.map.leg}</figcaption></figure>`;
-  const btns = [];
-  if (tr.length) btns.push(`<button class="btn" data-go="aprender/${L.id}">${I.target} Apprendre cette leçon</button>`);
-  if (L.verbo && VERBOS.some(v => v.inf === L.verbo)) btns.push(`<button class="btn ghost" data-go="verbo/${L.verbo}">📖 Le verbe ${esc(L.verbo)} : ${vuP(VERBOS.find(v => v.inf === L.verbo)).length} personnes</button>`);
-  if (L.kind === 'veo' && veoPool().length >= 4) btns.push(`<button class="btn ghost" data-act="start" data-k="_veo">${I.play} Jouer à « Veo, veo »</button>`);
-  if (btns.length) h += `<div class="btn-row">${btns.join('')}</div>`;
   if (L.kind === 'alfabeto') h += `<h3 class="sec-t">Les lettres</h3>` + alfaBlock();
   if (L.kind === 'fecha') h += `<h3 class="sec-t">La date du jour</h3><button class="dcard" data-go="fecha"><span class="ic">${I.cal}</span><span><b>${fechaTxt(new Date())}</b><small>Voir la date en grand pour la recopier</small></span>${I.next}</button>`;
-  if (dl.length) h += `<h3 class="sec-t">Dialogues</h3><div class="stack">${dl.map(([it, i]) => `<button class="dcard" data-go="d/${L.id}/${i}"><span class="ic">${I.chat}</span><span><b>${esc(it.titre)}</b><small>${it.lines.length} répliques · lire ou jouer</small></span>${I.next}</button>`).join('')}</div>`;
-  const noFr = isEleve() && !S.eleve.fr, sm = s => noFr ? '' : `<small>${esc(s)}</small>`;
-  if (qa.length) h += `<h3 class="sec-t">Questions et réponses</h3><div class="stack">${qa.map(([it, i]) => `<button class="srow" data-go="f/${L.id}/${i}">${sHTML(it.q.es)}${sm(it.q.fr)}<span class="ans">${sHTML(it.a.es)}</span></button>`).join('')}</div>`;
-  if (ph.length) h += `<h3 class="sec-t">Phrases</h3><div class="stack">${ph.map(([it, i]) => `<button class="srow" data-go="f/${L.id}/${i}">${sHTML(it.es)}${sm(it.fr)}</button>`).join('')}</div>`;
+  const sm = s => fr ? `<small>${esc(s)}</small>` : '';
+  if (qa.length || ph.length || wd.length) h += plantLegend();
+  if (qa.length) h += `<h3 class="sec-t">Questions et réponses</h3><div class="stack">${qa.map(([it, i]) => `<div class="srow lrow">${plantOf(it)}<div class="lrow-t">${line(it.q.es, 'lq' + i)}${sm(it.q.fr)}<span class="ans">${line(it.a.es, 'la' + i)}</span>${sm(it.a.fr)}</div>${starBtn(it)}${big(i)}</div>`).join('')}</div>`;
+  if (ph.length) h += `<h3 class="sec-t">Phrases</h3><div class="stack">${ph.map(([it, i]) => `<div class="srow lrow">${plantOf(it)}<div class="lrow-t">${line(it.es, 'lp' + i)}${sm(it.fr)}</div>${starBtn(it)}${big(i)}</div>`).join('')}</div>`;
   if (wd.length) {
     const compact = L.kind === 'numeros' || L.kind === 'fecha';
-    h += `<h3 class="sec-t">${L.kind === 'numeros' ? 'Les nombres' : 'Les mots'}</h3><div class="wgrid${compact ? ' compact' : ''}">${wd.map(([it, i]) => `<button class="wcard" data-go="f/${L.id}/${i}">${it.img ? `<span class="pic">${pic(it.img)}</span>` : ''}<b>${esc(it.es)}</b>${sm(it.fr)}</button>`).join('')}</div>`;
+    h += `<h3 class="sec-t">${L.kind === 'numeros' ? 'Les nombres' : 'Les mots'}</h3><div class="wgrid${compact ? ' compact' : ''}">${wd.map(([it, i]) => `<div class="wcard">${it.img ? `<span class="pic">${pic(it.img)}</span>` : ''}<b>${line(it.es, 'lw' + i)}</b>${sm(it.fr)}<span class="wtools">${plantOf(it)}${starBtn(it)}${big(i)}</span></div>`).join('')}</div>`;
   }
+  // la bulle du sens apparaît en bas de l'écran quand on touche un mot (l'aide est écrite en haut)
+  if (qa.length || ph.length || wd.length) h += `<div class="gloss lire-gloss" id="gloss"></div>`;
   return h;
 }
 
@@ -1569,7 +1672,7 @@ function vFocus(lid, idx) {
   const it = L && L.items[idx];
   if (!it || !visible(L)) return bar('Introuvable', '');
   if (it.t === 'd') return vDialogo(lid, idx);
-  if (it.t === 'l') return bar(esc(L.es), `l/${lid}`) + `<div class="fx"><div class="q-letter">${it.l.toUpperCase()}</div><div class="big">la ${esc(it.es)}</div>${sayBtn(it.es, 'Écouter')}</div>`;
+  if (it.t === 'l') return bar(esc(L.es), `lire/${lid}`) + `<div class="fx"><div class="q-letter">${it.l.toUpperCase()}</div><div class="big">la ${esc(it.es)}</div>${sayBtn(it.es, 'Écouter')}</div>`;
   const nav = L.items.map((x, j) => j).filter(j => ['w', 'p', 'qa'].includes(L.items[j].t));
   const pos = nav.indexOf(idx), prev = nav[pos - 1], next = nav[pos + 1];
   const key = lid + ':' + idx;
@@ -1623,7 +1726,7 @@ function vFocus(lid, idx) {
     : frOk ? `<button data-act="fr" class="${UI.fr ? 'on' : ''}" aria-pressed="${UI.fr}" aria-label="Traduction en français">FR</button>` : '';
   AFTER = () => { UI.nav = {prev:prev != null ? `f/${lid}/${prev}` : null, next:next != null ? `f/${lid}/${next}` : null}; };
   const train = `<button class="btn ghost sm" data-act="foco" data-l="${lid}" data-i="${idx}">🎯 M’entraîner sur ceci</button>`;
-  return bar(esc(L.es), `l/${lid}`) + vues + `<div class="fx">${body}${train}${legend}</div>
+  return bar(esc(L.es), `lire/${lid}`) + vues +`<div class="fx">${body}${train}${legend}</div>
   <nav class="fbar" aria-label="Navigation">
     <button data-go="f/${lid}/${prev}" ${prev == null ? 'disabled' : ''} aria-label="Précédent">${I.back}</button>
     ${canSay() ? `<button data-act="say" data-t="${esc(sayT)}" aria-label="Écouter">${I.spk}</button>` : ''}
@@ -1634,7 +1737,8 @@ function vFocus(lid, idx) {
 }
 
 /* --- Dialogues : lire, pas à pas, jouer un rôle --- */
-function vDialogo(lid, idx) {
+function vDialogo(lid, idx) { return withTap(() => vDialogo0(lid, idx)); }
+function vDialogo0(lid, idx) {
   const L = getLesson(lid), it = L && L.items[+idx];
   if (!it || it.t !== 'd' || !visible(L)) return bar('Introuvable', '');
   const key = lid + ':' + idx;
@@ -1649,7 +1753,7 @@ function vDialogo(lid, idx) {
     ${who.length > 1 ? `<button class="${st.mode === 'rol' ? 'on' : ''}" data-act="dmode" data-k="${key}" data-m="rol">Jouer un rôle</button>` : ''}
   </div>` : ''}
   ${frOk ? `<button class="btn ghost sm" data-act="fr">${UI.fr ? 'Cacher le français' : 'Voir le français'}</button>` : ''}</div>
-  ${N >= 3 ? `<div class="btn-row" style="margin:-4px 0 14px"><button class="btn ghost sm" data-act="dtrain" data-l="${lid}" data-i="${idx}" data-d="es">🎯 M’entraîner : espagnol → français</button><button class="btn ghost sm" data-act="dtrain" data-l="${lid}" data-i="${idx}" data-d="fr">🎯 M’entraîner : français → espagnol</button></div>` : ''}`;
+  ${N >= 3 ? `<div class="btn-row" style="margin:-4px 0 14px"><button class="btn ghost sm" data-act="dtrain" data-l="${lid}" data-i="${idx}" data-d="es">🎯 M’entraîner : espagnol → français</button><button class="btn ghost sm" data-act="dtrain" data-l="${lid}" data-i="${idx}" data-d="fr">🎯 M’entraîner : français → espagnol</button>${quienLines(it).length >= 2 ? `<button class="btn ghost sm" data-act="quien" data-l="${lid}" data-i="${idx}">🎯 Qui dit quoi ?</button>` : ''}</div>` : ''}`;
   if (st.mode === 'rol') h += `<p class="muted" style="margin:0 0 12px">L’élève joue : ${who.map(w => `<button class="btn sm ${st.rol === w ? '' : 'ghost'}" data-act="drol" data-k="${key}" data-w="${esc(w)}">${esc(w)}</button>`).join(' ')}</p>`;
   if (st.mode === 'paso') h += `<p class="muted" style="margin:0 0 12px">Une réplique à la fois : touche la dernière bulle ou le bouton en bas.</p>`;
   const lines = st.mode === 'paso' ? it.lines.slice(0, st.n) : it.lines;
@@ -1877,8 +1981,9 @@ function memoSteps(k) {
     [good, ...bad].map(w => ({ok:w === good, w, html:`<b style="font-size:1.25rem">${esc(w)}</b>`})), () => `${esc(ex)} On écrit : <b>${esc(good)}</b>.`)));
   return out;
 }
-function vMemoSec(k) {
-  const back = '?u=bonus';
+function vMemoSec(k) { return withTap(() => vMemoSec0(k)); }
+function vMemoSec0(k) {
+  const back = 'u/bonus';
   if (k === 'verbos') { const ar = VERBOS.find(v => v.inf === 'hablar'); return bar('Les verbes', back) + `
     ${ar ? modelAR(ar) + `<div class="btn-row" style="margin:0 0 14px">${tBtn('term', 'Les terminaisons')}${tBtn('verbo:hablar', 'S’entraîner : hablar')}</div>` : ''}
     <div class="two"><div class="rulec"><span class="lab">Avec yo (je)</span><b>…o / …oy</b>${sHTML('{V:hablo} · {V:tengo} · {V:soy}')}</div>
@@ -1914,7 +2019,7 @@ function vMemoSec(k) {
     ${visible(getLesson('fecha')) ? `<div class="row"><span class="pic row-ic">📅</span><span class="row-tx"><b>Los días y la fecha</b><small>${DIAS.slice(1).concat('domingo').join(', ')}</small></span><button class="btn ghost sm" data-go="l/fecha">Voir</button><button class="btn ghost sm tbtn" data-act="astart" data-k="mix" data-l="fecha">🎯</button></div>` : ''}
     ${visible(getLesson('numeros')) ? `<div class="row"><span class="pic row-ic">🔢</span><span class="row-tx"><b>Los números</b><small>uno, dos, tres… treinta y uno</small></span><button class="btn ghost sm" data-go="l/numeros">Voir</button><button class="btn ghost sm tbtn" data-act="astart" data-k="mix" data-l="numeros">🎯</button></div>` : ''}
     <button class="row" data-go="fecha"><span class="pic row-ic">🗓️</span><span class="row-tx"><b>La date du jour</b><small>${fechaTxt(new Date())}</small></span>${I.next}</button></div>`;
-  return vMemo();
+  return vUnidad('bonus');
 }
 function verbForm(form, p, v) {
   const parts = form.split(' '), core = parts.pop(), pre = parts.length ? `<span class="w p">${esc(parts[0])}</span> ` : '';
@@ -1934,7 +2039,7 @@ function modelAR(v, short) {
     <p class="vm-note">Les dessins : <i class="pdot" style="background:${PME}"></i> moi · <i class="pdot" style="background:${PYOU}"></i> avec une bulle : je parle à cette personne · <i class="pdot" style="background:${POTH}"></i> les autres.</p></div>`;
 }
 function vVerbo(inf) {
-  const v = VERBOS.find(x => x.inf === inf); if (!v) return vMemo();
+  const v = VERBOS.find(x => x.inf === inf); if (!v) return vUnidad('bonus');
   const rows = vuP(v).map(p => { const [form, fr] = v.f[p]; return `<div class="vr"><div class="pers"><b>${PERS[p]}</b><small>${esc(PERS_FR[p])}</small></div><div><div class="vform">${verbForm(form, p, v)}${okSue(v, p)}</div><div class="fr">${esc(fr)}</div></div>${sayBtn(form)}</div>`; }).join('');
   return bar(`${v.inf} · ${esc(v.fr)}`, 'memo/verbos') + (v.sens ? `<p class="intro">${v.inf} = ${esc(v.fr)} : <b>${esc(v.sens)}</b>.</p>` : '') +
     (v.reg === 'ar' && vuP(v).length === 6 ? modelAR(v, true) : '') + rows +
@@ -2091,6 +2196,21 @@ function dlgSteps(lid, idx, dir) {
       : {type:'choice', kind:'w', ask:`${ctx}<div class="q-sub">${esc(x.who)} veut dire :</div><div class="q-fr">« ${esc(x.fr)} »</div>`, hint:'Comment le dit-il en espagnol ?', opts};
   }));
 }
+/* « Qui dit quoi ? » (v1.17, comme les histoires de Duolingo) : une réplique du dialogue, l'élève touche le personnage qui la dit.
+   Tout vient du dialogue tel qu'il est écrit : la réplique, les personnages. Une réplique dite par deux personnages n'est jamais posée. */
+function quienLines(it) {
+  const who = new Set(it.lines.map(l => l.w)), key = l => low(speakText(l.es));
+  if (who.size < 2) return [];
+  return it.lines.map((l, i) => ({l, i})).filter(({l, i}) => it.lines.findIndex(m => key(m) === key(l)) === i && it.lines.every(m => key(m) !== key(l) || m.w === l.w));
+}
+function quienSteps(lid, idx) {
+  const it = getLesson(lid).items[idx], who = [...new Set(it.lines.map(l => l.w))];
+  return quienLines(it).map(({l, i}) => stepOf({id:`${it.id}/qui/${i}`, t:'p', es:l.es, fr:l.fr, who:l.w}, () => {
+      const opts = shuffle([l.w, ...pickN(who.filter(w => w !== l.w), 2)]).map(w => ({ok:w === l.w, w, html:`<b>${esc(w)}</b>`}));
+      return {type:'choice', kind:'quien', ask:`<div class="q-sub">Dans « ${esc(it.titre)} », qui dit :</div><div class="q-es">${sHTML(l.es)}</div>`, say:speakText(l.es),
+        hint:'Touche le personnage.', opts, why:o => o ? `C’est <b>${esc(l.w)}</b> qui dit ça, pas ${esc(o.w)}.` : ''};
+    }));
+}
 /* « Pourquoi ? » : l’explication montrée quand la réponse est fausse */
 const QMEAN = {'cómo':'comment', 'qué':'que, quoi, quel', 'cuál':'quel, quelle', 'quién':'qui', 'en qué':'dans quel, dans quelle', 'de dónde':'d’où', 'de qué color':'de quelle couleur', 'de qué nacionalidad':'de quelle nationalité', 'dónde':'où'};
 const QWHY = {'cómo':'on demande « comment »', 'quién':'on cherche une personne', 'cuál':'on demande « quel, quelle »', 'qué':'on demande « quel » ou « quoi »',
@@ -2244,11 +2364,14 @@ function vSesion(key) {
   const act = key.startsWith('act:') ? key.split(':') : null;
   if (!SES || SES.key !== key) SES = act ? buildActSession(act[1], act[2]) : buildSession(key);
   if (key === '_mision' && (!SES || SES.key !== key)) SES = buildMision();
-  const back = SES && SES.key === key && SES.back != null ? SES.back : key === '_mision' ? '' : act ? `aprender/${act[2]}` : (getLesson(key) && !key.startsWith('_')) ? `aprender/${key}` : key === '_veo' ? '?u=bonus' : '';
+  const back = SES && SES.key === key && SES.back != null ? SES.back : key === '_mision' ? '' : act ? `aprender/${act[2]}` : (getLesson(key) && !key.startsWith('_')) ? `aprender/${key}` : key === '_veo' ? 'u/bonus' : '';
   const close = `<button class="ib" data-act="quit" data-back="${back}" aria-label="Arrêter">${I.close}</button>`;
   if (!SES.steps.length) return bar('Apprendre', back) + `<p class="okmsg">Il n’y a rien à travailler ici pour l’instant.</p>`;
   if (SES.i >= SES.steps.length) return key === '_mision' && jeu() ? vFinMision() : vFin(back);
   const st = SES.steps[SES.i];
+  // « Ma réponse précédente » : la question d'avant, figée, puis on revient à la question en cours
+  if (UI.prev && SES.prev) return `<div class="ses-top"><button class="ib" data-act="sback" aria-label="Revenir à ma question">${I.back}</button><span class="ses-n">Ma réponse précédente</span></div>
+    <div class="prevq">${SES.prev}</div><div class="cont" style="margin:14px auto 0"><button class="btn wide" data-act="sback">Revenir à ma question</button></div>`;
   // le compteur ne compte que les questions (un écran « Nouveau » n'est pas une question)
   // une question qui revient après une erreur ne change pas le total : elle s'affiche « À revoir »
   const isQ = s => s.kind === 'q' && !s.again, N = SES.steps.filter(isQ).length, n = SES.steps.slice(0, SES.i).filter(isQ).length;
@@ -2292,7 +2415,7 @@ function vSesion(key) {
     // la correction : chaque mot espagnol se touche pour voir son sens
     UI.toks = {}; UI.key = 'fb:' + it.id;
     const tapS = (es, k) => { const t = parse(es); UI.toks[k] = t; return `<span class="s">${renderS(t, {tap:k})}</span>`; };
-    const sol = ex.type === 'veo' ? tapS(ex.show, 's') : ex.type === 'order' ? tapS(ex.es, 's') : it.t === 'qa' ? tapS(it.q.es, 'q') + '<br>' + tapS(it.a.es, 'a') : it.t === 'l' ? `<b>${it.l.toUpperCase()}</b> = la ${esc(it.es)}` : `${it.t === 'p' ? tapS(it.es, 's') : `<b>${esc(it.es)}</b>`} = ${esc(it.fr)}`;
+    const sol = ex.type === 'veo' ? tapS(ex.show, 's') : ex.type === 'order' ? tapS(ex.es, 's') : it.t === 'qa' ? tapS(it.q.es, 'q') + '<br>' + tapS(it.a.es, 'a') : it.t === 'l' ? `<b>${it.l.toUpperCase()}</b> = la ${esc(it.es)}` : `${it.t === 'p' ? tapS(it.es, 's') : `<b>${tapS(it.es, 's')}</b>`} = ${esc(it.fr)}`;
     const tap = /data-act="tok"/.test(sol) ? `<div class="gloss fb-gloss" id="gloss"><span class="tip">Touche un mot pour voir ce qu’il veut dire.</span></div>` : '';
     const sayS = ex.type === 'veo' ? speakText(ex.show) : ex.type === 'order' ? ex.say : sayOf(it);
     h += `<div class="ex" style="padding:0"><div class="fb ${A.ok ? 'ok' : 'ko'}"><div class="fb-t">${A.ok ? I.check + ' ' + okTxt : 'Presque ! La bonne réponse :'}</div><div>${sol}</div>${tap}${A.ok ? '' : (w => w ? `<div class="why"><b>Pourquoi ?</b> ${w}</div>` : '')(why(st, A))}${sayBtn(sayS, 'Écouter')}</div>
@@ -2301,6 +2424,7 @@ function vSesion(key) {
     h += ex.open ? `<div class="ex" style="padding:0"><div class="cont"><button class="btn ghost" data-act="card" data-ok="0">${I.redo} Pas encore</button><button class="btn" data-act="card" data-ok="1">${I.check} Je savais</button></div></div>`
       : `<div class="ex" style="padding:0"><div class="cont"><button class="btn wide" data-act="reveal">Voir la réponse</button></div></div>`;
   }
+  if (!A && SES.prev) h += `<div class="prevlink"><button class="say" data-act="sprev">‹ Ma réponse précédente</button></div>`;
   return h;
 }
 function answer(ok, pick) {
@@ -2340,8 +2464,9 @@ const ACTS = [
   {k:'verbo', icon:'🔤', t:'Le bon verbe', d:'Choisis la bonne forme du verbe.'},
   {k:'veo', icon:'👀', t:'Veo, veo', d:'Trouve l’image qui commence par la lettre.'},
   {k:'naves', icon:'🛸', t:'Les vaisseaux', d:'Touche le vaisseau qui porte le bon mot.'},
+  {k:'oir', icon:'🎧', t:'Écouter', d:'Écoute et trouve ce que ça veut dire.'},
 ];
-const MIN_N = {mix:1, cartes:1, escribir:1, armar:1, asociar:3, verbo:1, veo:4, naves:4};
+const MIN_N = {mix:1, cartes:1, escribir:1, armar:1, asociar:3, verbo:1, veo:4, naves:4, oir:3};
 const nWords = es => parse(es).filter(isWord).length;
 const prioritize = arr => shuffle(arr).sort((a, b) => ((isDue(b.id) ? 1 : 0) - (isDue(a.id) ? 1 : 0)) || (box(a.id) - box(b.id)));
 // ce qu’il faut écrire : l’article (el, la, un…) et « (yo) » sont donnés, la ponctuation aussi
@@ -2355,7 +2480,7 @@ function writeParts(it) {
 function startKind(k, lid) {
   if (k === 'mix') { SES = buildSession(lid); go('s/' + lid); }
   else if (k === 'veo') { SES = buildSession('_veo'); go('s/_veo'); }
-  else if (k === 'armar' || k === 'verbo') { SES = buildActSession(k, lid); go(`s/act:${k}:${lid}`); }
+  else if (k === 'armar' || k === 'verbo' || k === 'oir') { SES = buildActSession(k, lid); go(`s/act:${k}:${lid}`); }
   else if (k === 'naves' && (lid === '_all' ? navesAll() : actPool('naves', getLesson(lid))).length < MIN_N.naves)
     toast(`Les vaisseaux, c’est pour les mots déjà vus. Fais d’abord la « Révision intelligente » ${lid === '_all' ? 'd’une leçon' : 'de cette leçon'}.`);
   else { AV = buildAV(k, lid); go(`act/${k}/${lid}`); }
@@ -2380,7 +2505,24 @@ function actPool(kind, L) {
   if (kind === 'verbo') return tr.filter(it => (it.t === 'p' || it.t === 'qa') && verbTarget(it.t === 'qa' ? it.a.es : it.es));
   if (kind === 'veo') return ['espana', 'materias', 'veo'].includes(L.id) && veoPool().length >= 4 ? veoPool() : [];
   if (kind === 'naves') return navesPool(L).filter(it => S.prog[it.id]);   // seulement des mots déjà vus
+  if (kind === 'oir') return canSay() ? oirPool(L) : [];   // jamais sans une vraie voix espagnole
   return [];
+}
+/* « Écouter » (v1.17) : la voix espagnole dit un mot ou une phrase de la leçon, l'élève touche son sens parmi 3.
+   Seulement si l'appareil a une voix espagnole (sinon l'activité est grise, avec la raison) ; « Voir écrit » est toujours là. */
+function oirPool(L) {
+  const es = new Set(), fr = new Set();
+  return trainable(L).filter(it => it.t === 'w' || (it.t === 'p' && nWords(it.es) <= 8)).filter(it => {
+    const e = low(speakText(it.es)), f = low(it.fr); if (!e || es.has(e) || fr.has(f)) return false; es.add(e); fr.add(f); return true; });
+}
+function exOir(it, L) {
+  const others = pickN(oirPool(L).filter(x => x.id !== it.id && low(x.fr) !== low(it.fr) && low(speakText(x.es)) !== low(speakText(it.es))), 2);
+  const ex = {type:'choice', kind:'w', hint:'Qu’est-ce que ça veut dire ?', showEs:false,
+    opts:shuffle([it, ...others]).map(y => ({ok:y === it, it:y, w:y.es, html:esc(y.fr)}))};
+  ex.ask = () => `<div class="q-sub">Écoute bien :</div><button class="say oir-say" data-act="say" data-t="${esc(speakText(it.es))}">${I.spk} Écouter</button>`
+    + (ex.showEs ? `<div class="q-es">${sHTML(it.es)}</div>` : `<button class="btn ghost sm" data-act="oirw">Voir écrit</button>`);
+  ex.askA = `<div class="q-sub">On entendait :</div><div class="q-es">${sHTML(it.es)}</div>`;
+  return ex;
 }
 // « Les vaisseaux » : les mots et petites phrases de la leçon, tels qu'ils sont écrits (jamais de mot inventé)
 // (un seul élément par mot espagnol et par sens français : la bonne réponse doit être unique)
@@ -2395,25 +2537,39 @@ function navesAll() {
   return lessons().filter(visible).flatMap(navesPool).filter(it => S.prog[it.id]).filter(it => {
     const e = low(plain(it.es)), f = low(it.fr); if (es.has(e) || fr.has(f)) return false; es.add(e); fr.add(f); return true; });
 }
-const actBack = lid => lid === '_all' ? '?u=bonus' : `aprender/${lid}`;
+const actBack = lid => lid === '_all' ? 'u/bonus' :`aprender/${lid}`;
 function vAprender(lid) {
   const L = getLesson(lid);
   if (!L || !visible(L)) return bar('Leçon introuvable', '');
   const tr = trainable(L), k = tr.filter(known).length;
   return bar('Apprendre', `l/${lid}`) + `<div class="lh"><span class="pic">${esc(L.icon || '📘')}</span><div style="flex:1"><h2>${esc(L.es)}</h2><p>${k} / ${tr.length} sus</p>${pbar(k, tr.length)}</div></div>
     <p class="muted" style="margin:0 0 12px">Choisis ta façon d’apprendre :</p>
-    <div class="agrid2">${ACTS.map(a => (a.k === 'naves' ? navesPool(L).length : actPool(a.k, L).length) < MIN_N[a.k] ? '' :
-      `<button class="acard${a.k === 'mix' ? ' rec' : ''}" data-act="astart" data-k="${a.k}" data-l="${lid}"><span class="pic">${a.icon}</span><b>${a.t}</b><small>${a.d}</small>${a.k === 'mix' ? '<span class="rbadge">Conseillé</span>' : ''}</button>`).join('')}</div>
+    <div class="agrid2">${ACTS.map(a => { const n = a.k === 'naves' ? navesPool(L).length : actPool(a.k, L).length;
+      if (n >= MIN_N[a.k]) return actCard(a, lid);
+      // v1.17 : une activité impossible ici reste visible, en gris, avec la raison (au lieu de disparaître sans explication)
+      const why = actWhyNot(a.k, n); return why ? `<div class="acard off" aria-disabled="true"><span class="pic">${a.icon}</span><b>${a.t}</b><small>${why}</small></div>` : ''; }).join('')}</div>
     <h3 class="sec-t">Enchaîner plusieurs exercices</h3>
     <div class="box"><p style="margin:0 0 6px">Coche les exercices que tu veux faire, dans l’ordre de la liste :</p>
       <div class="lchips">${ACTS.filter(a => actPool(a.k, L).length >= MIN_N[a.k]).map(a => { const on = (UI.pick[lid] || []).includes(a.k);
         return `<button class="${on ? 'on' : ''}" data-act="apick" data-k="${a.k}" data-l="${lid}" aria-pressed="${on}">${on ? '✓ ' : ''}${a.icon} ${a.t}</button>`; }).join('')}</div>
       <button class="btn wide" data-act="plan" data-l="${lid}" ${(UI.pick[lid] || []).length ? '' : 'disabled'}>${I.play} Commencer${(UI.pick[lid] || []).length ? ` (${UI.pick[lid].length} exercice${UI.pick[lid].length > 1 ? 's' : ''})` : ''}</button></div>`;
 }
+// pourquoi une activité n'est pas possible dans cette leçon ('' = elle ne la concerne pas du tout : on ne la montre pas)
+function actWhyNot(k, n) {
+  if (k === 'veo' || k === 'mix' || k === 'cartes') return '';
+  if (k === 'oir' && !canSay()) return 'Pas de voix espagnole sur cet appareil (ou la voix est coupée dans les Réglages).';
+  if (k === 'verbo') return 'Pas de verbe à conjuguer dans cette leçon.';
+  if (k === 'armar') return 'Pas de phrase à remettre dans l’ordre dans cette leçon.';
+  if (k === 'escribir') return 'Pas de mot à écrire dans cette leçon.';
+  return `Il faut au moins ${MIN_N[k]} mots courts. Cette leçon en a ${n}.`;
+}
+function actCard(a, lid) {
+  return `<button class="acard${a.k === 'mix' ? ' rec' : ''}" data-act="astart" data-k="${a.k}" data-l="${lid}"><span class="pic">${a.icon}</span><b>${a.t}</b><small>${a.d}</small>${a.k === 'mix' ? '<span class="rbadge">Conseillé</span>' : ''}</button>`;
+}
 // « Assembler » et « Le bon verbe » passent par le moteur des séances (mêmes écrans, mêmes contrôles)
 function buildActSession(kind, lid, list) {
   const L = getLesson(lid), pool = list || (L ? prioritize(actPool(kind, L)).slice(0, 10) : []);
-  const make = it => () => kind === 'verbo' ? exVerbo(it) : it.t === 'qa' ? exOrder(it.a.es, it.a.fr, it.q.es, boxOf(it)) : exOrder(it.es, it.fr, null, boxOf(it));
+  const make = it => () => kind === 'verbo' ? exVerbo(it) : kind === 'oir' ? exOir(it, L) : it.t === 'qa' ? exOrder(it.a.es, it.a.fr, it.q.es, boxOf(it)) : exOrder(it.es, it.fr, null, boxOf(it));
   const steps = spread(shuffle(pool).map(it => ({kind:'q', it, ex:make(it)(), make:make(it), retry:!!list})));
   return {key:`act:${kind}:${lid}`, kind, lid, steps, i:0, ans:null, first:0, total:steps.length, errs:[], date:today(), practice:!!list};
 }
@@ -2747,7 +2903,7 @@ function heroHTML() {
     <div class="hero-r">
       <div class="lvl"><b>Nivel ${l}</b><span>${g.xp - a} / ${b - a}</span></div><div class="xpbar" aria-hidden="true"><i style="width:${Math.round(100 * (g.xp - a) / (b - a))}%"></i></div>
       ${wk.html}<div class="muted wk">${wk.n >= 5 ? '¡Semana perfecta! 🎉' : `${wk.n} jour${wk.n > 1 ? 's' : ''} d’espagnol cette semaine`}</div>
-      ${m >= 2 ? `<button class="btn ghost wide" data-go="?u=${curUnit()}">Llamita dort 😴 · Apprendre quand même</button>`
+      ${m >= 2 ? `<button class="btn ghost wide" data-go="${curUnit() ? 'u/' + curUnit() : ''}">Llamita dort 😴 · Apprendre quand même</button>`
         : `<button class="btn wide mision${m ? '' : ' glow'}" data-act="mision">${m ? '⭐ Mission bonus' : '⭐ Misión del día · 5 min'}</button>`}
       <button class="say" data-go="album">📒 Mi álbum · ${cards.got} carte${cards.got > 1 ? 's' : ''}</button>
     </div></div>`;
@@ -3172,6 +3328,17 @@ async function importLink(packed) {
 const ACT = {
   say(el) { Voz.say(el.dataset.t); },
   fr() { UI.fr = !UI.fr; render(); },
+  lfr() { UI.lfr = !UI.lfr; render(); },
+  // v1.17 : l'étoile « mot difficile », les filtres de la liste des mots, les séances sur ces mots
+  star(el) { const id = el.dataset.id; if (S.star[id]) delete S.star[id]; else S.star[id] = 1; save(); const y = window.scrollY; render(); window.scrollTo(0, y); },
+  mfil(el) { UI.mfil = el.dataset.k; render(); },
+  dur() { startCustom('_dur', 'u/bonus', prioritize(hardItems()).slice(0, 10).map(it => stepOf(it, () => gen(it)))); },
+  mtrainl(el) { const P = homeParts().find(x => x.id === el.dataset.u); if (P) startCustom('_mots', `mots/${P.id}`, prioritize(motsList(P)).slice(0, 10).map(it => stepOf(it, () => gen(it)))); },
+  // v1.17 : revoir la question précédente et sa réponse (en lecture seule : on ne peut pas la changer)
+  oirw() { const ex = SES.steps[SES.i].ex; ex.showEs = true; render(); },
+  quien(el) { const lid = el.dataset.l, i = +el.dataset.i; startCustom('_quien', `d/${lid}/${i}`, quienSteps(lid, i)); },
+  sprev() { UI.prev = true; render(); window.scrollTo(0, 0); },
+  sback() { UI.prev = false; render(); window.scrollTo(0, 0); },
   step(el) { UI.step[el.dataset.k] = +el.dataset.n; render(); },
   tok(el) {
     const k = el.dataset.k, i = +el.dataset.i, tok = (UI.toks[k] || [])[i]; if (!tok) return;
@@ -3208,7 +3375,7 @@ const ACT = {
   mision() { SES = buildMision(); go('s/_mision'); },
   foco(el) { const lid = el.dataset.l, i = +el.dataset.i; startCustom('_foco', `f/${lid}/${i}`, focoSteps(lid, i)); },
   dtrain(el) { const lid = el.dataset.l, i = +el.dataset.i; startCustom('_dlg', `d/${lid}/${i}`, dlgSteps(lid, i, el.dataset.d)); },
-  mtrain(el) { const k = el.dataset.k; startCustom('_memo', current && current.fn === vVerbo ? `verbo/${k.split(':')[1]}` : current && current.fn === vHome ? '?u=bonus' : location.hash.replace(/^#\//, ''), memoSteps(k)); },
+  mtrain(el) { const k = el.dataset.k; startCustom('_memo', current && current.fn === vVerbo ? `verbo/${k.split(':')[1]}` : current && current.fn === vUnidad ? 'u/' + current.args[0] : location.hash.replace(/^#\//, ''), memoSteps(k)); },
   fifty() {
     const ex = SES.steps[SES.i].ex; if (ex.hid != null || !(S.game.b5050 > 0)) return;
     const wrong = ex.opts.map((o, i) => o.ok ? -1 : i).filter(i => i >= 0);
@@ -3317,8 +3484,13 @@ const ACT = {
   },
   pdir(el) { AV.dir = el.dataset.d; AV.selL = AV.selR = null; render(); },
   bcol() { S.set.blocs = S.set.blocs === false; save(); render(); },
-  quit(el) { SES = null; UI.plan = null; go(el.dataset.back || ''); },
-  next() { SES.i++; SES.ans = null; render(); window.scrollTo(0, 0); },
+  quit(el) { SES = null; UI.plan = null; UI.prev = false; go(el.dataset.back || ''); },
+  next() {
+    // on garde une copie figée de la question qu'on quitte (sans boutons actifs) pour « Ma réponse précédente »
+    if (SES.ans) SES.prev = [...app.querySelectorAll('.ex')].map(e => e.outerHTML).join('')
+      .replace(/<div class="cont">[\s\S]*?<\/div>/g, '').replace(/ (data-act|data-go|id)="[^"]*"/g, '').replace(/<button /g, '<button disabled ');
+    SES.i++; SES.ans = null; UI.prev = false; render(); window.scrollTo(0, 0);
+  },
   pick(el) { if (SES.ans) return; const ex = SES.steps[SES.i].ex, i = +el.dataset.i; answer(ex.opts[i].ok, i); },
   oadd(el) {
     const ex = SES.steps[SES.i].ex, ci = +el.dataset.i; if (SES.ans || ex.placed.includes(ci)) return;
@@ -3481,7 +3653,8 @@ window.__esp = {navRound, startCustom, orderable, exOrder, glossFor, twin, sprea
   testStep:(it, ex) => { SES = {key:'_t', steps:[{kind:'q', it, ex, retry:true}], i:0, ans:null, first:0, total:1, errs:[], practice:false};
     current = {fn:vSesion, args:['_t'], q:new URLSearchParams()}; render(); return app.innerText; },
   exVerbo, verbTarget, QR, payloadObj, packPayload, importLink, ses:() => SES, lessons, gen, parse, pairQA, persoLesson, buildSession, S:() => S, plain, initial, veoPool, VERBOS, CORR, LEX, FORMS, verbOpts, vuP, PERS, termQs, termPick, memoBank, dueItems, PICTO, whyP, vWhy, mamOf,
-  exFin, formSue, formsSues, curUnit, isOpen, renderS, verbForm, record};
+  exFin, formSue, formsSues, curUnit, homeParts, renderS, verbForm, record,
+  hardItems, isHard, plantOf, quienLines, quienSteps, oirPool, exOir, actWhyNot, Voz, canSay, motsList};
 </script>
 </body>
 </html>
