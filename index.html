@@ -587,7 +587,7 @@ input[type=text],select{padding:11px 14px;border:1px solid var(--line2);border-r
    2. Outils de langue       5. Écrans
    3. Données de l’appareil  6. Exercices
    ====================================================================== */
-const VERSION = '1.18 — 05/12/2026';
+const VERSION = '1.19 — 09/12/2026';
 
 /* ---------------------------------------------------------------- 1. COURS */
 const UNIDADES = [
@@ -880,10 +880,10 @@ const LECCIONES = [
   W('Buenos Aires', 'la capitale de l’Argentine'),
  ]},
 {id:'apodo', u:'u2', icon:'🏷️', es:'¿Tienes un apodo?', fr:'Le surnom et le nom de famille · Manolito', verbo:'tener',
- intro:'<b>un apodo</b> = un surnom. <b>el apellido</b> = le nom de famille. <b>me llaman</b> = on m’appelle : mes amis, ma famille (plusieurs → <b>-an</b>).',
+ intro:'<b>un apodo</b> = un surnom. <b>el apellido</b> = le nom de famille. <b>me llaman</b> = on m’appelle : mes amis, ma famille (plusieurs → <b>-an</b>). <b>-ito</b> = petit : Manolito.',
  items:[
   P('Manuel {V:tiene} un apodo.', 'Manuel a un surnom.', 'Une seule personne (Manuel) : tiene.'),
-  P('{P:Su} apodo {V:es} Manolito.', 'Son surnom est Manolito.', 'su = son, sa : le surnom de Manuel.'),
+  P('{P:Su} apodo {V:es} Manolito.', 'Son surnom est Manolito.', 'su = son, sa : le surnom de Manuel. -ito = petit.'),
   QA('¿Y tú? ¿{V:Tienes} un apodo?', 'Et toi ? Tu as un surnom ?', 'Sí, {V:tengo} uno.', 'Oui, j’en ai un.',
      'tienes devient tengo. un apodo → uno : on ne répète pas « apodo ».'),
   P('Sí, {V:tengo} dos.', 'Oui, j’en ai deux.', 'dos = 2 : deux surnoms.'),
@@ -903,6 +903,25 @@ const LECCIONES = [
   W('en familia', 'en famille', '👨‍👩‍👧'),
   W('muchos', 'beaucoup, plusieurs'),
   W('sí', 'oui'),
+ ]},
+// cours du 9 décembre (tableau de la prof) : la bande de Mafalda, Susanita se présente
+{id:'pandilla', u:'u2', icon:'🧑‍🤝‍🧑', es:'La pandilla de Mafalda', fr:'La bande de Mafalda · Susanita', verbo:'ser',
+ intro:'<b>la pandilla</b> (en plus court : <b>la pandi</b>) = la bande de copains. Plusieurs personnes : <b>son</b> ; <b>forman</b> (fin en -an, comme hablan). <b>-ito</b>, <b>-ita</b> = petit, petite : Manolito, Susanita.',
+ items:[
+  P('Mafalda, Manolito y Susana {V:son} amigos.', 'Mafalda, Manolito et Susana sont amis.', 'Trois personnes : son. Et amigos prend un s.'),
+  P('{V:Forman} parte de la misma pandi.', 'Ils font partie de la même bande.', 'forman parte de = ils font partie de. Plusieurs personnes : -an, comme hablan.'),
+  P('¡Hola! {P:Me} {V:llamo} Susana pero todos {V:me llaman} Susanita.', 'Salut ! Je m’appelle Susana mais tout le monde m’appelle Susanita.',
+    'me llamo = je m’appelle. me llaman = on m’appelle. Susanita = la petite Susana.'),
+  P('{P:Mis} apellidos {V:son} Clotilde y Chirusi.', 'Mes noms de famille sont Clotilde et Chirusi.', 'Deux noms : mis, son.'),
+  P('{V:Soy} una chica.', 'Je suis une fille.', 'una chica = une fille. Pour un garçon : un chico.'),
+  P('{V:Soy} argentina.', 'Je suis argentine.', 'Une fille : argentina, avec un a.'),
+  P('{P:Mis} amigos {V:son} Manolito y Mafalda.', 'Mes amis sont Manolito et Mafalda.', 'Plusieurs amis : mis, son.'),
+  W('la pandilla', 'la bande de copains', '🧑‍🤝‍🧑'),
+  W('formar parte de', 'faire partie de'),
+  W('la misma', 'la même'),
+  W('pero', 'mais'),
+  W('todos', 'tout le monde, tous'),
+  W('llamar', 'appeler'),
  ]},
 {id:'presento', u:'u2', icon:'📝', es:'Me presento', fr:'Je me présente',
  intro:'Le modèle pour se présenter : <b>saluer</b>, dire <b>qui on est</b>, puis <b>dire au revoir</b>.',
@@ -1080,7 +1099,13 @@ const LEX = {
 ['garcía','lópez','martín','durand','goreiro'].forEach(w => { LEX[w] = 'un nom de famille'; });
 Object.assign(LEX, {'apodo':'surnom', 'apellidos':'noms de famille (plusieurs)', 'me llaman':'on m’appelle (mot à mot : ils m’appellent ; -an = plusieurs personnes)',
   'entre':'entre', 'familia':'famille (en familia = en famille)', 'muchos':'beaucoup, plusieurs (tengo muchos = j’en ai beaucoup)',
-  'manolito':'le surnom de Manuel'});
+  'manolito':'le surnom de Manuel (-ito = petit)'});
+// cours du 9 décembre : la bande de Mafalda
+Object.assign(LEX, {'pandilla':'la bande de copains', 'pandi':'la bande de copains (pandi = pandilla, en plus court)',
+  'forman':'(ils / elles) forment — forman parte de = ils font partie de', 'parte':'partie (formar parte de = faire partie de)',
+  'formar':'former (formar parte de = faire partie de)', 'misma':'même (la misma = la même)', 'pero':'mais', 'todos':'tout le monde, tous',
+  'llamar':'appeler', 'susana':'un prénom de fille', 'susanita':'le surnom de Susana (-ita = petite)',
+  'clotilde':'un nom de Susanita', 'chirusi':'un nom de Susanita'});
 LEX.victor = LEX.hugo = 'le nom du collège';
 Object.assign(LEX, {'tarde':'l’après-midi (jusqu’au soir)', 'noche':'la nuit, le soir', 'b':'B (la lettre de la classe)', 'chichén':'Chichén Itzá, une ville maya (Mexique)', 'itzá':'Chichén Itzá, une ville maya (Mexique)'});
 NUMEROS.forEach((n, i) => { if (i) LEX[n] = String(i); });
@@ -1093,7 +1118,7 @@ const CORR = {tu:'mi', tus:'mis', te:'me', 'tú':'yo'};
 VERBOS.forEach(v => { CORR[v.f[1][0].split(' ').pop()] = v.f[0][0].split(' ').pop(); });
 const QW = new Set(['cómo','qué','cuál','quién','dónde','cuándo','cuánto','cuánta','cuántos','cuántas','cuáles','quiénes']);
 const PW = new Set(['mi','tu','su','mis','tus','sus','me','te','se']);
-const VX = new Set(['dice','significa','escribe','sé','comprendo','falta','empieza','son','vemos']);
+const VX = new Set(['dice','significa','escribe','sé','comprendo','falta','empieza','son','vemos','forman']);
 
 /* ------------------------------------------------------------- utilitaires */
 const $ = (s, el) => (el || document).querySelector(s);
@@ -1171,10 +1196,12 @@ function vocabFr(w) {
   return '';
 }
 // noms en deux mots : le sens du nom entier, pas celui de chaque mot (« Buenos » ≠ « bons » ici)
-const NAMES2 = {'buenos aires':'Buenos Aires = la capitale de l’Argentine'};
+const NAMES2 = {'buenos aires':'Buenos Aires = la capitale de l’Argentine', 'me llaman':'me llaman = on m’appelle (mot à mot : ils m’appellent)'};
 function glossFor(tok, next) {
   const w = low(tok.t).replace(/[^a-záéíóúüñ\s-]/g, '').trim();
   if (next && NAMES2[w + ' ' + low(next.t)]) return `<b>${esc(tok.t)} ${esc(next.t)}</b> = ${esc(NAMES2[w + ' ' + low(next.t)].split(' = ')[1])}`;
+  // « llaman » sans cadre (« me llaman » dans le Mémo) : pas « ils s'appellent » du tableau, qui serait faux ici
+  if (w === 'llaman') return `<b>${esc(tok.t)}</b> = (ils, elles) appellent<small>me llaman = on m’appelle · se llaman = ils s’appellent</small>`;
   const f = FORMS[w];
   if (f) return `<b>${esc(tok.t)}</b> = ${esc(f.fr)}<small>verbe <b>${f.inf}</b> (${esc(f.infFr)}) · avec <b>${PERS[f.p]}</b></small>`;
   if (LEX[w]) return `<b>${esc(tok.t)}</b> = ${esc(LEX[w])}`;
@@ -1189,7 +1216,8 @@ const MAM = {
  'estudio':'(j’)étudie','estudias':'(tu) étudies','estudia':'(il/elle) étudie','vengo':'(je) viens','vienes':'(tu) viens','viene':'(il/elle) vient',
  'veo':'(je) vois','ves':'(tu) vois','ve':'(il/elle) voit','puedo':'(je) peux','puedes':'(tu) peux','puede':'(il/elle) peut',
  'dice':'dit','significa':'signifie','escribe':'écrit','sé':'(je) sais','comprendo':'(je) comprends','falta':'manque',
- 'empieza':'commence','vemos':'(nous) voyons','repetir':'répéter',
+ 'empieza':'commence','vemos':'(nous) voyons','repetir':'répéter','forman':'(ils) forment','parte':'partie','misma':'même','pandi':'bande',
+ 'pandilla':'bande','pero':'mais','todos':'tout le monde','llamar':'appeler','llaman':'(ils) appellent',
  'me':'me','te':'te','se':'se','mi':'mon, ma','tu':'ton, ta','su':'son, sa','mis':'mes','yo':'je','tú':'toi',
  'el':'le','la':'la','los':'les','las':'les','un':'un','una':'une','de':'de','del':'du','en':'dans','y':'et','por':'par','no':'ne… pas',
  'cómo':'comment','qué':'quel','cuál':'quel','quién':'qui','dónde':'où','en qué':'dans quel','de dónde':'d’où','de qué color':'de quelle couleur','de qué nacionalidad':'de quelle nationalité',
@@ -1215,7 +1243,8 @@ function mamWord(toks, i) {
   if (w === 'clase' && pv && pv.r === 'Q') return 'classe';
   if (w in MAM) return MAM[w];
   if (FORMS[w]) return FORMS[w].fr.split(',')[0];
-  if (LEX[w] && !/prénom|nom de famille|nom du collège/.test(LEX[w])) return LEX[w].split(/ — |, | \(|=/)[0].trim();
+  // un nom propre (prénom, surnom, nom de famille) n'a pas de traduction sous lui
+  if (LEX[w] && !/prénom|nom de famille|nom du collège|le surnom de|un nom de/.test(LEX[w])) return LEX[w].split(/ — |, | \(|=/)[0].trim();
   return '';
 }
 // mot à mot d’une phrase ; « custom » = ce que l’adulte a écrit (séparé par /), prioritaire mot par mot
@@ -1845,13 +1874,13 @@ const QWS = [['Cómo', 'Comment ?', '¿{Q:Cómo} {P:te} {V:llamas}?'], ['Quién'
   ['De dónde', 'D’où ?', '¿{Q:De dónde} {V:vienes}?'], ['De qué color', 'De quelle couleur ?', '¿{Q:De qué color} {V:es} el pantalón?'], ['De qué nacionalidad', 'De quelle nationalité ?', '¿{Q:De qué nacionalidad} {V:eres}?']];
 const PAL = {
   pos:['À qui ?', [['mon, ma', 'mi'], ['ton, ta', 'tu'], ['son, sa', 'su'], ['mes', 'mis']]],
-  refl:['S’appeler', [['je m’appelle', 'me llamo'], ['tu t’appelles', 'te llamas'], ['il / elle s’appelle', 'se llama'], ['on m’appelle (mes amis, ma famille)', 'me llaman']]],
+  refl:['S’appeler', [['je m’appelle', 'me llamo'], ['tu t’appelles', 'te llamas'], ['il / elle s’appelle', 'se llama'], ['on m’appelle (mes amis, ma famille)', 'me llaman'], ['tout le monde m’appelle', 'todos me llaman']]],
   pers:['Les personnes', [['je, moi', 'yo'], ['tu, toi', 'tú'], ['il', 'él'], ['elle', 'ella']]],
   utiles:['Mots utiles', [['le', 'el'], ['la', 'la'], ['un', 'un'], ['une', 'una'], ['et', 'y'], ['au (dans le)', 'en el']]],
   clase:['En classe', [['aujourd’hui', 'hoy'], ['la date', 'la fecha'], ['le jour', 'el día'], ['le cours', 'la clase']]],
 };
 const TUTU = [['¿Y {X}?', 'Et toi ?', 'tú'], ['¿Cuál es {X} nombre?', 'Quel est ton prénom ?', 'tu'], ['{X} tienes clase el lunes.', 'Toi, tu as cours le lundi.', 'tú'], ['¿Quién es {X} tutora?', 'Qui est ta prof principale ?', 'tu']];
-const SEREST = [['{V:Soy} Mateo.', 'Je suis Mateo.'], ['{V:Estoy} bien.', 'Je vais bien.'], ['{V:Soy} un chico.', 'Je suis un garçon.'], ['{V:Estoy} en primero de ESO.', 'Je suis en 5e.'],
+const SEREST = [['{V:Soy} Mateo.', 'Je suis Mateo.'], ['{V:Estoy} bien.', 'Je vais bien.'], ['{V:Soy} un chico.', 'Je suis un garçon.'], ['{V:Soy} una chica.', 'Je suis une fille.'],['{V:Estoy} en primero de ESO.', 'Je suis en 5e.'],
   ['{V:Soy} español.', 'Je suis espagnol.'], ['Hoy {V:estoy} fenomenal.', 'Aujourd’hui, je vais super bien.'], ['{V:Soy} de Andalucía.', 'Je suis d’Andalousie.'], ['¡{V:Estoy}!', 'Je suis là !']];
 const ESCR = [['¿Qué tal?', ['Qué tal?', '¿Que tal?'], 'Ça va ?', 'Une question s’ouvre avec ¿, et « qué » prend un accent.'],
   ['¡Hola!', ['Hola!', '¡Hola¡'], 'Salut !', 'On ouvre avec ¡ (à l’envers) et on ferme avec ! (à l’endroit).'],
@@ -1894,6 +1923,8 @@ function termQs() {
   // les vraies phrases du cours (la chica habla, mi profe se llama…) : on construit le verbe dans la phrase, avec ses vraies personnes
   const done = new Set();
   lessons().filter(visible).flatMap(trainable).flatMap(it => it.t === 'qa' ? [it.q, it.a] : it.t === 'p' ? [it] : []).forEach(src => {
+    // une phrase avec « me llaman » (une expression, pas llamarse) n'y va jamais : « LLAM + o » à côté de « llaman » brouillerait tout
+    if (/\bllaman\b/i.test(plain(src.es))) return;
     const t = parse(src.es);
     t.forEach((k, i) => {
       const f = k.r === 'V' && FORMS[low(k.t)], v = f && VERBOS.find(x => x.inf === f.inf);
