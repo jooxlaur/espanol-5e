@@ -457,6 +457,7 @@ input.winput{font-size:1.7rem;text-align:center;max-width:440px;min-height:64px;
 .pers small{color:var(--ink2)}
 .vform{font-size:clamp(24px,4vw,34px);font-weight:600}
 .vform .w.v u{text-decoration-thickness:3px;text-underline-offset:4px}
+.dec{display:inline-flex;align-items:center;gap:2px;font-weight:800;letter-spacing:.04em;white-space:nowrap}.dec-r{border:2px solid #2A9D8F;border-radius:6px;padding:0 5px}.dec-ar{border:2.5px solid #EA580C;border-radius:999px;padding:0 6px;color:#C2410C}.dec-se{border:2px solid #B91C1C;border-radius:999px;padding:0 6px;color:#B91C1C}.vse{color:#B91C1C;margin-left:4px}
 u.vend,.vend{color:#B91C1C;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 .vmodel{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--v);border-radius:var(--r2);padding:14px 16px;margin:0 0 12px;box-shadow:var(--sh)}
 .vm-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -587,7 +588,7 @@ input[type=text],select{padding:11px 14px;border:1px solid var(--line2);border-r
    2. Outils de langue       5. Écrans
    3. Données de l’appareil  6. Exercices
    ====================================================================== */
-const VERSION = '1.19 — 09/12/2026';
+const VERSION = '1.20 — 16/12/2026';
 
 /* ---------------------------------------------------------------- 1. COURS */
 const UNIDADES = [
@@ -923,6 +924,60 @@ const LECCIONES = [
   W('todos', 'tout le monde, tous'),
   W('llamar', 'appeler'),
  ]},
+// cours du 16 décembre (fiches) : llamar / llamarse, les pronoms sujets pas obligatoires
+{id:'llamarse', u:'u2', icon:'📞', es:'Llamar y llamarse', fr:'Appeler et s’appeler · les pronoms sujets', verbo:['llamar', 'llamarse'],
+ intro:'Les <b>pronoms sujets</b> (yo, tú, él, ella, nosotros/as, vosotros/as, ellos/ellas) ne sont <b>pas obligatoires</b> : la fin du verbe dit déjà qui fait l’action. ' +
+   '<b>llamar</b> = appeler (quelqu’un). <b>llamar<span class="vse" style="margin:0">se</span></b> = <b>s’</b>appeler : le petit mot <b>me, te, se, nos, os, se</b> est <b>obligatoire</b>, devant le verbe.',
+ items:[
+  P('({O:Yo}) {V:llamo} a {P:mi} amigo.', 'J’appelle mon ami.', 'llamar = appeler quelqu’un. Pas de « me » : c’est moi qui appelle. « a » devant une personne.'),
+  P('{P:Me} {V:llamo} Lucía.', 'Je m’appelle Lucía.', 'llamarse = s’appeler : « me » devant le verbe. Sans « me », ça veut dire « j’appelle ».'),
+  P('({O:Tú}) {P:te} {V:llamas} Mateo.', 'Tu t’appelles Mateo.', 'tú : te … -as. « Tú » peut s’enlever, « te » jamais.'),
+  P('{P:Mi} amiga {P:se} {V:llama} Susana.', 'Mon amie s’appelle Susana.', 'Une seule personne : se … -a.'),
+  P('({O:Nosotros}) {P:nos} {V:llamamos} Mateo y Lucía.', 'Nous nous appelons Mateo et Lucía.', 'nosotros : nos … -amos.'),
+  P('¿{Q:Cómo} {P:os} {V:llamáis}?', 'Comment vous appelez-vous ? (à plusieurs)', 'vosotros : os … -áis. L’accent va sur le á.'),
+  P('{P:Mis} amigos {P:se} {V:llaman} Manolito y Mafalda.', 'Mes amis s’appellent Manolito et Mafalda.', 'Plusieurs personnes : se … -an.'),
+  W('llamarse', 's’appeler', '🏷️'),
+  W('yo', 'je, moi'),
+  W('tú', 'tu, toi'),
+  W('él', 'il, lui'),
+  W('ella', 'elle'),
+  W('nosotros', 'nous (des garçons, ou garçons et filles)'),
+  W('nosotras', 'nous (que des filles)'),
+  W('vosotros', 'vous, à plusieurs (des garçons, ou garçons et filles)'),
+  W('vosotras', 'vous, à plusieurs (que des filles)'),
+  W('ellos', 'ils, eux'),
+  W('ellas', 'elles'),
+ ]},
+// cours du 16 décembre (Actividad 3 et 4) : conjuguer les verbes en -AR, avec ou sans -SE
+{id:'verbos-ar', u:'u2', icon:'🧼', es:'Los verbos en -AR', fr:'Conjuguer : ganar, decorar, lavarse, ducharse…', verbo:['ganar', 'decorar', 'lavarse', 'ducharse', 'levantarse', 'presentarse', 'pintar', 'colorear', 'explicar', 'pasar'],
+ intro:'Un verbe en <b>-ar</b> se coupe en morceaux : <span class="dec"><span class="dec-r">lav</span><span class="dec-ar">ar</span><span class="dec-se">se</span></span> = se laver. ' +
+   '<b>1.</b> On garde le début (en vert). <b>2.</b> On remplace <b>-ar</b> par la fin de la personne : o, as, a, amos, áis, an. ' +
+   '<b>3.</b> Si le verbe finit par <b>-se</b>, le se part <b>devant</b> et devient me, te, se, nos, os, se : <b>nos lavamos</b> = nous nous lavons.',
+ items:[
+  P('{P:Nos} {V:lavamos}.', 'Nous nous lavons.', 'lavarse, avec nosotros : nos devant, -amos à la fin.'),
+  P('{P:Me} {V:lavo}.', 'Je me lave.', 'yo : me … -o.'),
+  P('{P:Os} {V:laváis}.', 'Vous vous lavez.', 'vosotros : os … -áis, avec un accent.'),
+  P('{P:Me} {V:ducho}.', 'Je me douche.', 'ducharse : duch + o, et me devant.'),
+  P('{P:Me} {V:levanto}.', 'Je me lève.', 'levantarse : levant + o, et me devant.'),
+  P('{P:Me} {V:presento}.', 'Je me présente.', 'presentarse : c’est le titre de l’unité !'),
+  P('Mafalda {P:se} {V:lava}.', 'Mafalda se lave.', 'Une seule personne : se … -a.'),
+  P('({O:Yo}) {V:gano}.', 'Je gagne.', 'ganar : gan + o. Pas de -se, donc pas de me.'),
+  P('Manuel y Mafalda {V:ganan}.', 'Manuel et Mafalda gagnent.', 'Plusieurs personnes : -an.'),
+  P('({O:Nosotros}) {V:decoramos} la clase.', 'Nous décorons la classe.', 'nosotros : -amos.'),
+  P('({O:Yo}) {V:pinto} y {V:coloreo}.', 'Je peins et je colorie.', 'colorear : colore + o. Le e reste.'),
+  P('La profe {V:explica}.', 'La prof explique.', 'Une seule personne : -a.'),
+  P('La profe {V:pasa} lista.', 'La prof fait l’appel.', 'pasar lista = faire l’appel (la leçon « Pasar lista »).'),
+  W('ganar', 'gagner', '🏆'),
+  W('decorar', 'décorer', '🎄'),
+  W('pintar', 'peindre', '🖌️'),
+  W('colorear', 'colorier', '🖍️'),
+  W('explicar', 'expliquer', '🧑‍🏫'),
+  W('pasar', 'passer'),
+  W('lavarse', 'se laver', '🧼'),
+  W('ducharse', 'se doucher', '🚿'),
+  W('levantarse', 'se lever', '⏰'),
+  W('presentarse', 'se présenter', '🙋'),
+ ]},
 {id:'presento', u:'u2', icon:'📝', es:'Me presento', fr:'Je me présente',
  intro:'Le modèle pour se présenter : <b>saluer</b>, dire <b>qui on est</b>, puis <b>dire au revoir</b>.',
  items:[
@@ -988,9 +1043,42 @@ const VERBOS = [
  {inf:'estar', fr:'être', sens:'où je suis, comment je vais',
   f:[['estoy','je suis, je vais'],['estás','tu es, tu vas'],['está','il / elle est, va'],['estamos','nous sommes, nous allons'],['estáis','vous êtes, vous allez'],['están','ils / elles sont, vont']],
   ex:['Hoy {V:estoy} bien.', '¿{Q:Qué} tal {V:estás}?', '¡No {V:está}!']},
- {inf:'llamarse', fr:'s’appeler', reg:'ar',
+ {inf:'llamar', fr:'appeler', sens:'appeler quelqu’un', reg:'ar', vu:[0, 1, 2, 3, 4, 5],
+  f:[['llamo','j’appelle'],['llamas','tu appelles'],['llama','il / elle appelle'],['llamamos','nous appelons'],['llamáis','vous appelez'],['llaman','ils / elles appellent']],
+  ex:['({O:Yo}) {V:llamo} a {P:mi} amigo.']},
+ {inf:'llamarse', fr:'s’appeler', reg:'ar', vu:[0, 1, 2, 3, 4, 5],
   f:[['me llamo','je m’appelle'],['te llamas','tu t’appelles'],['se llama','il / elle s’appelle'],['nos llamamos','nous nous appelons'],['os llamáis','vous vous appelez'],['se llaman','ils / elles s’appellent']],
-  ex:['¿{Q:Cómo} {P:te} {V:llamas}?', '{P:Me} {V:llamo} Lucía.', '{P:Mi} profe {P:se} {V:llama} el señor López.']},
+  ex:['¿{Q:Cómo} {P:te} {V:llamas}?', '{P:Me} {V:llamo} Lucía.', '{P:Mi} profe {P:se} {V:llama} el señor López.', '¿{Q:Cómo} {P:os} {V:llamáis}?', '{P:Mis} amigos {P:se} {V:llaman} Manolito y Mafalda.']},
+ {inf:'ganar', fr:'gagner', reg:'ar', vu:[0, 1, 2, 3, 4, 5],
+  f:[['gano','je gagne'],['ganas','tu gagnes'],['gana','il / elle gagne'],['ganamos','nous gagnons'],['ganáis','vous gagnez'],['ganan','ils / elles gagnent']],
+  ex:['({O:Yo}) {V:gano}.', 'Manuel y Mafalda {V:ganan}.']},
+ {inf:'decorar', fr:'décorer', reg:'ar', vu:[0, 1, 2, 3, 4, 5],
+  f:[['decoro','je décore'],['decoras','tu décores'],['decora','il / elle décore'],['decoramos','nous décorons'],['decoráis','vous décorez'],['decoran','ils / elles décorent']],
+  ex:['({O:Nosotros}) {V:decoramos} la clase.']},
+ {inf:'pintar', fr:'peindre', reg:'ar', vu:[0, 1, 2, 3, 4, 5],
+  f:[['pinto','je peins'],['pintas','tu peins'],['pinta','il / elle peint'],['pintamos','nous peignons'],['pintáis','vous peignez'],['pintan','ils / elles peignent']],
+  ex:['({O:Yo}) {V:pinto} y {V:coloreo}.']},
+ {inf:'colorear', fr:'colorier', reg:'ar', vu:[0, 1, 2, 3, 4, 5],
+  f:[['coloreo','je colorie'],['coloreas','tu colories'],['colorea','il / elle colorie'],['coloreamos','nous colorions'],['coloreáis','vous coloriez'],['colorean','ils / elles colorient']],
+  ex:['({O:Yo}) {V:pinto} y {V:coloreo}.']},
+ {inf:'explicar', fr:'expliquer', reg:'ar', vu:[0, 1, 2, 3, 4, 5],
+  f:[['explico','j’explique'],['explicas','tu expliques'],['explica','il / elle explique'],['explicamos','nous expliquons'],['explicáis','vous expliquez'],['explican','ils / elles expliquent']],
+  ex:['La profe {V:explica}.']},
+ {inf:'pasar', fr:'passer', reg:'ar', vu:[0, 1, 2, 3, 4, 5],
+  f:[['paso','je passe'],['pasas','tu passes'],['pasa','il / elle passe'],['pasamos','nous passons'],['pasáis','vous passez'],['pasan','ils / elles passent']],
+  ex:['La profe {V:pasa} lista.']},
+ {inf:'lavarse', fr:'se laver', reg:'ar', vu:[0, 1, 2, 3, 4, 5],
+  f:[['me lavo','je me lave'],['te lavas','tu te laves'],['se lava','il / elle se lave'],['nos lavamos','nous nous lavons'],['os laváis','vous vous lavez'],['se lavan','ils / elles se lavent']],
+  ex:['{P:Me} {V:lavo}.', 'Mafalda {P:se} {V:lava}.', '{P:Nos} {V:lavamos}.', '{P:Os} {V:laváis}.']},
+ {inf:'ducharse', fr:'se doucher', reg:'ar', vu:[0, 1, 2, 3, 4, 5],
+  f:[['me ducho','je me douche'],['te duchas','tu te douches'],['se ducha','il / elle se douche'],['nos duchamos','nous nous douchons'],['os ducháis','vous vous douchez'],['se duchan','ils / elles se douchent']],
+  ex:['{P:Me} {V:ducho}.']},
+ {inf:'levantarse', fr:'se lever', reg:'ar', vu:[0, 1, 2, 3, 4, 5],
+  f:[['me levanto','je me lève'],['te levantas','tu te lèves'],['se levanta','il / elle se lève'],['nos levantamos','nous nous levons'],['os levantáis','vous vous levez'],['se levantan','ils / elles se lèvent']],
+  ex:['{P:Me} {V:levanto}.']},
+ {inf:'presentarse', fr:'se présenter', reg:'ar', vu:[0, 1, 2, 3, 4, 5],
+  f:[['me presento','je me présente'],['te presentas','tu te présentes'],['se presenta','il / elle se présente'],['nos presentamos','nous nous présentons'],['os presentáis','vous vous présentez'],['se presentan','ils / elles se présentent']],
+  ex:['{P:Me} {V:presento}.']},
  {inf:'tener', fr:'avoir',
   f:[['tengo','j’ai'],['tienes','tu as'],['tiene','il / elle a'],['tenemos','nous avons'],['tenéis','vous avez'],['tienen','ils / elles ont']],
   ex:['¿{Q:Qué} día {V:tienes} clase de plástica?', '{V:Tengo} clase de plástica el jueves.', 'Manuel {V:tiene} un apodo.', 'Sí, {V:tengo} uno.']},
@@ -1106,6 +1194,9 @@ Object.assign(LEX, {'pandilla':'la bande de copains', 'pandi':'la bande de copai
   'formar':'former (formar parte de = faire partie de)', 'misma':'même (la misma = la même)', 'pero':'mais', 'todos':'tout le monde, tous',
   'llamar':'appeler', 'susana':'un prénom de fille', 'susanita':'le surnom de Susana (-ita = petite)',
   'clotilde':'un nom de Susanita', 'chirusi':'un nom de Susanita'});
+// cours du 16 décembre : llamar / llamarse, verbes en -AR
+Object.assign(LEX, {'os':'vous — petit mot de « vosotros » (os laváis = vous vous lavez)', 'a':'à — devant une personne : llamo a mi amigo',
+  'amiga':'amie', 'nosotras':'nous (que des filles)', 'vosotras':'vous (que des filles)', 'lista':'liste (pasar lista = faire l’appel)'});
 LEX.victor = LEX.hugo = 'le nom du collège';
 Object.assign(LEX, {'tarde':'l’après-midi (jusqu’au soir)', 'noche':'la nuit, le soir', 'b':'B (la lettre de la classe)', 'chichén':'Chichén Itzá, une ville maya (Mexique)', 'itzá':'Chichén Itzá, une ville maya (Mexique)'});
 NUMEROS.forEach((n, i) => { if (i) LEX[n] = String(i); });
@@ -1113,11 +1204,20 @@ LEX.uno = 'un (1) — tengo uno = j’en ai un';
 MESES.forEach((m, i) => { LEX[m] = MOIS[i]; });
 const FORMS = {};
 VERBOS.forEach(v => v.f.forEach(([form, fr], p) => { FORMS[form.split(' ').pop()] = {inf:v.inf, infFr:v.fr, p, fr}; }));
+// les formes des verbes sans -se (llamo = j’appelle) : prises quand il n’y a pas me, te, se, nos, os juste devant
+const FORMS_NR = {};
+VERBOS.filter(v => !/se$/.test(v.inf)).forEach(v => v.f.forEach(([form, fr], p) => { FORMS_NR[form] = {inf:v.inf, infFr:v.fr, p, fr}; }));
+const REFL = new Set(['me', 'te', 'se', 'nos', 'os']);
+function formAt(toks, i) {
+  const w = low(toks[i].t), f = FORMS[w]; if (!f || !/se$/.test(f.inf) || !FORMS_NR[w]) return f;
+  const pv = toks.slice(0, i).filter(k => !k.pre && !k.post).pop();
+  return pv && REFL.has(low(pv.t)) ? f : FORMS_NR[w];
+}
 // Question (tú) → réponse (yo)
 const CORR = {tu:'mi', tus:'mis', te:'me', 'tú':'yo'};
 VERBOS.forEach(v => { CORR[v.f[1][0].split(' ').pop()] = v.f[0][0].split(' ').pop(); });
 const QW = new Set(['cómo','qué','cuál','quién','dónde','cuándo','cuánto','cuánta','cuántos','cuántas','cuáles','quiénes']);
-const PW = new Set(['mi','tu','su','mis','tus','sus','me','te','se']);
+const PW = new Set(['mi','tu','su','mis','tus','sus','me','te','se','nos','os']);
 const VX = new Set(['dice','significa','escribe','sé','comprendo','falta','empieza','son','vemos','forman']);
 
 /* ------------------------------------------------------------- utilitaires */
@@ -1197,12 +1297,12 @@ function vocabFr(w) {
 }
 // noms en deux mots : le sens du nom entier, pas celui de chaque mot (« Buenos » ≠ « bons » ici)
 const NAMES2 = {'buenos aires':'Buenos Aires = la capitale de l’Argentine', 'me llaman':'me llaman = on m’appelle (mot à mot : ils m’appellent)'};
-function glossFor(tok, next) {
+function glossFor(tok, next, prev) {
   const w = low(tok.t).replace(/[^a-záéíóúüñ\s-]/g, '').trim();
   if (next && NAMES2[w + ' ' + low(next.t)]) return `<b>${esc(tok.t)} ${esc(next.t)}</b> = ${esc(NAMES2[w + ' ' + low(next.t)].split(' = ')[1])}`;
   // « llaman » sans cadre (« me llaman » dans le Mémo) : pas « ils s'appellent » du tableau, qui serait faux ici
   if (w === 'llaman') return `<b>${esc(tok.t)}</b> = (ils, elles) appellent<small>me llaman = on m’appelle · se llaman = ils s’appellent</small>`;
-  const f = FORMS[w];
+  const f0 = FORMS[w], f = f0 && /se$/.test(f0.inf) && FORMS_NR[w] && !(prev && REFL.has(low(prev.t))) ? FORMS_NR[w] : f0;
   if (f) return `<b>${esc(tok.t)}</b> = ${esc(f.fr)}<small>verbe <b>${f.inf}</b> (${esc(f.infFr)}) · avec <b>${PERS[f.p]}</b></small>`;
   if (LEX[w]) return `<b>${esc(tok.t)}</b> = ${esc(LEX[w])}`;
   const v = vocabFr(w); if (v) return `<b>${esc(tok.t)}</b> = ${esc(v)}`;
@@ -1242,7 +1342,9 @@ function mamWord(toks, i) {
   if (w === 'mañana') return pv && low(pv.t) === 'la' ? 'matin' : 'demain';
   if (w === 'clase' && pv && pv.r === 'Q') return 'classe';
   if (w in MAM) return MAM[w];
-  if (FORMS[w]) return FORMS[w].fr.split(',')[0];
+  const fw = FORMS[w] && formAt(toks, i);
+  if (fw) { const m = fw.fr.split(',')[0].match(/^(j’|je |tu |il \/ elle |nous |vous |ils \/ elles )(?:(?:me |te |se |nous |vous )|(?:m’|t’|s’))?(.*)$/);
+    return m ? `(${m[1].trim().replace(' / ', '/')})${m[1].endsWith('’') ? '' : ' '}${m[2]}` : fw.fr.split(',')[0]; }
   // un nom propre (prénom, surnom, nom de famille) n'a pas de traduction sous lui
   if (LEX[w] && !/prénom|nom de famille|nom du collège|le surnom de|un nom de/.test(LEX[w])) return LEX[w].split(/ — |, | \(|=/)[0].trim();
   return '';
@@ -1490,7 +1592,7 @@ function pic(img) {
 const app = $('#app');
 let current = null, UI = {fr:false, es:false, vue:'phrase', rev:{}, step:{}, dlg:{}, toks:{}, alfa:null, form:null, pin:'', pick:{}, plan:null};
 const routes = [
-  [/^$/, vHome], [/^u\/([^/]+)$/, vUnidad], [/^mots\/([^/]+)$/, vMots], [/^lire\/([^/]+)$/, vLire], [/^dlg\/([^/]+)$/, vDialogos], [/^l\/([^/]+)$/, vLeccion], [/^f\/([^/]+)\/(\d+)$/, vFocus],
+  [/^$/, vHome], [/^u\/([^/]+)$/, vUnidad], [/^mots\/([^/]+)$/, vMots], [/^lire\/([^/]+)$/, vLire], [/^dlg\/([^/]+)$/, vDialogos], [/^vl\/([^/]+)$/, vVerbosL], [/^l\/([^/]+)$/, vLeccion], [/^f\/([^/]+)\/(\d+)$/, vFocus],
   [/^d\/([^/]+)\/(\d+)$/, vDialogo], [/^s\/([^/]+)$/, vSesion],
   [/^memo\/([^/]+)$/, vMemoSec], [/^verbo\/([^/]+)$/, vVerbo], [/^fecha$/, vFecha], [/^sos$/, vSos], [/^sos\/(\d+)$/, vSosUno],
   [/^ajustes$/, vAjustes], [/^perso$/, vPerso], [/^anadir$/, vAnadir], [/^mios$/, vMios], [/^qr$/, vQR],
@@ -1665,7 +1767,9 @@ function vLeccion(id) {
   if (tr.length) tabs.push(tab(`data-go="aprender/${L.id}"`, '🎯', 'Apprendre cette leçon', `Choisis tes exercices · ${k} / ${tr.length} sus`, true));
   tabs.push(tab(`data-go="lire/${L.id}"`, '📖', 'Lire la leçon', parts.length ? parts.join(' · ') : L.kind === 'alfabeto' ? 'Les lettres et leurs noms' : L.kind === 'fecha' ? 'La date et les jours' : 'Le texte de la leçon'));
   if (dl.length) tabs.push(tab(`data-go="${dl.length === 1 ? `d/${L.id}/${dl[0][1]}` : `dlg/${L.id}`}"`, '💬', dl.length === 1 ? 'Le dialogue' : 'Les dialogues', dl.length === 1 ? `${esc(dl[0][0].titre)} · lire ou jouer` : `${dl.length} dialogues · lire ou jouer`));
-  if (L.verbo && VERBOS.some(v => v.inf === L.verbo)) tabs.push(tab(`data-go="verbo/${L.verbo}"`, '🔤', `Le verbe ${esc(L.verbo)}`, `Son tableau : ${vuP(VERBOS.find(v => v.inf === L.verbo)).length} personnes`));
+  const lvs = [].concat(L.verbo || []).filter(x => VERBOS.some(v => v.inf === x));
+  if (lvs.length > 1) tabs.push(tab(`data-go="vl/${L.id}"`, '🔤', 'Les verbes de la leçon', `${lvs.length} tableaux : ${esc(lvs.join(', '))}`));
+  else if (lvs.length) tabs.push(tab(`data-go="verbo/${lvs[0]}"`, '🔤', `Le verbe ${esc(lvs[0])}`, `Son tableau : ${vuP(VERBOS.find(v => v.inf === lvs[0])).length} personnes`));
   if (L.kind === 'veo' && veoPool().length >= 4) tabs.push(tab('data-act="start" data-k="_veo"', '👀', 'Jouer à « Veo, veo »', 'Trouve l’image qui commence par la lettre'));
   return bar(esc(L.es), `u/${unitOf(L)}`) + `<div class="lh"><span class="pic">${esc(L.icon || '📘')}</span><div style="flex:1"><h2>${esc(L.es)}</h2><p>${esc(L.fr)}</p>${tr.length ? pbar(k, tr.length) : ''}</div></div><div class="ltabs">${tabs.join('')}</div>`;
 }
@@ -1854,7 +1958,12 @@ function vSosUno(n) {
 const frOn = () => !isEleve() || S.eleve.fr;
 const mx = (es, fr) => `<div class="mex">${sHTML(es)}${fr && frOn() ? `<small>${esc(fr)}</small>` : ''}</div>`;
 const tBtn = (k, label) => `<button class="btn ghost sm tbtn" data-act="mtrain" data-k="${esc(k)}">🎯 ${label || 'S’entraîner'}</button>`;
-const EXFR = {'{V:Soy} un chico.':'Je suis un garçon.', '¿{Q:Quién} {V:eres}?':'Qui es-tu ?', 'Mateo {V:es} español.':'Mateo est espagnol.',
+const EXFR = {'¿{Q:Cómo} {P:os} {V:llamáis}?':'Comment vous appelez-vous ? (à plusieurs)', '{P:Mis} amigos {P:se} {V:llaman} Manolito y Mafalda.':'Mes amis s’appellent Manolito et Mafalda.',
+  '({O:Yo}) {V:llamo} a {P:mi} amigo.':'J’appelle mon ami.', '({O:Yo}) {V:gano}.':'Je gagne.', 'Manuel y Mafalda {V:ganan}.':'Manuel et Mafalda gagnent.',
+  '({O:Nosotros}) {V:decoramos} la clase.':'Nous décorons la classe.', '({O:Yo}) {V:pinto} y {V:coloreo}.':'Je peins et je colorie.', 'La profe {V:explica}.':'La prof explique.',
+  'La profe {V:pasa} lista.':'La prof fait l’appel.', '{P:Me} {V:lavo}.':'Je me lave.', 'Mafalda {P:se} {V:lava}.':'Mafalda se lave.', '{P:Nos} {V:lavamos}.':'Nous nous lavons.',
+  '{P:Os} {V:laváis}.':'Vous vous lavez.', '{P:Me} {V:ducho}.':'Je me douche.', '{P:Me} {V:levanto}.':'Je me lève.', '{P:Me} {V:presento}.':'Je me présente.',
+  '{V:Soy} un chico.':'Je suis un garçon.', '¿{Q:Quién} {V:eres}?':'Qui es-tu ?', 'Mateo {V:es} español.':'Mateo est espagnol.',
   'Hoy {V:estoy} bien.':'Aujourd’hui, je vais bien.', '¿{Q:Qué} tal {V:estás}?':'Comment vas-tu ?', '¡No {V:está}!':'Il (elle) n’est pas là !',
   '¿{Q:Cómo} {P:te} {V:llamas}?':'Comment tu t’appelles ?', '{P:Me} {V:llamo} Lucía.':'Je m’appelle Lucía.', '{P:Mi} profe {P:se} {V:llama} el señor López.':'Mon prof s’appelle monsieur López.',
   '¿{Q:Qué} día {V:tienes} clase de plástica?':'Quel jour as-tu arts plastiques ?', '{V:Tengo} clase de plástica el jueves.':'J’ai arts plastiques le jeudi.',
@@ -1889,7 +1998,9 @@ const ESCR = [['¿Qué tal?', ['Qué tal?', '¿Que tal?'], 'Ça va ?', 'Une ques
   ['¿Y tú?', ['¿Y tu?', 'Y tú?'], 'Et toi ?', '« tú » = toi : avec un accent. Et la question commence par ¿.'],
   ['Sí, tengo uno.', ['Si, tengo uno.', 'Sí, tengo un.'], 'Oui, j’en ai un.', '« sí » = oui : avec un accent. Et on dit « uno » quand on ne répète pas le mot.'],
   ['Mis apellidos son…', ['Mis apellido son…', 'Mi apellidos son…'], 'Mes noms de famille sont…', 'Plusieurs noms : mis et apellidos prennent un s.'],
-  ['una chica', ['un chica', 'una chico'], 'une fille', 'Pour une fille : una, et le mot finit par a.']];
+  ['una chica', ['un chica', 'una chico'], 'une fille', 'Pour une fille : una, et le mot finit par a.'],
+  ['me llamo', ['me llama', 'yo llamo'], 'je m’appelle', 'Avec yo, le verbe finit par o : me llamo. « me llama » = il m’appelle. Et le « me » est obligatoire.'],
+  ['ganáis', ['ganaís', 'ganais'], 'vous gagnez', 'L’accent va sur le a de la fin : -áis (ganáis, decoráis, os laváis).']];
 // fabrique une question à choix pour le Mémo (it = élément fictif, pour la progression et la correction)
 const mq = (id, es, fr, ask, hint, opts, whyF) => ({it:{id:'memo/' + id, t:'p', es, fr}, ask, hint, opts, whyF});
 /* « Les terminaisons » : 1) construire le verbe (HABL + la bonne fin), pour les verbes en -ar ;
@@ -1927,7 +2038,7 @@ function termQs() {
     if (/\bllaman\b/i.test(plain(src.es))) return;
     const t = parse(src.es);
     t.forEach((k, i) => {
-      const f = k.r === 'V' && FORMS[low(k.t)], v = f && VERBOS.find(x => x.inf === f.inf);
+      const f = k.r === 'V' && formAt(t, i), v = f && VERBOS.find(x => x.inf === f.inf);
       if (!v || v.reg !== 'ar' || !vuP(v).includes(f.p) || !low(k.t).startsWith(stemOf(v))) return;
       const key = slug(plain(src.es)) + '/' + i; if (done.has(key)) return; done.add(key);
       const stem = k.t.slice(0, stemOf(v).length);
@@ -1987,7 +2098,7 @@ function memoSteps(k) {
     q.askA = top + verbForm(f, p, v) + after;   // après la réponse : la case est remplie
     push(q);
   };
-  const lessonVerb = inf => lessons().filter(visible).flatMap(trainable).filter(it => (it.t === 'p' || it.t === 'qa') && (t => t && FORMS[low(t.t[t.i].t)].inf === inf)(verbTarget(it.t === 'qa' ? it.a.es : it.es)));
+  const lessonVerb = inf => lessons().filter(visible).flatMap(trainable).filter(it => (it.t === 'p' || it.t === 'qa') && (t => t && formAt(t.t, t.i).inf === inf)(verbTarget(it.t === 'qa' ? it.a.es : it.es)));
   const pairs = (id, list) => list.forEach(([fr, es]) => {
     const others = pickN(list.filter(x => x[1] !== es), 2);
     push(mq(`${id}/${es}`, es, fr, `<div class="q-sub">Comment dit-on en espagnol :</div><div class="q-fr">« ${esc(fr)} »</div>`, 'Choisis la bonne réponse.',
@@ -2029,7 +2140,8 @@ function vMemoSec0(k) {
     <div class="two"><div class="rulec"><span class="lab">Avec yo (je)</span><b>…o / …oy</b>${sHTML('{V:hablo} · {V:tengo} · {V:soy}')}</div>
     <div class="rulec"><span class="lab">Avec tú (tu)</span><b>…s</b>${sHTML('{V:hablas} · {V:tienes} · {V:eres}')}</div>
     <div class="rulec"><span class="lab">Une personne (él, ella, Mafalda)</span><b>…a / …e</b>${sHTML('{V:habla} · {V:tiene} · {V:viene}')}</div>
-    <div class="rulec"><span class="lab">Plusieurs personnes (ellos, ellas)</span><b>…n</b>${sHTML('{V:hablan} · {V:son}')}</div></div>
+    <div class="rulec"><span class="lab">Plusieurs personnes (ellos, ellas)</span><b>…n</b>${sHTML('{V:hablan} · {V:son}')}</div>
+    <div class="rulec"><span class="lab">Verbe en -se (lavarse, llamarse)</span><b>me, te, se, nos, os, se + verbe</b>${sHTML('{P:me} {V:lavo} · {P:nos} {V:lavamos}')}</div></div>
     <div class="btn-row" style="margin:12px 0">${tBtn('verbos', 'S’entraîner sur tous les verbes')}</div>
     <div class="vgrid">${VERBOS.map(v => `<div class="vcard"><div class="vh"><b>${v.inf}</b><span>${esc(v.fr)}${v.sens ? ' · ' + esc(v.sens) : ''}</span></div>
       <div class="vlines">${vuP(v).map(p => `<div><span class="pp">${PERS[p]}</span>${verbForm(v.f[p][0], p, v)}</div>`).join('')}</div>
@@ -2069,14 +2181,24 @@ function verbForm(form, p, v) {
 // le modèle d'un verbe en -AR : HABL + AR, puis les 6 personnes avec leur fin en couleur
 function modelAR(v, short) {
   const stem = v.inf.replace(/se$/, '').slice(0, -2);
-  const head = `<div class="vm-h"><span class="vm-inf">${esc(stem.toUpperCase())}<span class="vend">AR</span></span><span>${esc(v.fr)} · un verbe en <b>-ar</b></span></div>
-    <p class="vm-rule">On enlève <b>-ar</b>, puis on ajoute la fin qui va avec la personne.</p>`;
+  const se = /se$/.test(v.inf);
+  const head = `<div class="vm-h"><span class="vm-inf">${esc(stem.toUpperCase())}<span class="vend">AR</span>${se ? '<span class="vse">SE</span>' : ''}</span><span>${esc(v.fr)} · un verbe en <b>-ar</b></span></div>
+    <p class="vm-rule">On enlève <b>-ar</b>, puis on ajoute la fin qui va avec la personne.${se ? ' Le <b>se</b> part devant : <b>me, te, se, nos, os, se</b> (obligatoire).' : ''}</p>`;
   if (short) return `<div class="vmodel">${head}</div>`;
   return `<div class="vmodel">${head}
     <div class="vm-rows">${vuP(v).map(p => `<div class="vm-r${p === 2 || p === 5 ? ' vm-key' : ''}"><span class="vm-pp">${PICTO[p]}<span class="vm-p"><b>${PERS[p]}</b><small>${esc(PERS_FR[p])}</small></span></span><span>${verbForm(v.f[p][0], p, v)}${okSue(v, p)}</span><span class="vm-fr">${esc(v.f[p][1])}</span></div>`).join('')}</div>
     ${vuP(v).some(p => formSue(v, p)) ? `<p class="vm-note"><b class="vm-ok" style="margin:0">✓</b> = forme sue : réussie 3 fois, à des jours différents, dans « Les terminaisons ».</p>` : ''}
     <p class="vm-note">➜ <b>${esc(v.f[2][0])}</b> : une seule personne (Mafalda, la chica). ➜ <b>${esc(v.f[5][0])}</b> : plusieurs personnes (Manuel y Mafalda).</p>
     <p class="vm-note">Les dessins : <i class="pdot" style="background:${PME}"></i> moi · <i class="pdot" style="background:${PYOU}"></i> avec une bulle : je parle à cette personne · <i class="pdot" style="background:${POTH}"></i> les autres.</p></div>`;
+}
+// les verbes d'une leçon (quand il y en a plusieurs) : une carte par verbe, comme dans « Les verbes »
+function vVerbosL(id) {
+  const L = getLesson(id); if (!L || !visible(L)) return bar('Leçon introuvable', '');
+  const vs = [].concat(L.verbo || []).map(x => VERBOS.find(v => v.inf === x)).filter(Boolean);
+  return bar('Les verbes de la leçon', `l/${L.id}`) + (L.intro ? `<p class="intro">${L.intro}</p>` : '') +
+    `<div class="vgrid">${vs.map(v => `<div class="vcard"><div class="vh"><b>${v.inf}</b><span>${esc(v.fr)}${v.sens ? ' · ' + esc(v.sens) : ''}</span></div>
+      <div class="vlines">${vuP(v).map(p => `<div><span class="pp">${PERS[p]}</span>${verbForm(v.f[p][0], p, v)}</div>`).join('')}</div>
+      <div class="btn-row"><button class="btn ghost sm" data-go="verbo/${v.inf}">Voir</button>${tBtn('verbo:' + v.inf)}</div></div>`).join('')}</div>`;
 }
 function vVerbo(inf) {
   const v = VERBOS.find(x => x.inf === inf); if (!v) return vUnidad('bonus');
@@ -2189,8 +2311,8 @@ function exCardQA(it) {
 function verbTarget(es) { const t = parse(es), i = t.findIndex(k => k.r === 'V' && FORMS[low(k.t)]); return i < 0 ? null : {t, i}; }
 function exVerbo(it) {
   const src = it.t === 'qa' ? it.a : it, vt = verbTarget(src.es), k = vt.t[vt.i];
-  const v = VERBOS.find(x => x.inf === FORMS[low(k.t)].inf), up = k.t.charAt(0) !== low(k.t).charAt(0);
-  const p = FORMS[low(k.t)].p, seenF = new Set(), forms = verbOpts(v, p).map(q => [q, v.f[q][0].split(' ').pop()]).filter(([, x]) => !seenF.has(x) && seenF.add(x));
+  const fk = formAt(vt.t, vt.i), v = VERBOS.find(x => x.inf === fk.inf), up = k.t.charAt(0) !== low(k.t).charAt(0);
+  const p = fk.p, seenF = new Set(), forms = verbOpts(v, p).map(q => [q, v.f[q][0].split(' ').pop()]).filter(([, x]) => !seenF.has(x) && seenF.add(x));
   const rev = {}; vt.t.forEach((x, i) => { if (i !== vt.i) rev[i] = true; });
   // les 3 formes ont leur fin en rouge, comme dans les tableaux : c'est elle qui change avec la personne
   const askOf = put => `${it.t === 'qa' ? `<div class="q-sub">Question :</div><div class="q-es" style="font-size:1.4rem">${sHTML(it.q.es)}</div><div class="q-sub">Réponse :</div>` : ''}<div class="q-es"><span class="s">${renderS(vt.t, {cases:true, rev, put})}</span></div><div class="q-sub">« ${esc(src.fr)} »</div>`;
@@ -3395,7 +3517,7 @@ const ACT = {
     const k = el.dataset.k, i = +el.dataset.i, tok = (UI.toks[k] || [])[i]; if (!tok) return;
     if (el.classList.contains('hid')) { const r = UI.rev[UI.key + ':' + k] || (UI.rev[UI.key + ':' + k] = {}); r[i] = true; el.classList.remove('hid'); el.removeAttribute('aria-label'); }
     document.querySelectorAll('.w.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel');
-    const g = $('#gloss'); if (g) g.innerHTML = `<div>${glossFor(tok, (UI.toks[k] || [])[i + 1])}</div>`;
+    const g = $('#gloss'); if (g) g.innerHTML = `<div>${glossFor(tok, (UI.toks[k] || [])[i + 1], (UI.toks[k] || []).slice(0, i).filter(isWord).pop())}</div>`;
     Voz.say(tok.t);
   },
   es() { UI.es = !UI.es; render(); },
